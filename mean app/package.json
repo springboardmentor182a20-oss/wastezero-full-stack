@@ -1,0 +1,8 @@
+{
+  "name": "mean-app",
+  "version": "1.0.0",
+  "description": "MEAN stack application",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}
