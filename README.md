@@ -1,1 +1,0 @@
-# wastezero-full-stack
