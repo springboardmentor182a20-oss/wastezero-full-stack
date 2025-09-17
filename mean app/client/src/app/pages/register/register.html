@@ -1,0 +1,40 @@
+
+<div class="container">
+  <div class="card">
+    <div class="card-left">
+      <h2 *ngIf="role === 'volunteer'">Volunteer Registration</h2>
+      <h2 *ngIf="role === 'ngo'">NGO Registration</h2>
+      <form *ngIf="role === 'volunteer'">
+        <input type="text" placeholder="Full Name">
+        <input type="number" placeholder="Age">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Phone Number">
+        <input type="text" placeholder="Location/City">
+        <input type="password" placeholder="Password">
+        <input type="password" placeholder="Confirm Password">
+        <input type="text" placeholder="Select Interest Area">
+        <button>Register as Volunteer</button>
+      </form>
+      <form *ngIf="role === 'ngo'">
+        <input type="text" placeholder="Organisation Name">
+        <input type="text" placeholder="Location">
+        <input type="text" placeholder="Description/About Organisation">
+        <input type="text" placeholder="Contact Person Name">
+        <input type="email" placeholder="Email Address">
+        <input type="text" placeholder="Phone Number">
+        <input type="text" placeholder="Website/Social Links (Optional)">
+        <button>Register as NGO</button>
+      </form>
+      <p>Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+    <div class="card-right">
+      <h2>Join the Community!</h2>
+      <p>
+        Become a part of our NGO & Volunteer network.<br>
+        Help others, connect, and make a difference.<br>
+        Already registered?
+      </p>
+      <button class="signup-btn" routerLink="/login">Go to Login</button>
+    </div>
+  </div>
+</div>
