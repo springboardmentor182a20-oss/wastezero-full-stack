@@ -1,0 +1,87 @@
+<div class="auth-wrapper">
+  <div class="auth-card">
+    <h2>Create Account ✨</h2>
+    <p class="subtitle">Register as Volunteer or NGO</p>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+
+      <div class="grid-container">
+        <!-- Left Column -->
+        <div class="grid-item">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" formControlName="name" placeholder="Enter name">
+          </div>
+
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" formControlName="email" placeholder="Enter email">
+          </div>
+
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" formControlName="password" placeholder="Enter password">
+          </div>
+
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" formControlName="confirmPassword" placeholder="Confirm password">
+          </div>
+
+          <div class="form-group">
+            <label>Role</label>
+            <select formControlName="role" (change)="onRoleChange($event)">
+              <option value="volunteer">Volunteer</option>
+              <option value="ngo">NGO</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Right Column: Image and Fields -->
+        <div class="grid-item">
+          <!-- Volunteer Fields -->
+          <div *ngIf="selectedRole === 'volunteer'">
+            <div class="form-group">
+              <label>Skills</label>
+              <input type="text" formControlName="skills" placeholder="e.g. Teaching, Design">
+            </div>
+            <div class="form-group">
+              <label>Availability</label>
+              <input type="text" formControlName="availability" placeholder="e.g. 10 hrs/week">
+            </div>
+          </div>
+          <!-- NGO Fields -->
+          <div *ngIf="selectedRole === 'ngo'">
+            <div class="form-group">
+              <label>Organization Name</label>
+              <input type="text" formControlName="organizationName" placeholder="Enter organization name">
+            </div>
+            <div class="form-group">
+              <label>Description</label>
+              <textarea formControlName="organizationDescription" placeholder="Describe your NGO"></textarea>
+            </div>
+            <div class="form-group">
+              <label>Website</label>
+              <input type="url" formControlName="website" placeholder="https://example.org">
+            </div>
+          </div>
+          <!-- Common Fields -->
+          <div class="form-group">
+            <label>Location</label>
+            <input type="text" formControlName="location" placeholder="Enter location">
+          </div>
+          <div class="form-group">
+            <label>Bio</label>
+            <textarea formControlName="bio" placeholder="Tell us about yourself"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <button type="submit" [disabled]="registerForm.invalid">Register</button>
+      <p class="switch-text">
+        Already have an account?
+        <a routerLink="/auth/login">Login here</a>
+      </p>
+    </form>
+  </div>
+</div>

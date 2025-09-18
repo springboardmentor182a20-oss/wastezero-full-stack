@@ -1,0 +1,1 @@
+{"ast":null,"code":"\"use strict\";\n\nObject.defineProperty(exports, \"__esModule\", {\n  value: true\n});\nexports.AppModule = void 0;\nclass AppModule {}\nexports.AppModule = AppModule;","map":null,"metadata":{},"sourceType":"script","externalDependencies":[]}
