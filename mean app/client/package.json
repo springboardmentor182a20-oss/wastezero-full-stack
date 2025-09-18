@@ -1,0 +1,8 @@
+{
+  "name": "mean-app-client",
+  "version": "1.0.0",
+  "description": "Angular frontend for MEAN app",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}

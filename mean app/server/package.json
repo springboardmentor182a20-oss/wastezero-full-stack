@@ -1,0 +1,9 @@
+{
+  "name": "mean-app-server",
+  "version": "1.0.0",
+  "description": "Node + Express backend for MEAN app",
+  "main": "src/server.ts",
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {}
+}
