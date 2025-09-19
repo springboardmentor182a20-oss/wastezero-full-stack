@@ -1,0 +1,101 @@
+.verification-container {
+  max-width: 450px;
+  margin: 80px auto;
+  padding: 3rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.status-success h2 {
+  color: #4caf50;
+  margin: 1rem 0;
+}
+
+.status-already h2 {
+  color: #2196f3;
+  margin: 1rem 0;
+}
+
+.status-error h2 {
+  color: #f44336;
+  margin: 1rem 0;
+}
+
+.status-pending h2 {
+  color: #ff9800;
+  margin: 1rem 0;
+}
+
+.checkmark, .error-icon, .info-icon {
+  font-size: 4rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.checkmark {
+  color: #4caf50;
+}
+
+.error-icon {
+  color: #f44336;
+}
+
+.info-icon {
+  color: #2196f3;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #ff9800;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+p {
+  color: #666;
+  font-size: 1.1rem;
+  margin: 1.5rem 0;
+  line-height: 1.5;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.btn-primary {
+  background: #4caf50;
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #45a049;
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: #f44336;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background: #da190b;
+  transform: translateY(-2px);
+}
