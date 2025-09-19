@@ -1,0 +1,23 @@
+# Node and Angular build artifacts
+node_modules/
+dist/
+build/
+coverage/
+
+# Dependency lock files (optional)
+package-lock.json
+
+# Angular environments (if they contain secrets)
+client/src/environments/environment.ts
+client/src/environments/environment.prod.ts
+
+# Environment variables
+.env
+
+# Logs
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
