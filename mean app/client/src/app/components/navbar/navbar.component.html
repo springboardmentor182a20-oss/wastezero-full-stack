@@ -1,0 +1,51 @@
+<nav>
+  <div class="app-name">SkillBridge</div>
+
+  <div class="right-section">
+    <div class="icons">
+      
+        <a class="icon relative nav-btn"
+         [routerLink]="'/dashboard'"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         title="Dashboard">
+        <img src="assets/icons/dashboard.svg" alt="Dashboard" /></a>
+
+      <a class="icon relative nav-btn"
+         [routerLink]="'/opportunities'"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         title="Opportunities">
+        <img src="assets/icons/opportunity.svg" alt="Opportunities" />
+      </a>
+
+      <a class="icon relative nav-btn"
+         [routerLink]="'/notifications'"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         title="Notifications">
+        <img src="assets/icons/notification.svg" alt="Notifications" />
+      </a>
+
+      <a class="icon relative nav-btn"
+         [routerLink]="'/messages'"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         title="Messages">
+        <img src="assets/icons/message.svg" alt="Messages" />
+      </a>
+
+      <a class="icon relative nav-btn profile-wrap"
+         [routerLink]="'/profile'"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         title="Profile">
+        <img src="assets/user-avatar.png" alt="User Profile" class="profile" />
+      </a>
+      
+    </div>
+  </div>
+</nav>
+
+
+
