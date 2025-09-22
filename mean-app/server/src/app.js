@@ -1,6 +1,6 @@
-import express from "express";
-import userRoutes from "./api/modules/user/user.routes.js";
-import cors from "cors";
+const express = require('express');
+const cors = require('cors');
+// const userRoutes = require('./api/modules/user/user.routes');
 
 const app = express(); // Initialize app first
 
@@ -14,6 +14,6 @@ app.get("/", (req, res) => {
 });
 
 // user routes
-app.use("/api/users", userRoutes);
+// app.use("/api/users", userRoutes);
 
-export default app;
+module.exports = app;
