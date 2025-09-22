@@ -1,5 +1,5 @@
 import express from 'express';
-import { registerUser, verifyEmail } from './user.controller';
+import { registerUser, verifyEmail, loginUser } from './user.controller';
 
 const router = express.Router();
 
@@ -7,10 +7,9 @@ const router = express.Router();
 router.post('/register', registerUser);
 
 // Email verification route
-router.get('/verify', verifyEmail);
+router.get('/verify-email', verifyEmail);
 
-// Login route (controller logic to be implemented)
-// import { loginUser } from './user.controller';
-// router.post('/login', loginUser);
+// Login route
+router.post('/login', loginUser);
 
 export default router;

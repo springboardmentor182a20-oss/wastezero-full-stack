@@ -7,8 +7,8 @@
     "declaration": false,
     "downlevelIteration": true,
     "experimentalDecorators": true,
-    "moduleResolution": "node16",
-    "module": "Node16",
+    "moduleResolution": "bundler",
+    "module": "ES2022",
     "importHelpers": true,
     "target": "es2020",
     "typeRoots": [
