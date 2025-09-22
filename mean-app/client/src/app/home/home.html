@@ -1,0 +1,238 @@
+<!-- home.component.html -->
+<div class="home-container">
+  
+  <!-- Navigation Header -->
+  <nav class="navbar">
+    <div class="nav-content">
+      <div class="nav-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7V10C2 16 6 20.5 12 22C18 20.5 22 16 22 10V7L12 2Z"/>
+          </svg>
+        </div>
+        <span class="brand-name">SkillBridge</span>
+      </div>
+
+      <div class="nav-links">
+        <a href="#opportunities">Opportunities</a>
+        <a href="#ngos">For NGOs</a>
+        <a href="#volunteers">For Volunteers</a>
+      </div>
+
+      <div class="nav-auth">
+        <button class="sign-in-btn" (click)="onSignIn()">Sign in</button>
+        <button class="get-started-btn" (click)="onGetStarted()">Get started</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      
+      <!-- Left Content -->
+      <div class="hero-left">
+        <div class="hero-badge">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7V10C2 16 6 20.5 12 22C18 20.5 22 16 22 10V7L12 2Z"/>
+          </svg>
+          <span>Connect skilled volunteers with NGOs</span>
+        </div>
+
+        <h1 class="hero-title">
+          SkillBridge: Opportunities that match your 
+          <span class="title-highlight">skills and purpose</span>
+        </h1>
+
+        <p class="hero-description">
+          Create a profile as a volunteer or NGO, post or apply for skill-based roles, 
+          and collaborate through an integrated chat system.
+        </p>
+
+        <div class="hero-actions">
+          <button class="primary-btn" (click)="onFindOpportunities()">
+            Find opportunities
+          </button>
+          <button class="secondary-btn" (click)="onPostOpportunity()">
+            Post an opportunity
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Content - Live Preview Widget -->
+      <div class="hero-right">
+        <div class="preview-widget">
+          
+          <div class="widget-header">
+            <h3>Live Match Preview</h3>
+            <span class="secure-badge">Secure chat</span>
+          </div>
+
+          <div class="chat-messages">
+            <div *ngFor="let message of chatMessages; let i = index" class="chat-message">
+              <div class="message-avatar">{{i + 1}}</div>
+              <div class="message-content">
+                <p>{{message.message}}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">{{volunteers}}</div>
+              <div class="stat-label">Volunteers</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">{{ngos}}</div>
+              <div class="stat-label">NGOs</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">{{opportunities}}</div>
+              <div class="stat-label">Opportunities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modules Section -->
+  <section class="modules-section">
+    <div class="section-content">
+      
+      <div class="section-header">
+        <h2>Modules to power meaningful matches</h2>
+        <p>Designed for both volunteers and NGOs across short-term and long-term engagements.</p>
+      </div>
+
+      <div class="modules-grid">
+        <div *ngFor="let module of modules" class="module-card">
+          <div class="module-header">
+            <span class="module-icon">{{module.icon}}</span>
+            <span class="module-label">Module {{module.id.split('-')[1].toUpperCase()}}</span>
+          </div>
+          <h3 class="module-title">{{module.title}}</h3>
+          <p class="module-description">{{module.description}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Opportunities Section -->
+  <section class="opportunities-section">
+    <div class="section-content">
+      
+      <div class="section-header-flex">
+        <div>
+          <h2>Featured opportunities</h2>
+          <p>Browse roles that match your skills and availability.</p>
+        </div>
+        <button class="view-all-btn">View all</button>
+      </div>
+
+      <div class="opportunities-grid">
+        <div *ngFor="let opportunity of featuredOpportunities" class="opportunity-card">
+          
+          <div class="card-header">
+            <div class="card-info">
+              <h3 class="card-title">{{opportunity.title}}</h3>
+              <p class="card-org">{{opportunity.organization}}</p>
+            </div>
+            <span class="duration-badge" [class]="getTimeframeClass(opportunity.timeframe)">
+              {{opportunity.duration}}
+            </span>
+          </div>
+
+          <div class="card-location">
+            <span class="location-info">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22S19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9S10.62 6.5 12 6.5 14.5 7.62 14.5 9 13.38 11.5 12 11.5Z"/>
+              </svg>
+              <span>{{opportunity.location}}</span>
+            </span>
+            <span class="separator">•</span>
+            <span>{{opportunity.type}}</span>
+          </div>
+
+          <p class="card-description">{{opportunity.description}}</p>
+
+          <div class="skills-container">
+            <span *ngFor="let skill of opportunity.skills" class="skill-tag">
+              {{skill}}
+            </span>
+          </div>
+
+          <div class="card-actions">
+            <button class="apply-btn" (click)="onApply(opportunity)">Apply</button>
+            <button class="save-btn" (click)="onSave(opportunity)">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action Section -->
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to make an impact?</h2>
+      <p>Join thousands of volunteers and NGOs collaborating through SkillBridge.</p>
+      <div class="cta-actions">
+        <button class="cta-primary-btn" (click)="onCreateProfile()">
+          Create your profile
+        </button>
+        <button class="cta-secondary-btn" (click)="onPostOpportunity()">
+          Post an opportunity
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-grid">
+        
+        <div class="footer-brand">
+          <div class="brand-section">
+            <div class="brand-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2L2 7V10C2 16 6 20.5 12 22C18 20.5 22 16 22 10V7L12 2Z"/>
+              </svg>
+            </div>
+            <span class="brand-name">SkillBridge</span>
+          </div>
+          <p class="brand-description">
+            Connecting skilled volunteers with impactful NGOs through transparent, skill-based opportunities.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="#">Browse opportunities</a></li>
+            <li><a href="#">Post an opportunity</a></li>
+            <li><a href="#">Create a profile</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <h3>Modules</h3>
+          <ul>
+            <li><span class="module-item"><span>👥</span> User Management</span></li>
+            <li><span class="module-item"><span>🔍</span> Opportunity Management</span></li>
+            <li><span class="module-item"><span>💬</span> Matching & Communication</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 SkillBridge. All rights reserved.</p>
+        <div class="footer-links">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
