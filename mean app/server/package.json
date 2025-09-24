@@ -4,6 +4,12 @@
   "description": "Node + Express backend for MEAN app",
   "main": "src/server.ts",
   "scripts": {},
-  "dependencies": {},
-  "devDependencies": {}
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongoose": "^8.18.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "^24.5.2"
+  }
 }
