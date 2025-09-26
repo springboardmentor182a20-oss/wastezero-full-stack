@@ -1,23 +1,23 @@
-// Volunteer Dashboard Data
-export const getVolunteerDashboard = () => {
-  return {
-    dashboard: "volunteer",
-    tasks: [
-      { title: "Assist in Event A", status: "Pending" },
-      { title: "Collect donations", status: "Completed" }
-    ],
-    upcomingEvents: 3,
-    totalHours: 25
-  };
-};
+import Application from '../applications/applications.model';
+import Opportunity from '../opportunities/opportunities.model';
 
-// NGO Dashboard Data
-export const getNgoDashboard = () => {
-  return {
-    dashboard: "ngo",
-    volunteers: 120,
-    eventsHosted: 15,
-    donationsReceived: 50000,
-    reports: ["Annual Report 2025", "Quarterly Progress"]
-  };
-};
+export class DashboardService {
+  async getDashboardData() {
+    // Example: count applications and opportunities
+    const applicationsCount = await Application.countDocuments();
+    const opportunitiesCount = await Opportunity.countDocuments();
+
+    // Example: latest 5 applications
+    const latestApplications = await Application.find().sort({ createdAt: -1 }).limit(5);
+
+    // Example: latest 5 opportunities
+    const latestOpportunities = await Opportunity.find().sort({ createdAt: -1 }).limit(5);
+
+    return {
+      applicationsCount,
+      opportunitiesCount,
+      latestApplications,
+      latestOpportunities
+    };
+  }
+}
