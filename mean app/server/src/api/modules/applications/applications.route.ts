@@ -1,26 +1,27 @@
-import {Router} from "express"
-import createApplication, { 
+import express from "express";
+import { 
+    createApplication, 
     getApplicationById, 
     getApplicationsByQuery, 
     acceptApplication, 
     rejectApplication 
-} from "./application.service"
+} from "./controller.js";
 
-const router = Router()
+const router = express.Router();
 
-// Create new application
-router.post("/", createApplication)
 
-// Get applications with query parameters (pagination, filtering)
-router.get("/", getApplicationsByQuery)
+router.post("/", createApplication);
 
-// Get application by ID
-router.get("/:id", getApplicationById)
 
-// Accept application
-router.patch("/:id/accept", acceptApplication)
+router.get("/", getApplicationsByQuery);
 
-// Reject application
-router.patch("/:id/reject", rejectApplication)
+
+router.get("/:id", getApplicationById);
+
+
+router.patch("/:id/accept", acceptApplication);
+
+
+router.patch("/:id/reject", rejectApplication);
 
 export default router;
