@@ -9,6 +9,7 @@ type RegisterUserPayload = {
   name: string;
   email: string;
   password: string;
+  confirmPassword?: string; // Optional for backward compatibility
   role: string;
   
   // Optional fields
@@ -31,6 +32,7 @@ export async function registerUserService(payload: RegisterUserPayload) {
     name, 
     email, 
     password, 
+    confirmPassword,
     role,
     location,
     bio,
@@ -43,6 +45,11 @@ export async function registerUserService(payload: RegisterUserPayload) {
   
   if (!name || !email || !password || !role) {
     throw { status: 400, message: 'All required fields must be provided.' };
+  }
+  
+  // Password confirmation validation (if provided)
+  if (confirmPassword && password !== confirmPassword) {
+    throw { status: 400, message: 'Passwords do not match.' };
   }
   
   // Email validation
