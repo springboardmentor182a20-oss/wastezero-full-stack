@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import mongoose from 'mongoose';
 import { registerUserService } from './user.service';
 import User from './user.model';
 import PendingVerification from './pending-verification.model';
@@ -41,16 +42,30 @@ export const loginUser = async (req: Request, res: Response) => {
       });
     }
 
-    // Verify password (you'll need to implement this)
+    // Verify password
     const bcrypt = require('bcryptjs');
     const isValidPassword = await bcrypt.compare(password, user.password);
     if (!isValidPassword) {
       return res.status(401).json({ message: 'Invalid email or password.' });
     }
 
+    // Generate JWT token
+    const jwt = require('jsonwebtoken');
+    const token = jwt.sign(
+      { 
+        userId: user._id, 
+        email: user.email, 
+        role: user.role 
+      },
+      process.env.JWT_SECRET || 'your-default-secret-key',
+      { expiresIn: '24h' }
+    );
+
     // Login successful
     return res.status(200).json({ 
+      success: true,
       message: 'Login successful',
+      token: token,
       user: {
         id: user._id,
         name: user.name,
@@ -136,6 +151,89 @@ export const verifyEmail = async (req: Request, res: Response) => {
     return res.status(500).json({ 
       success: false,
       message: 'Server error during verification. Please try again.' 
+    });
+  }
+};
+
+// GET /api/users/:id - Fetch user profile
+export const getUserProfile = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid user ID'
+      });
+    }
+
+    const user = await User.findById(id).select('-password');
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile retrieved successfully',
+      data: user
+    });
+
+  } catch (error) {
+    console.error('Get profile error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error'
+    });
+  }
+};
+
+// PUT /api/users/:id - Update user profile
+export const updateUserProfile = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const updates = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: 'Invalid user ID'
+      });
+    }
+
+    // Remove fields that shouldn't be updated directly
+    delete updates.password;
+    delete updates.email;
+    delete updates.is_verified;
+    delete updates.createdAt;
+    delete updates.updatedAt;
+
+    const user = await User.findByIdAndUpdate(
+      id, 
+      updates, 
+      { new: true, runValidators: true }
+    ).select('-password');
+
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: 'User not found'
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'Profile updated successfully',
+      data: user
+    });
+
+  } catch (error) {
+    console.error('Update profile error:', error);
+    res.status(500).json({
+      success: false,
+      message: 'Internal server error'
     });
   }
 };
