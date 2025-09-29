@@ -1,0 +1,41 @@
+/* Global styles - Put this in your src/styles.css */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Inter', Arial, sans-serif;
+}
+
+body {
+  /* Using your bg.jpg image */
+  background: url('/assets/bg.jpg') no-repeat center center fixed;
+  background-size: cover;
+  background-attachment: fixed;
+  
+  /* Fallback gradient in case image doesn't load */
+  background-color: #667eea;
+}
+
+/* Ensure app-root takes full height */
+app-root {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Debug styles - Remove after testing */
+.debug-background {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  background: rgba(0,0,0,0.8);
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  font-size: 12px;
+  z-index: 9999;
+}

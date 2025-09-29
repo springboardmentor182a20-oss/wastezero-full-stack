@@ -1,0 +1,157 @@
+
+<div class="container">
+  <div class="card">
+    <div class="card-left">
+      <h2 *ngIf="role === 'volunteer'">Volunteer Registration</h2>
+      <h2 *ngIf="role === 'ngo'">NGO Registration</h2>
+      
+      <!-- Step 1: Basic Information -->
+      <div *ngIf="currentStep === 1">
+        <h3>Step 1: Basic Information</h3>
+        <form (ngSubmit)="onBasicRegister()" #basicForm="ngForm">
+          <input 
+            type="email" 
+            placeholder="Email Address" 
+            [(ngModel)]="email" 
+            name="email" 
+            required 
+            email>
+          <input 
+            type="password" 
+            placeholder="Password" 
+            [(ngModel)]="password" 
+            name="password" 
+            required 
+            minlength="6">
+          <input 
+            type="password" 
+            placeholder="Confirm Password" 
+            [(ngModel)]="confirmPassword" 
+            name="confirmPassword" 
+            required>
+          
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <button type="submit" [disabled]="isLoading || !basicForm.form.valid">
+            <span *ngIf="isLoading">Creating Account...</span>
+            <span *ngIf="!isLoading">Create Account</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Step 2: Profile Details -->
+      <div *ngIf="currentStep === 2">
+        <h3>Step 2: Profile Details</h3>
+        
+        <div *ngIf="successMessage" class="success-message">
+          {{ successMessage }}
+        </div>
+        
+        <!-- Volunteer Profile Form -->
+        <form *ngIf="role === 'volunteer'" (ngSubmit)="onCompleteRegistration()" #volunteerForm="ngForm">
+          <input 
+            type="text" 
+            placeholder="Full Name" 
+            [(ngModel)]="volunteerData.fullName" 
+            name="fullName" 
+            required>
+          <input 
+            type="number" 
+            placeholder="Age" 
+            [(ngModel)]="volunteerData.age" 
+            name="age" 
+            required 
+            min="16" 
+            max="100">
+          <input 
+            type="text" 
+            placeholder="Phone Number" 
+            [(ngModel)]="volunteerData.phoneNumber" 
+            name="phoneNumber" 
+            required>
+          <input 
+            type="text" 
+            placeholder="Location/City" 
+            [(ngModel)]="volunteerData.location" 
+            name="location" 
+            required>
+          <input 
+            type="text" 
+            placeholder="Select Interest Area" 
+            [(ngModel)]="volunteerData.interestArea" 
+            name="interestArea" 
+            required>
+          
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <button type="submit" [disabled]="isLoading || !volunteerForm.form.valid">
+            <span *ngIf="isLoading">Completing Registration...</span>
+            <span *ngIf="!isLoading">Complete Registration</span>
+          </button>
+        </form>
+
+        <!-- NGO Profile Form -->
+        <form *ngIf="role === 'ngo'" (ngSubmit)="onCompleteRegistration()" #ngoForm="ngForm">
+          <input 
+            type="text" 
+            placeholder="Organisation Name" 
+            [(ngModel)]="ngoData.organisationName" 
+            name="organisationName" 
+            required>
+          <input 
+            type="text" 
+            placeholder="Location" 
+            [(ngModel)]="ngoData.location" 
+            name="location" 
+            required>
+          <textarea 
+            placeholder="Description/About Organisation" 
+            [(ngModel)]="ngoData.description" 
+            name="description" 
+            required 
+            rows="3"></textarea>
+          <input 
+            type="text" 
+            placeholder="Contact Person Name" 
+            [(ngModel)]="ngoData.contactPersonName" 
+            name="contactPersonName" 
+            required>
+          <input 
+            type="text" 
+            placeholder="Phone Number" 
+            [(ngModel)]="ngoData.phoneNumber" 
+            name="phoneNumber" 
+            required>
+          <input 
+            type="url" 
+            placeholder="Website (Optional)" 
+            [(ngModel)]="ngoData.website" 
+            name="website">
+          
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <button type="submit" [disabled]="isLoading || !ngoForm.form.valid">
+            <span *ngIf="isLoading">Completing Registration...</span>
+            <span *ngIf="!isLoading">Complete Registration</span>
+          </button>
+        </form>
+      </div>
+      <p>Already have an account? <a routerLink="/login">Login</a></p>
+    </div>
+    <div class="card-right">
+      <h2>Join the Community!</h2>
+      <p>
+        Become a part of our NGO & Volunteer network.<br>
+        Help others, connect, and make a difference.<br>
+        Already registered?
+      </p>
+      <button class="signup-btn" routerLink="/login">Go to Login</button>
+    </div>
+  </div>
+</div>
