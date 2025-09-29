@@ -1,0 +1,151 @@
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px;
+}
+
+.auth-card {
+  background: white;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+.verification-status {
+  padding: 20px 0;
+}
+
+.loading-spinner {
+  font-size: 48px;
+  margin-bottom: 20px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.success-icon, .error-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+}
+
+.verification-status h2 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 24px;
+}
+
+.verification-status p {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.success-details {
+  background: #f8f9ff;
+  border: 2px solid #e3f2fd;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.success-details p {
+  margin: 10px 0;
+  color: #2c5530;
+}
+
+.login-btn, .register-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin: 20px 0;
+}
+
+.login-btn:hover, .register-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.next-steps {
+  background: #f0f8ff;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 25px;
+  text-align: left;
+}
+
+.next-steps h3 {
+  color: #333;
+  margin-bottom: 15px;
+  font-size: 18px;
+}
+
+.next-steps ul {
+  list-style: none;
+  padding: 0;
+}
+
+.next-steps li {
+  padding: 8px 0;
+  color: #555;
+  position: relative;
+  padding-left: 25px;
+}
+
+.next-steps li:before {
+  content: "▸";
+  color: #667eea;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}
+
+.error-help {
+  background: #fff5f5;
+  border: 2px solid #fed7d7;
+  border-radius: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.error-help h3 {
+  color: #c53030;
+  margin-bottom: 15px;
+}
+
+.error-help ul {
+  list-style: none;
+  padding: 0;
+  margin: 15px 0;
+}
+
+.error-help li {
+  padding: 5px 0;
+  color: #744210;
+  position: relative;
+  padding-left: 25px;
+}
+
+.error-help li:before {
+  content: "•";
+  color: #e53e3e;
+  font-weight: bold;
+  position: absolute;
+  left: 0;
+}

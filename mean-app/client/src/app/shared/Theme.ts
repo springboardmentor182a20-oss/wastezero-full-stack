@@ -1,10 +1,8 @@
-// src/app/theme.ts
-import { ThemePalette } from '@angular/material/core';
 
 export interface AppTheme {
-  primary: ThemePalette;
-  accent: ThemePalette;
-  warn: ThemePalette;
+  primary: string;
+  accent: string;
+  warn: string;
   background: string;
   text: string;
   cardBackground: string;
