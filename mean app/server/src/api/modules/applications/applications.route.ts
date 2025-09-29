@@ -1,13 +1,13 @@
-import express from "express";
+import { Router } from "express";
 import { 
     createApplication, 
     getApplicationById, 
     getApplicationsByQuery, 
     acceptApplication, 
     rejectApplication 
-} from "./controller.js";
+} from "./applications.controller.js";
 
-const router = express.Router();
+const router = Router();
 
 
 router.post("/", createApplication);

@@ -1,7 +1,7 @@
-import express from "express";
+import { Request, Response } from "express";
 import * as applicationService from "./application.service";
 
-interface AuthenticatedRequest extends express.Request {
+interface AuthenticatedRequest extends Request {
     user?: string | any;
 }
 
@@ -19,7 +19,7 @@ interface QueryFilters {
     skills?: string | string[];
 }
 
-export const createApplication = async (req: AuthenticatedRequest, res: express.Response) => {
+export const createApplication = async (req: AuthenticatedRequest, res: Response) => {
     try {
         const userID = req.user;
         const { content, skills }: CreateApplicationRequest = req.body;
@@ -49,7 +49,7 @@ export const createApplication = async (req: AuthenticatedRequest, res: express.
 };
 
 // Get application by ID
-export const getApplicationById = async (req: express.Request, res: express.Response) => {
+export const getApplicationById = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
 
@@ -75,7 +75,7 @@ export const getApplicationById = async (req: express.Request, res: express.Resp
     }
 };
 
-export const getApplicationsByQuery = async (req: express.Request, res: express.Response) => {
+export const getApplicationsByQuery = async (req: Request, res: Response) => {
     try {
         const { 
             page = '1', 
@@ -119,7 +119,7 @@ export const getApplicationsByQuery = async (req: express.Request, res: express.
 };
 
 // Accept application
-export const acceptApplication = async (req: express.Request, res: express.Response) => {
+export const acceptApplication = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
 
@@ -146,7 +146,7 @@ export const acceptApplication = async (req: express.Request, res: express.Respo
 };
 
 // Reject application
-export const rejectApplication = async (req: express.Request, res: express.Response) => {
+export const rejectApplication = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
 
