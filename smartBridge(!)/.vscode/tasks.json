@@ -1,0 +1,95 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Start Angular Frontend",
+			"type": "shell",
+			"command": "npx ng serve",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start Node Backend",
+			"type": "shell",
+			"command": "cd backend && npm install && npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start Node Backend (PowerShell)",
+			"type": "shell",
+			"command": "cd backend; npm install; npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build Node Backend",
+			"type": "shell",
+			"command": "cd backend; npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Build Node Backend (Fixed)",
+			"type": "shell",
+			"command": "cd backend; npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Start Node Backend (after build)",
+			"type": "shell",
+			"command": "cd backend; npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Rebuild Node Backend (No Email Verification)",
+			"type": "shell",
+			"command": "cd backend; npm run build",
+			"args": [],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Restart Node Backend (No Email Verification)",
+			"type": "shell",
+			"command": "cd backend; npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Restart Node Backend on Port 3001",
+			"type": "shell",
+			"command": "cd backend; npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Restart Node Backend on Port 3001 (Final)",
+			"type": "shell",
+			"command": "cd backend; npm start",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}
