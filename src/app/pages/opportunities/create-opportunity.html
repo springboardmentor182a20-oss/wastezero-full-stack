@@ -1,0 +1,45 @@
+<div class="create-opportunity-container">
+  <button class="back-btn" (click)="onBack()">&lt; Back</button>
+  <h2>Create New Opportunity</h2>
+  <form (ngSubmit)="onSubmit()" #opportunityForm="ngForm">
+    <div class="form-group">
+      <label>Title</label>
+      <input type="text" class="form-control" name="title" [(ngModel)]="opportunity.title" placeholder="e.g. Website Redesign" required />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea class="form-control" name="description" [(ngModel)]="opportunity.description" placeholder="Provide details about the opportunity" required></textarea>
+    </div>
+    <div class="form-group skill-group">
+      <label>Required Skills</label>
+      <input type="text" class="form-control" [(ngModel)]="skillInput" name="skillInput" placeholder="e.g. Web Development" />
+      <button type="button" class="add-skill-btn" (click)="addSkill()">Add</button>
+      <div class="skills-list">
+        <span class="skill-tag" *ngFor="let skill of opportunity.skills; let i = index">
+          {{skill}} <button type="button" (click)="removeSkill(i)">&times;</button>
+        </span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Duration</label>
+        <input type="text" class="form-control" name="duration" [(ngModel)]="opportunity.duration" placeholder="e.g. 2-3 weeks, Ongoing" />
+      </div>
+      <div class="form-group">
+        <label>Location</label>
+        <input type="text" class="form-control" name="location" [(ngModel)]="opportunity.location" placeholder="e.g. New York, NY, Remote" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Status</label>
+      <select class="form-control" name="status" [(ngModel)]="opportunity.status">
+        <option value="Open">Open</option>
+        <option value="Closed">Closed</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <button type="button" class="cancel-btn" (click)="onBack()">Cancel</button>
+      <button type="submit" class="create-btn">{{ isEdit ? 'Update' : 'Create' }}</button>
+    </div>
+  </form>
+</div>

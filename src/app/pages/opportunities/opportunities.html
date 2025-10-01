@@ -1,0 +1,47 @@
+<div class="opportunities-container">
+  <h2>Your Opportunities</h2>
+  <p>Manage your volunteering opportunities</p>
+  <div class="opportunities-header">
+    <div class="tabs">
+      <button class="tab active">All (3)</button>
+      <button class="tab">Open (3)</button>
+      <button class="tab">Closed (0)</button>
+    </div>
+    <button class="create-btn" (click)="onCreateNew()">Create New Opportunity</button>
+    <select class="filter-select">
+      <option>All Opportunities</option>
+    </select>
+  </div>
+  <div class="opportunity-card">
+    <div class="opportunity-title">
+      <strong>Website Redesign for Local Shelter</strong>
+      <span class="status open">Open</span>
+    </div>
+    <div class="opportunity-meta">NGO ID: 2</div>
+    <div class="opportunity-desc">Help us redesign our website to improve our online presence and reach more potential adopters.</div>
+    <div class="opportunity-tags">
+      <span class="tag">Web Development</span>
+      <span class="tag">UI/UX Design</span>
+    </div>
+    <div class="opportunity-details">
+      <span>New York, NY</span>
+      <span>•</span>
+      <span>2-3 weeks</span>
+    </div>
+    <div class="opportunity-actions">
+      <button class="view-btn" (click)="onViewDetails()">View details</button>
+      <button class="edit-btn" (click)="onEdit()">Edit</button>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal-backdrop" *ngIf="showDetails">
+    <div class="modal">
+      <h3>Opportunity Details</h3>
+      <p><strong>Created:</strong> {{ opportunity.createdAt | date:'medium' }}</p>
+      <p><strong>Status:</strong> {{ opportunity.status }}</p>
+      <p><strong>Duration:</strong> {{ opportunity.duration }}</p>
+      <button class="close-btn" (click)="closeDetails()">Close</button>
+    </div>
+  </div>
+</div>

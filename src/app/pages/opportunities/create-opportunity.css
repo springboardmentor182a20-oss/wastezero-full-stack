@@ -1,0 +1,110 @@
+.create-opportunity-container {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2.5rem 2.5rem 2rem 2.5rem;
+  margin: 2rem auto;
+  max-width: 600px;
+  box-shadow: 0 4px 32px rgba(0,0,0,0.13);
+}
+.back-btn {
+  background: none;
+  border: none;
+  color: #1976d2;
+  font-size: 1.1rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+.create-opportunity-container h2 {
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.form-group {
+  margin-bottom: 1.2rem;
+}
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  display: block;
+}
+.form-control {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  margin-top: 0.2rem;
+}
+.skill-group {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.add-skill-btn {
+  background: #2196f3;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.skills-list {
+  margin-top: 0.5rem;
+}
+.skill-tag {
+  background: #e3f2fd;
+  color: #1976d2;
+  border-radius: 4px;
+  padding: 0.2rem 0.7rem;
+  margin-right: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: inline-block;
+}
+.skill-tag button {
+  background: none;
+  border: none;
+  color: #c62828;
+  font-size: 1rem;
+  margin-left: 0.3rem;
+  cursor: pointer;
+}
+.form-row {
+  display: flex;
+  gap: 1rem;
+}
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+.cancel-btn {
+  background: #fff;
+  border: 1.5px solid #888;
+  color: #888;
+  border-radius: 7px;
+  padding: 0.5rem 1.3rem;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.cancel-btn:hover {
+  background: #eee;
+}
+.create-btn {
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  padding: 0.5rem 1.3rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.create-btn:hover {
+  background: #1565c0;
+}
