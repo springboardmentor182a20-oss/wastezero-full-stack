@@ -3,6 +3,13 @@
   "version": "1.0.0",
   "description": "Node + Express backend for MEAN app",
   "main": "src/server.ts",
+  "scripts": {
+    "dev": "ts-node src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.2.2",
   "scripts": {},
   "dependencies": {
     "@types/mongoose": "^5.11.96",
@@ -11,6 +18,9 @@
   },
   "devDependencies": {
     "@types/express": "^5.0.3",
+    "@types/mongoose": "^5.11.96",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
     "@types/node": "^24.5.2"
   }
 }
