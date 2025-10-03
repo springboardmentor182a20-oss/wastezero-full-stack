@@ -1,0 +1,27 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.main {
+  display: flex;
+  flex: 1;
+}
+
+app-navbar {
+  height: 60px;
+  width: 100%;
+  border-bottom: 1px solid #ddd;
+}
+
+app-sidebar {
+  width: 220px;
+  border-right: 1px solid #ddd;
+}
+
+.page-content {
+  flex: 1;
+  padding: 20px;
+  background: #fafafa;
+}
