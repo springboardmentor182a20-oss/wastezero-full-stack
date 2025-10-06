@@ -1,0 +1,36 @@
+<div class="create-page container">
+  <h1>Create New Opportunity</h1>
+  <p class="subtitle">Fill in the details and click Create.</p>
+
+  <form (ngSubmit)="save()">
+    <div class="form-row">
+      <label>Title</label>
+      <input [(ngModel)]="title" name="title" required />
+    </div>
+
+    <div class="form-row">
+      <label>Description</label>
+      <textarea [(ngModel)]="description" name="description"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Required skills (comma separated)</label>
+      <input [(ngModel)]="tags" name="tags" />
+    </div>
+
+    <div class="form-row">
+      <label>Location</label>
+      <input [(ngModel)]="location" name="location" />
+    </div>
+
+    <div class="form-row">
+      <label>Duration</label>
+      <input [(ngModel)]="duration" name="duration" />
+    </div>
+
+    <div class="form-actions">
+  <button class="btn btn-primary" type="submit">Create</button>
+      <button class="btn" type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

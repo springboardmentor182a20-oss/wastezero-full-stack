@@ -1,0 +1,45 @@
+<div class="create-page container">
+  <a (click)="cancel()" class="back">‹ Back</a>
+  <h1>Edit Opportunity</h1>
+
+  <form (ngSubmit)="save()">
+    <div class="form-row">
+      <label>Title</label>
+      <input [(ngModel)]="title" name="title" required />
+    </div>
+
+    <div class="form-row">
+      <label>Description</label>
+      <textarea [(ngModel)]="description" name="description"></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Required Skills</label>
+      <input [(ngModel)]="requiredSkills" name="requiredSkills" />
+    </div>
+
+    <div class="form-row two-cols">
+      <div>
+        <label>Duration</label>
+        <input [(ngModel)]="duration" name="duration" />
+      </div>
+      <div>
+        <label>Location</label>
+        <input [(ngModel)]="location" name="location" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <label>Status</label>
+      <select [(ngModel)]="status" name="status">
+        <option>Open</option>
+        <option>Closed</option>
+      </select>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" type="button" (click)="cancel()">Cancel</button>
+      <button class="btn btn-primary" type="submit">Update</button>
+    </div>
+  </form>
+</div>

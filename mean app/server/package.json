@@ -10,9 +10,6 @@
   },
   "dependencies": {
     "dotenv": "^17.2.2",
-  "scripts": {},
-  "dependencies": {
-    "@types/mongoose": "^5.11.96",
     "express": "^5.1.0",
     "mongoose": "^8.18.2"
   },
@@ -20,7 +17,7 @@
     "@types/express": "^5.0.3",
     "@types/mongoose": "^5.11.96",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
     "@types/node": "^24.5.2"
   }
 }

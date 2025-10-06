@@ -1,0 +1,1 @@
+export { VolunteerDashboardComponent as DashboardComponent } from './volunteer/dashboard.component';
