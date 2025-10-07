@@ -1,0 +1,58 @@
+
+<div class="container">
+  <div class="card">
+    <div class="card-left">
+      <h2>Sign in</h2>
+      <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+        <input 
+          type="email" 
+          placeholder="Email" 
+          [(ngModel)]="email" 
+          name="email" 
+          required
+          email>
+        <input 
+          type="password" 
+          placeholder="Password" 
+          [(ngModel)]="password" 
+          name="password" 
+          required>
+        
+        <div *ngIf="errorMessage" class="error-message">
+          {{ errorMessage }}
+        </div>
+        
+        <button type="submit" [disabled]="isLoading || !loginForm.form.valid">
+          <span *ngIf="isLoading">Signing in...</span>
+          <span *ngIf="!isLoading">Sign in</span>
+        </button>
+      </form>
+      <div class="divider">or sign in with</div>
+      <div class="social-buttons">
+        <button class="social-btn facebook">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook" style="width:22px;height:22px;vertical-align:middle;margin-right:8px;"> Facebook
+        </button>
+        <button class="social-btn google">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" alt="Google" style="width:22px;height:22px;vertical-align:middle;margin-right:8px;"> Google
+        </button>
+        <button class="social-btn linkedin">
+          <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn" style="width:22px;height:22px;vertical-align:middle;margin-right:8px;"> LinkedIn
+        </button>
+      </div>
+      <p>Don't have an account? Register as
+        <a (click)="selectRole('ngo')">NGO</a> or
+        <a (click)="selectRole('volunteer')">Volunteer</a>
+      </p>
+    </div>
+    <div class="card-right">
+      <h2>Welcome back!</h2>
+      <p>
+        Join our NGO & Volunteer community.<br>
+        Make a difference, connect, and help others.<br>
+        No account yet?
+      </p>
+      <button class="signup-btn" (click)="selectRole('ngo')">Sign up as NGO</button>
+      <button class="signup-btn" (click)="selectRole('volunteer')">Sign up as Volunteer</button>
+    </div>
+  </div>
+</div>
