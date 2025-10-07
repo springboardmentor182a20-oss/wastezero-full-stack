@@ -1,14 +1,31 @@
-import mongoose, { Schema } from "mongoose";
+import { Schema, model, Document } from 'mongoose';
 
-const OpportunitySchema = new Schema({
+export interface IOpportunity extends Document {
+  title: string;
+  description: string;
+  organization: string;
+  location: string;
+  requirements: string[];
+  datePosted: Date;
+  deadline: Date;
+  category: string;
+  volunteersNeeded: number;
+  volunteersRegistered: number;
+  status: 'active' | 'inactive' | 'completed';
+}
+
+const opportunitySchema = new Schema<IOpportunity>({
   title: { type: String, required: true },
-  description: String,
-  tags: [String],
-  location: String,
-  duration: String,
-  status: { type: String, default: 'Open' },
-  createdBy: String
-}, { timestamps: true });
+  description: { type: String, required: true },
+  organization: { type: String, required: true },
+  location: { type: String, required: true },
+  requirements: [{ type: String }],
+  datePosted: { type: Date, default: Date.now },
+  deadline: { type: Date, required: true },
+  category: { type: String, required: true },
+  volunteersNeeded: { type: Number, required: true },
+  volunteersRegistered: { type: Number, default: 0 },
+  status: { type: String, enum: ['active', 'inactive', 'completed'], default: 'active' }
+});
 
-const Opportunity = mongoose.model('Opportunity', OpportunitySchema);
-export default Opportunity;
+export default model<IOpportunity>('Opportunity', opportunitySchema);

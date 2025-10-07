@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
 
 interface Feature {
   id: number;
@@ -34,6 +35,30 @@ We make it easy to discover opportunities, match skills to needs and manage appl
     phone: '+91 98765 43210',
     address: 'SkillBridge, 123 Civic St., Boston'
   };
+
+  constructor(private router: Router) {}
+
+  // Navigation methods
+  navigateToLogin() {
+    console.log('Login button clicked!');
+    try {
+      this.router.navigate(['/login']);
+      console.log('Navigation to login attempted');
+    } catch (error) {
+      console.error('Navigation error:', error);
+    }
+  }
+
+  navigateToRegister() {
+    console.log('Register button clicked!');
+    try {
+      this.router.navigate(['/register']);
+      console.log('Navigation to register attempted');
+    } catch (error) {
+      console.error('Navigation error:', error);
+    }
+  }
+
   // Toggle a single card's flipped state
   toggleFlip(f: Feature) {
     f.flipped = !f.flipped;
