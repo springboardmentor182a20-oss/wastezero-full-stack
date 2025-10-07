@@ -1,0 +1,6 @@
+.create-page.container{padding:24px}
+.create-page h1{margin:0}
+.form-row{margin:12px 0;display:flex;flex-direction:column}
+.form-row label{font-weight:600;margin-bottom:6px}
+.form-row input,.form-row textarea{padding:8px;border:1px solid #ddd;border-radius:6px}
+.form-actions{display:flex;gap:8px;margin-top:16px}
