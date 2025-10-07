@@ -5,10 +5,10 @@ import { trigger, transition, style, animate, query, group, animateChild } from 
 
 @Component({
   selector: 'app-root',
- group-A-features/unittesting-SatyaMythri
+ 
   standalone: true,
 
- main-group-A
+ 
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],
   animations: [
