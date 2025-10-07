@@ -1,4 +1,4 @@
- group-A-features/unittesting-SatyaMythri
+ 
  HEAD
 # wastezero-full-stack
 
@@ -10,4 +10,4 @@
 # wastezero-full-stack
 
 # main-group-A branch
- main-group-A
+
