@@ -16,15 +16,15 @@
 
       <!-- Right side -->
       <div class="nav-right">
-        <span class="role-badge">Volunteer</span>
-        <button class="icon-btn">
+        <span class="role-badge">{{ user?.role || 'User' }}</span>
+        <button class="icon-btn" (click)="logout()" title="Logout">
           <svg xmlns="http://www.w3.org/2000/svg" 
                class="icon" viewBox="0 0 24 24" fill="none" 
                stroke="currentColor">
             <path stroke-linecap="round" 
                   stroke-linejoin="round" 
                   stroke-width="2" 
-                  d="M15 17h5l-1.405-1.405M19 13V7a2 2 0 00-2-2h-3.586a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 009.586 2H7a2 2 0 00-2 2v6M7 13h.01M7 17h.01M7 21h.01M3 17h.01M3 13h.01M3 9h.01M3 5h.01" />
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
           </svg>
         </button>
       </div>
@@ -35,10 +35,10 @@
     <!-- ✅ Left Sidebar -->
     <aside class="sidebar">
       <div class="profile">
-        <div class="avatar">TV</div>
+        <div class="avatar">{{ user?.name?.charAt(0)?.toUpperCase() || 'U' }}{{ user?.name?.split(' ')[1]?.charAt(0)?.toUpperCase() || 'S' }}</div>
         <div>
-          <h2 class="profile-name">Test Volunteer</h2>
-          <p class="profile-role">Volunteer</p>
+          <h2 class="profile-name">{{ user?.name || 'User' }}</h2>
+          <p class="profile-role">{{ user?.role || 'User' }}</p>
         </div>
       </div>
 
