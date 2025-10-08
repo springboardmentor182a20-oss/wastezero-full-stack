@@ -7,6 +7,19 @@ import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+ 
+import { ReactiveFormsModule } from '@angular/forms'; 
+
+@NgModule({
+	declarations: [],
+		imports: [
+			BrowserModule,
+			BrowserAnimationsModule,
+			HttpClientModule,
+			AppRoutingModule,
+			ReactiveFormsModule,
+			AppComponent
+
 
 @NgModule({
 	declarations: [AppComponent],
@@ -16,6 +29,7 @@ import { AppComponent } from './app.component';
 			RouterModule,
 			HttpClientModule,
 			AppRoutingModule
+ 
 		],
 	providers: [],
 	bootstrap: [AppComponent]
