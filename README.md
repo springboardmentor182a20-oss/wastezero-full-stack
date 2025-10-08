@@ -43,4 +43,14 @@ git config <email>
 base branch = main-group branch.....
 
 
+------ 
+
+git rm -r --cached node_modules
+git rm <filename> - removes unwanted files from the commit.
+
+
+
+
+
+
 
