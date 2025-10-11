@@ -1,0 +1,21 @@
+.chat-container {
+  width: 480px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+}
+.messages {
+  height: 300px;
+  overflow-y: auto;
+  padding: 10px;
+  border: 1px solid #eef2f7;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  background: #fbfbff;
+}
+.message { margin-bottom: 8px; }
+.input-area { display:flex; gap:8px; }
+input { flex:1; padding:8px; border-radius:6px; border:1px solid #ddd; }
+button { padding:8px 14px; border-radius:6px; border:none; background:#2563eb; color:white; cursor:pointer; }
