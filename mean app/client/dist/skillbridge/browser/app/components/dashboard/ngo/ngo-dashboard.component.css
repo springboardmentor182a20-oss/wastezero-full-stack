@@ -45,6 +45,19 @@
 .btn-outline { border: 1px solid #e5e7eb; padding: .25rem .5rem; border-radius: 6px; background: transparent; }
 .small { font-size: .875rem; }
 
+/* Make controls visibly interactive */
+.btn-secondary, .btn-ghost, .btn-outline, .btn-icon, .quick-action, .link-btn {
+  cursor: pointer;
+  transition: background-color 120ms ease, transform 100ms ease, box-shadow 120ms ease;
+}
+
+.btn-secondary:hover { background-color: #e9eef2; }
+.btn-ghost:hover { background-color: rgba(15,23,42,0.04); }
+.btn-outline:hover { background-color: rgba(0,0,0,0.03); transform: translateY(-1px); }
+.btn-icon:hover { background-color: rgba(0,0,0,0.03); border-radius: 6px; }
+.quick-action:hover { box-shadow: 0 4px 10px rgba(2,6,23,0.08); transform: translateY(-3px); }
+.link-btn:hover { text-decoration: underline; }
+
 .grid-cols-4 { grid-template-columns: repeat(4, 1fr); }
 .stat-card { border-radius: 8px; padding: 1rem; text-align: center; }
 .stat-card.blue { background: #eff6ff; }

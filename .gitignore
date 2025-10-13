@@ -1,6 +1,7 @@
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
+mean app/client/dist/
 /dist
 /tmp
 /out-tsc
@@ -8,6 +9,7 @@
 
 # Node
 /node_modules
+/home/cyborg/Desktop/skillbridge/skillbridge-ngo-dashboard/mean app/node_modules
 /mean app/server/node_modules
 npm-debug.log
 yarn-error.log
@@ -24,6 +26,7 @@ yarn-error.log
 
 # Visual Studio Code
 .vscode/*
+/home/cyborg/Desktop/skillbridge/skillbridge-ngo-dashboard/mean app/client/.vscode
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
@@ -31,7 +34,9 @@ yarn-error.log
 .history/*
 
 # Miscellaneous
+.angular/
 /.angular/cache
+/home/cyborg/Desktop/skillbridge/skillbridge-ngo-dashboard/mean app/client/.angular/cache
 .sass-cache/
 /connect.lock
 /coverage

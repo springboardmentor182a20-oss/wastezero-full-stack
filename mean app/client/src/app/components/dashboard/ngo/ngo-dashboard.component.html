@@ -51,22 +51,26 @@
             <h3>Overview</h3>
           </div>
           <div class="card-content">
-            <div class="grid grid-cols-4 gap-4">
-              <div class="stat-card blue">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Active Opportunities</div>
-              </div>
-              <div class="stat-card green">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Applications</div>
-              </div>
-              <div class="stat-card purple">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Active Volunteers</div>
-              </div>
-              <div class="stat-card yellow">
-                <div class="stat-number">0</div>
-                <div class="stat-label">Pending Applications</div>
+            <div *ngIf="loading" class="py-6 text-center">Loading overview…</div>
+            <div *ngIf="error" class="py-6 text-center text-red-600">{{ error }}</div>
+            <div *ngIf="!loading">
+              <div class="grid grid-cols-4 gap-4">
+                <div class="stat-card blue">
+                  <div class="stat-number">{{ data?.applications?.totalReceived ?? 0 }}</div>
+                  <div class="stat-label">Active Opportunities</div>
+                </div>
+                <div class="stat-card green">
+                  <div class="stat-number">{{ data?.applications?.totalReceived ?? 0 }}</div>
+                  <div class="stat-label">Applications</div>
+                </div>
+                <div class="stat-card purple">
+                  <div class="stat-number">{{ data?.volunteers ?? 0 }}</div>
+                  <div class="stat-label">Active Volunteers</div>
+                </div>
+                <div class="stat-card yellow">
+                  <div class="stat-number">{{ data?.applications?.pendingCount ?? 0 }}</div>
+                  <div class="stat-label">Pending Applications</div>
+                </div>
               </div>
             </div>
           </div>
@@ -79,15 +83,20 @@
             <button class="btn-outline small" type="button" (click)="onViewAllApplications()">View All</button>
           </div>
           <div class="card-content">
-            <div class="bg-gray-50 rounded-lg p-6">
-              <div class="flex items-start justify-between mb-3">
-                <div>
-                  <h4 class="font-semibold text-gray-900">John Doe</h4>
-                  <p class="text-sm text-gray-600">Applied for: Website Redesign for Local Shelter</p>
+            <div *ngIf="loading" class="py-6 text-center">Loading recent applications…</div>
+            <div *ngIf="error" class="py-6 text-center text-red-600">{{ error }}</div>
+            <div *ngIf="!loading && !error">
+              <!-- The backend currently doesn't return latestApplications for NGO endpoint; keep a placeholder card. -->
+              <div class="bg-gray-50 rounded-lg p-6">
+                <div class="flex items-start justify-between mb-3">
+                  <div>
+                    <h4 class="font-semibold text-gray-900">John Doe</h4>
+                    <p class="text-sm text-gray-600">Applied for: Website Redesign for Local Shelter</p>
+                  </div>
+                  <span class="badge-pending">pending</span>
                 </div>
-                <span class="badge-pending">pending</span>
+                <p class="text-sm text-gray-600 leading-relaxed">I have 5 years of experience in web development and design. I've worked with several nonprofits before and would love to help improve your online presence.</p>
               </div>
-              <p class="text-sm text-gray-600 leading-relaxed">I have 5 years of experience in web development and design. I've worked with several nonprofits before and would love to help improve your online presence.</p>
             </div>
           </div>
         </div>
