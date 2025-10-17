@@ -20,4 +20,26 @@ describe('MessageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  // Add more unit tests for MessageComponent
+  it('should display the correct message', () => {
+    component.message = 'Hello World!';
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.textContent).toContain('Hello World!');
+  });
+
+  it('should apply the correct CSS class for success', () => {
+    component.type = 'success';
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.success')).toBeTruthy();
+  });
+
+  it('should apply the correct CSS class for error', () => {
+    component.type = 'error';
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('.error')).toBeTruthy();
+  });
 });

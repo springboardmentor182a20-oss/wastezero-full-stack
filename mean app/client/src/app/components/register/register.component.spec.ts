@@ -1,4 +1,4 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RegisterComponent } from './register.component';
 import { AuthService } from '../../services/auth.service';
@@ -83,4 +83,26 @@ describe('RegisterComponent', () => {
     expect(routerSpy.navigate).toHaveBeenCalledWith(['/login']);
   });
 
+  it('should call AuthService.register and navigate on success', fakeAsync(() => {
+    component.email = 'test@example.com';
+    component.password = '123456';
+    component.confirmPassword = '123456';
+    component.role = 'volunteer';
+    authService.register = jasmine.createSpy().and.returnValue(of({}));
+    component.onRegister();
+    expect(authService.register).toHaveBeenCalled();
+    tick(2000);
+    expect(routerSpy.navigate).toHaveBeenCalledWith(['/dashboard']);
+  }));
+
+  it('should show error on registration failure', () => {
+    component.email = 'test@example.com';
+    component.password = '123456';
+    component.confirmPassword = '123456';
+    component.role = 'ngo';
+    authService.register = jasmine.createSpy().and.returnValue(throwError(() => ({ message: 'Registration failed' })));
+    component.onRegister();
+    expect(component.errorMessage).toBe('Registration failed');
+    expect(component.isLoading).toBeFalse();
+  });
 });
