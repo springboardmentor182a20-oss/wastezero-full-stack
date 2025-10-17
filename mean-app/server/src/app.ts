@@ -14,6 +14,8 @@ import userRoutes from './api/modules/user/user.routes';
 import opportunityRoutes from './api/modules/opportunity/opportunity.routes';
 import applicationRoutes from './api/modules/application/application.routes';
 import dashboardRoutes from './api/modules/dashboard/dashboard.routes';
+import messageRoutes from './api/modules/message/message.routes';
+import chatRoutes from './api/modules/chat/chat.routes';
 import connectDB from './config/db';
 
 connectDB();
@@ -465,5 +467,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/opportunities', opportunityRoutes);
 app.use('/api/applications', applicationRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+app.use('/api/messages', messageRoutes);
+app.use('/api/chats', chatRoutes);
 
 export default app;

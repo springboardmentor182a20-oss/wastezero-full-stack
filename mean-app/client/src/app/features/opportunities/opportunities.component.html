@@ -1,0 +1,593 @@
+<div class="opportunities-container">
+  <!-- Debug Info -->
+  <div style="background: #fff3cd; padding: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #ffc107;">
+    <strong>Debug Info:</strong><br>
+    User Role: <span style="color: red; font-weight: bold;">{{ userRole }}</span><br>
+    User ID: {{ userId }}<br>
+    <span *ngIf="userRole !== 'volunteer'" style="color: red;">
+      ⚠️ You must be logged in as a VOLUNTEER to apply to opportunities!
+    </span>
+  </div>
+
+  <!-- Header -->
+  <div class="opportunities-header">
+    <div class="header-content">
+      <div class="header-text">
+        <h1>{{ userRole === 'ngo' ? 'Your Opportunities' : 'Volunteering Opportunities' }}</h1>
+        <p class="subtitle">{{ userRole === 'ngo' ? 'Manage your volunteering opportunities' : 'Find opportunities that match your skills and interests' }}</p>
+      </div>
+      <button *ngIf="userRole === 'ngo'" class="btn-create-opportunity" (click)="openCreateModal()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Create Opportunity
+      </button>
+    </div>
+  </div>
+
+  <!-- Success/Error Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Filters Section -->
+  <div class="filters-section">
+    <div class="filter-row">
+      <!-- Skills Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Skills</label>
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            type="text"
+            [(ngModel)]="searchTerm"
+            (input)="onSearchChange()"
+            placeholder="Search skills..."
+            class="search-input"
+          />
+        </div>
+        <div class="filter-tags">
+          <button 
+            *ngFor="let skill of availableSkills.slice(0, 5)" 
+            class="filter-tag"
+            [class.active]="selectedSkills.includes(skill)"
+            (click)="toggleSkillFilter(skill)">
+            {{ skill }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Location Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Location</label>
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 20 20" fill="none">
+            <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <input
+            type="text"
+            placeholder="Search locations..."
+            class="search-input"
+          />
+        </div>
+        <div class="filter-tags">
+          <button 
+            *ngFor="let location of availableLocations.slice(0, 5)" 
+            class="filter-tag"
+            [class.active]="selectedLocations.includes(location)"
+            (click)="toggleLocationFilter(location)">
+            {{ location }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Status</label>
+        <select class="status-select" [(ngModel)]="selectedStatus" (change)="onStatusChange()">
+          <option value="all">All</option>
+          <option value="open">Open</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="reset-filters-btn" (click)="resetFilters()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M3 5v3h3M13 11v-3h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Reset Filters
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading opportunities...</p>
+  </div>
+
+  <!-- Opportunities List -->
+  <div *ngIf="!isLoading && filteredOpportunities.length > 0" class="opportunities-list">
+    <div *ngFor="let opportunity of filteredOpportunities" class="opportunity-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <div class="header-content">
+          <h3 class="opportunity-title">{{ opportunity.title }}</h3>
+          <p class="ngo-name">{{ opportunity.ngo_id.organizationName || 'NGO ID: ' + opportunity.ngo_id._id }}</p>
+        </div>
+        <span class="status-badge" [class.open]="opportunity.status === 'open'" [class.closed]="opportunity.status === 'closed'">
+          {{ opportunity.status | titlecase }}
+        </span>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <p class="opportunity-description">{{ opportunity.description }}</p>
+
+        <!-- Skills Tags -->
+        <div class="skills-tags">
+          <span *ngFor="let skill of opportunity.required_skills" class="skill-tag">
+            {{ skill }}
+          </span>
+        </div>
+
+        <!-- Meta Info -->
+        <div class="meta-info">
+          <div class="meta-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 14s6-4.5 6-8a6 6 0 1 0-12 0c0 3.5 6 8 6 8z" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="8" cy="6" r="2" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+            <span>{{ opportunity.location }}</span>
+          </div>
+          <div class="meta-item">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 4v4l3 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span>{{ opportunity.duration }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="card-footer">
+        <button class="btn-view-details" (click)="viewDetails(opportunity)">
+          View details
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M6 12l4-4-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        
+        <!-- Volunteer: Show Apply Button -->
+        <button 
+          *ngIf="userRole === 'volunteer'"
+          class="btn-apply" 
+          (click)="applyToOpportunity(opportunity)"
+          [disabled]="opportunity.status === 'closed' || isLoading">
+          Apply
+        </button>
+        
+        <!-- NGO: Show Edit and Delete Buttons -->
+        <div *ngIf="userRole === 'ngo'" class="ngo-actions">
+          <button class="btn-edit" (click)="editOpportunity(opportunity)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M11.5 1.5l3 3L5 14H2v-3L11.5 1.5z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Edit
+          </button>
+          <button class="btn-delete" (click)="deleteOpportunity(opportunity)">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M2 4h12M5 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M13 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredOpportunities.length === 0" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="35" stroke="#E5E7EB" stroke-width="4"/>
+      <path d="M30 40h20M40 30v20" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h3>No Opportunities Found</h3>
+    
+    <!-- NGO specific messages -->
+    <p *ngIf="userRole === 'ngo' && selectedSkills.length === 0 && selectedLocations.length === 0 && !searchTerm">
+      You haven't created any opportunities yet. Click "Create Opportunity" on your dashboard to get started!
+    </p>
+    
+    <!-- Volunteer specific messages -->
+    <p *ngIf="userRole !== 'ngo' && selectedSkills.length === 0 && selectedLocations.length === 0 && !searchTerm">
+      There are no open opportunities at the moment. Check back later!
+    </p>
+    
+    <!-- Filter messages -->
+    <p *ngIf="selectedSkills.length > 0 || selectedLocations.length > 0 || searchTerm">
+      No opportunities match your filters. Try adjusting your search criteria.
+    </p>
+    
+    <button class="btn-primary" (click)="resetFilters()" *ngIf="selectedSkills.length > 0 || selectedLocations.length > 0 || searchTerm">
+      Clear Filters
+    </button>
+  </div>
+</div>
+
+<!-- Details Modal -->
+<div class="modal-overlay" *ngIf="showDetailsModal" (click)="closeDetailsModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()" *ngIf="selectedOpportunity">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2>{{ selectedOpportunity.title }}</h2>
+      <button class="close-btn" (click)="closeDetailsModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <!-- Status Badge -->
+      <div class="modal-status">
+        <span class="status-badge large" [class.open]="selectedOpportunity.status === 'open'" [class.closed]="selectedOpportunity.status === 'closed'">
+          {{ selectedOpportunity.status | titlecase }}
+        </span>
+      </div>
+
+      <!-- NGO Information -->
+      <div class="detail-section">
+        <h3>Organization</h3>
+        <p class="ngo-info">{{ selectedOpportunity.ngo_id.organizationName || 'Organization' }}</p>
+        <p class="ngo-description" *ngIf="selectedOpportunity.ngo_id.organizationDescription">
+          {{ selectedOpportunity.ngo_id.organizationDescription }}
+        </p>
+      </div>
+
+      <!-- Description -->
+      <div class="detail-section">
+        <h3>About this Opportunity</h3>
+        <p class="full-description">{{ selectedOpportunity.description }}</p>
+      </div>
+
+      <!-- Required Skills -->
+      <div class="detail-section">
+        <h3>Required Skills</h3>
+        <div class="skills-tags-modal">
+          <span *ngFor="let skill of selectedOpportunity.required_skills" class="skill-tag-modal">
+            {{ skill }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Details Grid -->
+      <div class="detail-section">
+        <h3>Opportunity Details</h3>
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M10 17.5s7.5-5.625 7.5-10A7.5 7.5 0 1 0 2.5 7.5c0 4.375 7.5 10 7.5 10z" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="10" cy="7.5" r="2.5" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="detail-text">
+              <label>Location</label>
+              <span>{{ selectedOpportunity.location }}</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 5v5l3.75 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="detail-text">
+              <label>Duration</label>
+              <span>{{ selectedOpportunity.duration }}</span>
+            </div>
+          </div>
+
+          <div class="detail-item">
+            <div class="detail-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="5" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M7 3v4M13 3v4M3 9h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="detail-text">
+              <label>Posted On</label>
+              <span>{{ formatDate(selectedOpportunity.createdAt || '') }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeDetailsModal()">
+        Close
+      </button>
+      
+      <!-- Only show Apply button for Volunteers -->
+      <button 
+        *ngIf="userRole === 'volunteer'"
+        class="btn-apply-modal" 
+        (click)="applyToOpportunity(selectedOpportunity); closeDetailsModal()"
+        [disabled]="selectedOpportunity.status === 'closed' || isLoading">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M16 10l-6 6-6-6M10 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Apply Now
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal-overlay" *ngIf="showEditModal" (click)="closeEditModal()">
+  <div class="modal-content edit-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2>Edit Opportunity</h2>
+      <button class="close-btn" (click)="closeEditModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form class="edit-form">
+        <!-- Title -->
+        <div class="form-group">
+          <label for="editTitle">Title *</label>
+          <input
+            id="editTitle"
+            type="text"
+            [(ngModel)]="editForm.title"
+            name="title"
+            class="form-input"
+            placeholder="Enter opportunity title"
+            required
+          />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="editDescription">Description *</label>
+          <textarea
+            id="editDescription"
+            [(ngModel)]="editForm.description"
+            name="description"
+            class="form-textarea"
+            rows="5"
+            placeholder="Describe the opportunity in detail"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="editLocation">Location</label>
+          <input
+            id="editLocation"
+            type="text"
+            [(ngModel)]="editForm.location"
+            name="location"
+            class="form-input"
+            placeholder="Enter location"
+          />
+        </div>
+
+        <!-- Duration -->
+        <div class="form-group">
+          <label for="editDuration">Duration</label>
+          <input
+            id="editDuration"
+            type="text"
+            [(ngModel)]="editForm.duration"
+            name="duration"
+            class="form-input"
+            placeholder="e.g., 4 hours, 2 weeks"
+          />
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label for="editStatus">Status</label>
+          <select
+            id="editStatus"
+            [(ngModel)]="editForm.status"
+            name="status"
+            class="form-select"
+          >
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+
+        <!-- Required Skills -->
+        <div class="form-group">
+          <label>Required Skills</label>
+          <div class="skills-input-wrapper">
+            <input
+              #newSkillInput
+              type="text"
+              class="form-input"
+              placeholder="Type a skill and press Enter"
+              (keydown.enter)="$event.preventDefault(); addSkillToEdit(newSkillInput)"
+            />
+            <button type="button" class="btn-add-skill" (click)="addSkillToEdit(newSkillInput)">
+              Add
+            </button>
+          </div>
+          <div class="skills-tags-edit" *ngIf="editForm.required_skills.length > 0">
+            <span *ngFor="let skill of editForm.required_skills" class="skill-tag-edit">
+              {{ skill }}
+              <button type="button" class="remove-skill" (click)="removeSkillFromEdit(skill)">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M10.5 3.5L3.5 10.5M3.5 3.5l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeEditModal()" [disabled]="isLoading">
+        Cancel
+      </button>
+      <button class="btn-primary" (click)="saveOpportunity()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Save Changes</span>
+        <span *ngIf="isLoading">Saving...</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Create Modal -->
+<div class="modal-overlay" *ngIf="showCreateModal" (click)="closeCreateModal()">
+  <div class="modal-content edit-modal" (click)="$event.stopPropagation()">
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <h2>Create New Opportunity</h2>
+      <button class="close-btn" (click)="closeCreateModal()">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+      <form class="edit-form">
+        <!-- Title -->
+        <div class="form-group">
+          <label for="createTitle">Title *</label>
+          <input
+            id="createTitle"
+            type="text"
+            [(ngModel)]="createForm.title"
+            name="title"
+            class="form-input"
+            placeholder="Enter opportunity title"
+            required
+          />
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="createDescription">Description *</label>
+          <textarea
+            id="createDescription"
+            [(ngModel)]="createForm.description"
+            name="description"
+            class="form-textarea"
+            rows="5"
+            placeholder="Describe the opportunity in detail"
+            required
+          ></textarea>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label for="createLocation">Location</label>
+          <input
+            id="createLocation"
+            type="text"
+            [(ngModel)]="createForm.location"
+            name="location"
+            class="form-input"
+            placeholder="Enter location"
+          />
+        </div>
+
+        <!-- Duration -->
+        <div class="form-group">
+          <label for="createDuration">Duration</label>
+          <input
+            id="createDuration"
+            type="text"
+            [(ngModel)]="createForm.duration"
+            name="duration"
+            class="form-input"
+            placeholder="e.g., 4 hours, 2 weeks"
+          />
+        </div>
+
+        <!-- Status -->
+        <div class="form-group">
+          <label for="createStatus">Status</label>
+          <select
+            id="createStatus"
+            [(ngModel)]="createForm.status"
+            name="status"
+            class="form-select"
+          >
+            <option value="open">Open</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+
+        <!-- Required Skills -->
+        <div class="form-group">
+          <label>Required Skills</label>
+          <div class="skills-input-wrapper">
+            <input
+              #createSkillInput
+              type="text"
+              class="form-input"
+              placeholder="Type a skill and press Enter"
+              (keydown.enter)="$event.preventDefault(); addSkillToCreate(createSkillInput)"
+            />
+            <button type="button" class="btn-add-skill" (click)="addSkillToCreate(createSkillInput)">
+              Add
+            </button>
+          </div>
+          <div class="skills-tags-edit" *ngIf="createForm.required_skills.length > 0">
+            <span *ngFor="let skill of createForm.required_skills" class="skill-tag-edit">
+              {{ skill }}
+              <button type="button" class="remove-skill" (click)="removeSkillFromCreate(skill)">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M10.5 3.5L3.5 10.5M3.5 3.5l7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </span>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn-secondary" (click)="closeCreateModal()" [disabled]="isLoading">
+        Cancel
+      </button>
+      <button class="btn-create-submit" (click)="createOpportunity()" [disabled]="isLoading">
+        <span *ngIf="!isLoading">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          Create Opportunity
+        </span>
+        <span *ngIf="isLoading">Creating...</span>
+      </button>
+    </div>
+  </div>
+</div>

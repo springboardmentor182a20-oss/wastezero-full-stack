@@ -1,0 +1,132 @@
+<div class="page-container">
+  <!-- Header Section -->
+  <div class="page-header">
+    <div class="header-content">
+      <h1 class="page-title">Your Opportunities</h1>
+      <p class="page-subtitle">Manage your volunteering opportunities</p>
+    </div>
+    <button class="btn-create-opportunity" (click)="createNewOpportunity()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Create New Opportunity
+    </button>
+  </div>
+
+  <!-- Alerts -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Filter Controls -->
+  <div class="controls-section">
+    <!-- Filter Tabs -->
+    <div class="filter-tabs">
+      <button 
+        class="filter-tab"
+        [class.active]="activeTab === 'all'"
+        (click)="setActiveTab('all')">
+        All <span class="tab-count">({{ getTabCount('all') }})</span>
+      </button>
+      <button 
+        class="filter-tab"
+        [class.active]="activeTab === 'open'"
+        (click)="setActiveTab('open')">
+        Open <span class="tab-count">({{ getTabCount('open') }})</span>
+      </button>
+      <button 
+        class="filter-tab"
+        [class.active]="activeTab === 'closed'"
+        (click)="setActiveTab('closed')">
+        Closed <span class="tab-count">({{ getTabCount('closed') }})</span>
+      </button>
+    </div>
+
+    <!-- Dropdown Control -->
+    <div class="dropdown-control">
+      <select class="filter-select" [(ngModel)]="sortBy" (change)="applySorting()">
+        <option value="all">All Opportunities</option>
+        <option value="recent">Most Recent</option>
+        <option value="oldest">Oldest First</option>
+        <option value="applications">Most Applications</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading opportunities...</p>
+  </div>
+
+  <!-- Opportunities Grid -->
+  <div *ngIf="!isLoading && filteredOpportunities.length > 0" class="opportunities-grid">
+    <div *ngFor="let opportunity of filteredOpportunities" class="opportunity-card">
+      <!-- Card Header -->
+      <div class="card-header">
+        <h3 class="card-title">{{ opportunity.title }}</h3>
+        <span class="status-badge" [class.status-open]="opportunity.status === 'open'" 
+                                    [class.status-closed]="opportunity.status === 'closed'">
+          {{ opportunity.status | titlecase }}
+        </span>
+      </div>
+
+      <!-- Card Body -->
+      <div class="card-body">
+        <p class="card-description">{{ opportunity.description }}</p>
+
+        <!-- Skills Tags -->
+        <div class="skills-container">
+          <span *ngFor="let skill of opportunity.required_skills" class="skill-tag" 
+                [style.backgroundColor]="getSkillColor(skill)">
+            {{ skill }}
+          </span>
+        </div>
+
+        <!-- Info Row -->
+        <div class="info-row">
+          <div class="info-item">
+            <svg class="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" stroke-width="2"/>
+              <circle cx="12" cy="10" r="3" stroke="currentColor" stroke-width="2"/>
+            </svg>
+            <span class="info-text">{{ opportunity.location }}</span>
+          </div>
+          <div class="info-item">
+            <svg class="info-icon" width="16" height="16" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+              <path d="M12 6v6l4 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <span class="info-text">{{ opportunity.duration }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Footer -->
+      <div class="card-footer">
+        <button class="btn-link" (click)="viewDetails(opportunity)">
+          View details →
+        </button>
+        <button class="btn-edit" (click)="editOpportunity(opportunity)">
+          Edit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredOpportunities.length === 0" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="35" stroke="#E5E7EB" stroke-width="4"/>
+      <path d="M30 40h20M40 30v20" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h3>No opportunities found</h3>
+    <p>Create your first opportunity to start finding volunteers!</p>
+    <button class="btn-create-first" (click)="createNewOpportunity()">
+      Create Opportunity
+    </button>
+  </div>
+</div>

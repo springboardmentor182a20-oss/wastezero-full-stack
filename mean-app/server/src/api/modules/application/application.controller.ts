@@ -6,6 +6,8 @@ import {
   updateApplicationStatusService,
   getApplicationByIdService
 } from './application.service';
+import { createMessage } from '../message/message.controller';
+import { createChatForApplication } from '../chat/chat.controller';
 
 // Extend Request interface to include user info from JWT
 interface AuthRequest extends Request {
@@ -199,6 +201,52 @@ export const updateApplicationStatus = async (req: AuthRequest, res: Response) =
     }
 
     const application = await updateApplicationStatusService(id, { status }, ngoId);
+
+    // Create message notification for volunteer
+    try {
+      const populatedApp: any = await getApplicationByIdService(id);
+      
+      if (populatedApp && populatedApp.volunteer_id) {
+        const volunteerIdStr = typeof populatedApp.volunteer_id === 'object' 
+          ? populatedApp.volunteer_id._id.toString() 
+          : populatedApp.volunteer_id.toString();
+        
+        const opportunityTitle = typeof populatedApp.opportunity_id === 'object'
+          ? populatedApp.opportunity_id.title
+          : 'an opportunity';
+
+        if (status === 'accepted') {
+          // Create chat for accepted application
+          try {
+            await createChatForApplication(id, volunteerIdStr, ngoId);
+            console.log(`✅ Chat created for application ${id}`);
+          } catch (chatError) {
+            console.error('Error creating chat:', chatError);
+          }
+
+          await createMessage(
+            volunteerIdStr,
+            ngoId,
+            '✅ Application Accepted!',
+            `Congratulations! Your application for "${opportunityTitle}" has been accepted. You can now chat with the NGO!`,
+            'application_accepted',
+            id
+          );
+        } else if (status === 'rejected') {
+          await createMessage(
+            volunteerIdStr,
+            ngoId,
+            '❌ Application Update',
+            `We regret to inform you that your application for "${opportunityTitle}" was not successful this time. Don't give up! There are many other opportunities waiting for you.`,
+            'application_rejected',
+            id
+          );
+        }
+      }
+    } catch (messageError) {
+      console.error('Error creating notification message:', messageError);
+      // Don't fail the request if message creation fails
+    }
 
     res.status(200).json({
       success: true,

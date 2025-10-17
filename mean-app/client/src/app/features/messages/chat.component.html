@@ -1,0 +1,86 @@
+<div class="chat-container">
+  <!-- Header -->
+  <div class="chat-header">
+    <button class="back-button" (click)="goBack()">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    
+    <div class="chat-header-info">
+      <div class="user-avatar">
+        {{ otherUserName.charAt(0).toUpperCase() }}
+      </div>
+      <div class="header-text">
+        <h2>{{ otherUserName }}</h2>
+        <p class="opportunity-title">{{ opportunityTitle }}</p>
+      </div>
+    </div>
+
+    <span *ngIf="socketService.isConnected()" class="connection-status" title="Real-time connection active">
+      <span class="status-dot"></span>
+    </span>
+  </div>
+
+  <!-- Error Message -->
+  <div *ngIf="errorMessage" class="error-banner">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading chat...</p>
+  </div>
+
+  <!-- Chat Messages -->
+  <div *ngIf="!isLoading && chat" class="messages-container" #messagesContainer>
+    <div class="messages-list">
+      <div 
+        *ngFor="let message of chat.messages" 
+        class="message-wrapper"
+        [class.sent]="isSentByMe(message)"
+        [class.received]="!isSentByMe(message)"
+      >
+        <div class="message-bubble">
+          <p class="message-content">{{ message.content }}</p>
+          <span class="message-time">{{ formatTime(message.timestamp) }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Input -->
+  <div *ngIf="!isLoading && chat" class="message-input-container">
+    <div class="input-wrapper">
+      <textarea
+        [(ngModel)]="newMessage"
+        (keypress)="onKeyPress($event)"
+        placeholder="Type a message..."
+        rows="1"
+        [disabled]="isSending"
+      ></textarea>
+      
+      <button 
+        class="send-button" 
+        (click)="sendMessage()"
+        [disabled]="!newMessage.trim() || isSending"
+      >
+        <svg *ngIf="!isSending" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 8L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div *ngIf="isSending" class="spinner-small"></div>
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && !chat" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 24 24" fill="none">
+      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3>Chat not available</h3>
+    <p>This chat can only be accessed for accepted applications.</p>
+    <button class="btn-primary" (click)="goBack()">Go Back</button>
+  </div>
+</div>

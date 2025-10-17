@@ -45,13 +45,31 @@
             <div class="action-card" *ngIf="currentUser.role === 'volunteer'">
               <h4>🎯 Find Opportunities</h4>
               <p>Discover volunteering opportunities that match your skills</p>
-              <button class="action-btn">Browse Opportunities</button>
+              <button class="action-btn" routerLink="/opportunities">Browse Opportunities</button>
+            </div>
+
+            <div class="action-card" *ngIf="currentUser.role === 'volunteer'">
+              <h4>📬 Messages</h4>
+              <p>Check your application status and notifications</p>
+              <button class="action-btn" routerLink="/messages">View Messages</button>
             </div>
             
             <div class="action-card" *ngIf="currentUser.role === 'ngo'">
               <h4>📝 Post Opportunity</h4>
               <p>Create new volunteering opportunities for your organization</p>
-              <button class="action-btn">Create Opportunity</button>
+              <button class="action-btn" routerLink="/opportunities" [queryParams]="{action: 'create'}">Create Opportunity</button>
+            </div>
+
+            <div class="action-card" *ngIf="currentUser.role === 'ngo'">
+              <h4>🎯 Manage Opportunities</h4>
+              <p>View and manage your organization's volunteering opportunities</p>
+              <button class="action-btn" routerLink="/opportunities">View Opportunities</button>
+            </div>
+
+            <div class="action-card" *ngIf="currentUser.role === 'ngo'">
+              <h4>📋 Manage Applications</h4>
+              <p>Review and manage volunteer applications to your opportunities</p>
+              <button class="action-btn" routerLink="/applications">View Applications</button>
             </div>
 
             <div class="action-card">

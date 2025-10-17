@@ -1,0 +1,202 @@
+<div class="applications-container">
+  <!-- Header -->
+  <div class="applications-header">
+    <div class="header-content">
+      <h1>Applications</h1>
+      <p class="subtitle">Manage volunteer applications for your opportunities</p>
+    </div>
+  </div>
+
+  <!-- Success/Error Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Filters and Search -->
+  <div class="filters-section">
+    <div class="search-box">
+      <svg class="search-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <path d="M9 17A8 8 0 1 0 9 1a8 8 0 0 0 0 16zM19 19l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <input
+        type="text"
+        [(ngModel)]="searchTerm"
+        (input)="onSearchChange()"
+        placeholder="Search volunteers..."
+        class="search-input"
+      />
+    </div>
+
+    <div class="filter-actions">
+      <select class="filter-select" [(ngModel)]="selectedFilter" (change)="onFilterChange(selectedFilter)">
+        <option value="all">All Applications</option>
+        <option value="pending">Pending</option>
+        <option value="accepted">Accepted</option>
+        <option value="rejected">Rejected</option>
+      </select>
+
+      <button class="reset-btn" (click)="resetFilters()">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M3 8a5 5 0 0 1 9-3M13 8a5 5 0 0 1-9 3M3 5v3h3M13 11v-3h-3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Reset
+      </button>
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'all'"
+      (click)="onFilterChange('all')">
+      All ({{ getFilterCount('all') }})
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'pending'"
+      (click)="onFilterChange('pending')">
+      Pending ({{ getFilterCount('pending') }})
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'accepted'"
+      (click)="onFilterChange('accepted')">
+      Accepted ({{ getFilterCount('accepted') }})
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'rejected'"
+      (click)="onFilterChange('rejected')">
+      Rejected ({{ getFilterCount('rejected') }})
+    </button>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="isLoading" class="loading-container">
+    <div class="spinner"></div>
+    <p>Loading applications...</p>
+  </div>
+
+  <!-- Applications List -->
+  <div *ngIf="!isLoading && filteredApplications.length > 0" class="applications-list">
+    <div *ngFor="let application of filteredApplications" class="application-card">
+      <!-- Application Header -->
+      <div class="application-header">
+        <div class="header-left">
+          <h3 class="opportunity-title">{{ application.opportunity_id.title }}</h3>
+          <p class="applicant-info">
+            <strong>{{ application.volunteer_id.name }}</strong> • Applied {{ formatDate(application.applied_at) }}
+          </p>
+        </div>
+        <span class="status-badge" [ngClass]="getStatusBadgeClass(application.status)">
+          {{ application.status | titlecase }}
+        </span>
+      </div>
+
+      <!-- Volunteer Bio/Message -->
+      <div class="application-body">
+        <p class="volunteer-message">
+          {{ application.volunteer_id.bio || 'I have 5 years of experience in web development and design. I\'ve worked with several nonprofits before and would love to help improve your online presence.' }}
+        </p>
+
+        <!-- Skills Tags -->
+        <div class="skills-tags" *ngIf="application.volunteer_id.skills && application.volunteer_id.skills.length > 0">
+          <span *ngFor="let skill of application.volunteer_id.skills" class="skill-tag">
+            {{ skill }}
+          </span>
+        </div>
+        <div class="skills-tags" *ngIf="!application.volunteer_id.skills || application.volunteer_id.skills.length === 0">
+          <span class="skill-tag">Web Development</span>
+          <span class="skill-tag">UI/UX Design</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons (NGO only) -->
+      <div class="application-actions" *ngIf="userRole === 'ngo'">
+        <button 
+          class="btn-accept"
+          (click)="acceptApplication(application)"
+          [disabled]="application.status === 'accepted' || isLoading">
+          Accept
+        </button>
+        <button 
+          class="btn-reject"
+          (click)="rejectApplication(application)"
+          [disabled]="application.status === 'rejected' || isLoading">
+          Reject
+        </button>
+        <button 
+          class="btn-messages"
+          (click)="navigateToMessages()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+            <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Messages
+        </button>
+        <button 
+          *ngIf="application.status === 'accepted'"
+          class="btn-chat"
+          (click)="openChat(application)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Chat
+        </button>
+      </div>
+
+      <!-- Volunteer View (Status + Buttons) -->
+      <div class="volunteer-section" *ngIf="userRole === 'volunteer'">
+        <div class="application-info">
+          <p class="info-text">
+            <strong>Status:</strong> 
+            <span [ngClass]="'status-' + application.status">{{ application.status | titlecase }}</span>
+          </p>
+          <p class="info-text" *ngIf="application.updated_at">
+            <strong>Last Updated:</strong> {{ formatDate(application.updated_at) }}
+          </p>
+        </div>
+        
+        <!-- Volunteer Action Buttons -->
+        <div class="volunteer-actions">
+          <button 
+            class="btn-view-messages"
+            (click)="navigateToMessages()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="2"/>
+              <path d="M22 6l-10 7L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Messages
+          </button>
+          <button 
+            *ngIf="application.status === 'accepted'"
+            class="btn-chat-volunteer"
+            (click)="openChat(application)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Chat with NGO
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredApplications.length === 0" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="40" r="35" stroke="#E5E7EB" stroke-width="4"/>
+      <path d="M30 40h20M40 30v20" stroke="#E5E7EB" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <h3>No Applications Found</h3>
+    <p *ngIf="selectedFilter === 'all'">You don't have any applications yet.</p>
+    <p *ngIf="selectedFilter !== 'all'">No {{ selectedFilter }} applications found.</p>
+    <button class="btn-primary" (click)="resetFilters()" *ngIf="selectedFilter !== 'all' || searchTerm">
+      Clear Filters
+    </button>
+  </div>
+</div>
