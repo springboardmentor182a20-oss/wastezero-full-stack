@@ -7,7 +7,7 @@ import { trigger, transition, style, animate, query, group, animateChild } from 
   selector: 'app-root',
  
   standalone: true,
-
+  imports: [RouterOutlet],
  
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.scss'],

@@ -1,0 +1,30 @@
+<div class="storage-info-banner">
+  <div class="banner-content">
+    <div class="icon">🔐</div>
+    <div class="info">
+      <div class="title">Storage Mode: {{ storageMode.mode }}</div>
+      <div class="description">{{ storageMode.description }}</div>
+    </div>
+    <button class="toggle-btn" (click)="toggleStorageMode()" *ngIf="false">
+      Switch Mode
+    </button>
+  </div>
+
+  <div class="help-text" *ngIf="storageMode.mode === 'LOCAL'">
+    <strong>💡 Want to use multiple accounts?</strong>
+    <ul>
+      <li>Open an <strong>Incognito/Private window</strong> for second account</li>
+      <li>Use a <strong>different browser</strong> (Chrome, Edge, Firefox)</li>
+      <li>Or enable SESSION mode (developer option)</li>
+    </ul>
+  </div>
+
+  <div class="help-text" *ngIf="storageMode.mode === 'SESSION'">
+    <strong>✅ Multi-Account Mode Enabled</strong>
+    <ul>
+      <li>Each tab can have a different logged-in user</li>
+      <li>Login as Volunteer in one tab, NGO in another</li>
+      <li>Session data is cleared when tab is closed</li>
+    </ul>
+  </div>
+</div>

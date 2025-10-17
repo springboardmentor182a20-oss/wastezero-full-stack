@@ -185,6 +185,28 @@ router.get('/ngo/:ngoId', getOpportunitiesByNGO);
  *       404:
  *         description: Opportunity not found
  */
+
+/**
+ * @swagger
+ * /api/opportunities/ngo/{ngoId}:
+ *   get:
+ *     tags: [Opportunities]
+ *     summary: Get all opportunities by NGO
+ *     description: Retrieve all opportunities created by a specific NGO
+ *     parameters:
+ *       - in: path
+ *         name: ngoId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: NGO user ID
+ *     responses:
+ *       200:
+ *         description: List of NGO opportunities
+ */
+router.get('/ngo/:ngoId', getOpportunitiesByNGO);
+
+// These routes MUST come after /ngo/:ngoId to avoid route conflicts
 router.get('/:id', getOpportunityById);
 router.put('/:id', updateOpportunity);
 router.delete('/:id', deleteOpportunity);
