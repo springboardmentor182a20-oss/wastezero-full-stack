@@ -4,6 +4,8 @@ import { Observable } from 'rxjs';
 
 export interface Opportunity {
   _id?: string;
+  // compatibility: templates sometimes use `id` instead of `_id`
+  id?: string;
   title: string;
   description?: string;
   tags?: string[];

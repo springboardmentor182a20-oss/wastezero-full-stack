@@ -3,6 +3,7 @@ import cors from "cors";
 import dotenv from "dotenv";
 import dashboardRoutes from "./api/modules/dashboard/dashboard.routes";
 import authRoutes from "./api/modules/auth/auth.routes";
+import setupSwagger from './docs/swagger';
 
 // Load environment variables
 dotenv.config();
@@ -20,6 +21,9 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+
+// Swagger/OpenAPI docs
+setupSwagger(app);
 
 // Health check route
 app.get("/api/health", (req, res) => {
