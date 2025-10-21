@@ -1,7 +1,7 @@
-import { Schema, model, Document } from "mongoose";
+import { Schema, model, Document, Types } from "mongoose";
 
 export interface IOpportunity extends Document {
-  ngo_id: string;
+  ngo_id: Types.ObjectId;
   title: string;
   description: string;
   required_skills: string[];

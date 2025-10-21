@@ -6,7 +6,7 @@ export const validate = (schema: Joi.ObjectSchema) => {
     const { error } = schema.validate(req.body);
     
     if (error) {
-      const errorMessage = error.details.map(detail => detail.message).join(', ');
+      const errorMessage = error.details.map((detail: any) => detail.message).join(', ');
       res.status(400).json({
         success: false,
         message: 'Validation error',
