@@ -1,0 +1,103 @@
+<!-- home.component.html -->
+<!-- Hero / background image with caption -->
+<section class="hero">
+  <div class="overlay">
+    <h1>Connecting Volunteers and NGOs through meaningful opportunities and skills</h1>
+    <p>Find opportunities that match your skills and interests, or connect with skilled volunteers to support your cause.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" (click)="navigateToLogin()">Login</button>
+      <button class="btn-secondary" (click)="navigateToRegister()">Register</button>
+    </div>
+  </div>
+</section>
+
+<!-- About: two sided (text left, image right) -->
+<section class="about">
+  <div class="container about-inner">
+    <div class="about-text">
+      <h2>{{ aboutTitle }}</h2>
+      <p>{{ aboutText }}</p>
+      <ul>
+        <li>Discover curated volunteering roles</li>
+        <li>Match your skills to meaningful impact</li>
+        <li>Simple application and communication tools</li>
+      </ul>
+    </div>
+
+    <div class="about-image">
+      <!-- replace src with your actual image under assets if available -->
+      <img src="/assets/about.png" alt="About SkillBridge" />
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="features-heading">Features & Services</h2>
+
+    <div class="features-grid">
+      <div
+        class="flip-card"
+        *ngFor="let f of features; trackBy: trackById"
+        [class.flipped]="f.flipped"
+      >
+        <div class="flip-card-inner">
+          <!-- FRONT -->
+          <div class="flip-card-front">
+            <h3 class="feature-title">{{ f.title }}</h3>
+            <button class="flip-btn" (click)="toggleFlip(f)">Click me</button>
+          </div>
+
+          <!-- BACK -->
+          <div class="flip-card-back">
+            <h3 class="feature-title">{{ f.title }}</h3>
+            <p class="feature-desc">{{ f.description }}</p>
+            <button class="close-btn" (click)="close(f)">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials">
+  <h2>What People Say</h2>
+
+  <div class="testimonial-wrapper">
+    <button class="nav-btn" (click)="prev()" [disabled]="currentIndex === 0">&lt;</button>
+
+    <div class="testimonial-cards">
+      <div *ngFor="let t of testimonials.slice(currentIndex, currentIndex + 2)" class="testimonial-card">
+        <p class="quote">“{{ t.quote }}”</p>
+        <h4 class="name">- {{ t.name }}</h4>
+      </div>
+    </div>
+
+    <button class="nav-btn" (click)="next()" [disabled]="currentIndex + 2 >= testimonials.length">&gt;</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-col">
+      <h4>Contact Us</h4>
+      <p>{{ contact.address }}</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Email</h4>
+      <p><a href="mailto:{{ contact.email }}">{{ contact.email }}</a></p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Phone</h4>
+      <p>{{ contact.phone }}</p>
+    </div>
+  </div>
+
+  <div class="copyright">
+    © 2025 SkillBridge. All rights reserved
+  </div>
+</footer>

@@ -1,0 +1,104 @@
+
+<div class="container">
+  <div class="card">
+    <div class="card-left">
+      <h2>Create Account</h2>
+      
+      <!-- Role Selection (Step 0) -->
+      <div *ngIf="currentStep === 0">
+        <h3>Choose Your Role</h3>
+        <div class="role-selection">
+          <div class="role-option" 
+               [class.selected]="role === 'volunteer'" 
+               (click)="selectRole('volunteer')">
+            <h4>I'm a Volunteer</h4>
+            <p>Looking to contribute my skills and time to meaningful causes</p>
+          </div>
+          <div class="role-option" 
+               [class.selected]="role === 'ngo'" 
+               (click)="selectRole('ngo')">
+            <h4>I'm an NGO</h4>
+            <p>Seeking skilled volunteers to support our organization's mission</p>
+          </div>
+        </div>
+        
+        <button *ngIf="role" (click)="nextStep()" class="next-btn">
+          Continue as {{ role === 'volunteer' ? 'Volunteer' : 'NGO' }}
+        </button>
+      </div>
+      
+      <!-- Step 1: Basic Registration -->
+      <div *ngIf="currentStep === 1">
+        <h3>{{ role === 'volunteer' ? 'Volunteer' : 'NGO' }} Registration</h3>
+        <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+          <input 
+            type="email" 
+            placeholder="Email Address *" 
+            [(ngModel)]="email" 
+            name="email" 
+            required 
+            email
+            class="form-input">
+          
+          <input 
+            type="text" 
+            placeholder="Username (optional)" 
+            [(ngModel)]="username" 
+            name="username"
+            class="form-input">
+          
+          <input 
+            type="password" 
+            placeholder="Password (min 6 characters) *" 
+            [(ngModel)]="password" 
+            name="password" 
+            required 
+            minlength="6"
+            class="form-input">
+          
+          <input 
+            type="password" 
+            placeholder="Confirm Password *" 
+            [(ngModel)]="confirmPassword" 
+            name="confirmPassword" 
+            required
+            class="form-input">
+          
+          <div *ngIf="errorMessage" class="error-message">
+            {{ errorMessage }}
+          </div>
+          
+          <div *ngIf="successMessage" class="success-message">
+            {{ successMessage }}
+          </div>
+          
+          <button type="submit" 
+                  [disabled]="isLoading || !registerForm.form.valid"
+                  class="submit-btn">
+            <span *ngIf="isLoading">Creating Account...</span>
+            <span *ngIf="!isLoading">Create Account</span>
+          </button>
+        </form>
+        
+        <button (click)="previousStep()" class="back-btn">Back to Role Selection</button>
+      </div>
+      
+      <p class="login-link">Already have an account? <a routerLink="/login">Login here</a></p>
+    </div>
+    
+    <div class="card-right">
+      <h2>Join SkillBridge!</h2>
+      <p>
+        Connect with like-minded people and organizations.<br>
+        Make a real difference in your community.<br>
+        Start your journey today!
+      </p>
+      <div class="features">
+        <div class="feature">✓ Match skills with opportunities</div>
+        <div class="feature">✓ Direct communication tools</div>
+        <div class="feature">✓ Track your impact</div>
+        <div class="feature">✓ Build meaningful connections</div>
+      </div>
+    </div>
+  </div>
+</div>
