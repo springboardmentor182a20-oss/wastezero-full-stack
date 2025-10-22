@@ -19,7 +19,7 @@ export const validate = (schema: Joi.ObjectSchema) => {
   };
 };
 
-// Validation schemas
+
 export const registerSchema = Joi.object({
   email: Joi.string().email().required().messages({
     'string.email': 'Please provide a valid email address',
