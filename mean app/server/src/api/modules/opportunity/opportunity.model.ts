@@ -1,6 +1,7 @@
 import { Schema, model, Document, Types } from "mongoose";
 
 export interface IOpportunity extends Document {
+  ngo_id: Types.ObjectId;
   ngo_id: Types.ObjectId;  // ✅ change here
   title: string;
   description: string;
