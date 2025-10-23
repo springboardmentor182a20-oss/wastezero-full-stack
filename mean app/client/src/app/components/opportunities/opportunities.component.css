@@ -1,0 +1,31 @@
+.opportunities-page.container{padding:24px}
+.page-header{display:flex;align-items:flex-start;gap:16px;justify-content:space-between}
+.page-header h1{margin:0;font-size:24px}
+.subtitle{color:#666;margin:4px 0 0}
+.actions{margin-left:auto}
+.btn{background:#007bff;color:#fff;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+.btn-primary{background:#0b84ff}
+.filters{display:flex;align-items:center;justify-content:space-between;margin:16px 0}
+.tabs .tab{background:#f5f5f5;border:1px solid #eee;padding:6px 10px;border-radius:6px;margin-right:8px}
+.tabs .tab.active{background:#fff;border-color:#ddd}
+.cards{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border:1px solid #eee;padding:18px;border-radius:8px}
+.card-header{display:flex;justify-content:space-between;align-items:center}
+.card-header h2{margin:0;font-size:18px}
+.badge{background:#eef6ff;color:#0366d6;padding:6px 10px;border-radius:20px;font-size:12px}
+.card-sub{color:#999;font-size:12px;margin-top:6px}
+.card-desc{margin:12px 0;color:#444}
+.tags{display:flex;gap:8px;margin:8px 0}
+.tag{background:#eef6ff;color:#0366d6;padding:6px 8px;border-radius:16px;font-size:12px}
+.meta{color:#888;font-size:13px;margin-top:8px}
+.card-footer{display:flex;justify-content:flex-start;align-items:center;gap:12px;margin-top:12px}
+.link{color:#0366d6;text-decoration:none}
+.btn-sm{background:#fff;border:1px solid #eee;padding:6px 10px;border-radius:6px;color:#000}
+
+/* Modal styles */
+.modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:1000}
+.modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,0.4)}
+.modal-panel{position:relative;background:#fff;padding:20px;border-radius:8px;max-width:800px;width:90%;z-index:1001}
+.modal-panel h2{margin-top:0}
+.modal-panel .muted{color:#666;font-size:13px}
+.modal-actions{display:flex;justify-content:flex-end;margin-top:12px}

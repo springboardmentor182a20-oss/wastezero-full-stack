@@ -2,6 +2,7 @@ import { Schema, model, Document, Types } from "mongoose";
 
 export interface IOpportunity extends Document {
   ngo_id: Types.ObjectId;
+  ngo_id: Types.ObjectId;  // ✅ change here
   title: string;
   description: string;
   required_skills: string[];
@@ -21,3 +22,4 @@ const opportunitySchema = new Schema<IOpportunity>({
 });
 
 export default model<IOpportunity>("Opportunity", opportunitySchema);
+

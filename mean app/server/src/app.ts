@@ -5,6 +5,7 @@ import dashboardRoutes from "./api/modules/dashboard/dashboard.routes";
 import authRoutes from "./api/modules/auth/auth.routes";
 import messageRoutes from "./api/modules/message/message.routes";
 
+import setupSwagger from './docs/swagger';
 
 dotenv.config();
 
@@ -24,6 +25,10 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/messages", messageRoutes);
 
 
+// Swagger/OpenAPI docs
+setupSwagger(app);
+
+// Health check route
 app.get("/api/health", (req, res) => {
   res.json({ 
     message: "Server is running!", 
