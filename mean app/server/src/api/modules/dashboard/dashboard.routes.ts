@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { getVolunteerDashboard, getNgoDashboard } from "./dashboard.controller";
-import authMiddleware from "../../../middlewares/auth"; // ensures req.user is set
+import { authenticate } from "../../../middleware/auth"; // ensures req.user is set
 
 const router = Router();
 
@@ -8,7 +8,7 @@ const router = Router();
 router.get("/", authMiddleware, getVolunteerDashboard);
 
 // role-based dashboards
-router.get("/volunteer", authMiddleware, getVolunteerDashboard);
-router.get("/ngo", authMiddleware, getNgoDashboard);
+router.get("/volunteer", authenticate, getVolunteerDashboard);
+router.get("/ngo", authenticate, getNgoDashboard);
 
 export default router;

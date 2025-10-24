@@ -1,0 +1,24 @@
+<div class="container">
+  <div class="verification-card">
+    <div *ngIf="isLoading" class="loading">
+      <h2>Verifying your email...</h2>
+      <p>Please wait while we verify your email address.</p>
+      <div class="spinner"></div>
+    </div>
+    
+    <div *ngIf="!isLoading && verificationResult.success" class="success">
+      <h2>✅ Email Verified!</h2>
+      <p>{{ verificationResult.message }}</p>
+      <p>You can now login to your account.</p>
+      <button (click)="goToLogin()" class="btn-primary">Go to Login</button>
+    </div>
+    
+    <div *ngIf="!isLoading && !verificationResult.success" class="error">
+      <h2>❌ Verification Failed</h2>
+      <p>{{ verificationResult.message }}</p>
+      <p>The verification link may have expired or is invalid.</p>
+      <button (click)="goToLogin()" class="btn-primary">Go to Login</button>
+      <button (click)="goToHome()" class="btn-secondary">Go to Home</button>
+    </div>
+  </div>
+</div>

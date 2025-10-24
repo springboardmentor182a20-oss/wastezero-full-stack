@@ -28,13 +28,11 @@ export class OpportunitiesComponent {
     this.router.navigate(['/opportunities/create']);
   }
 
-  openEdit(id?: string) {
-    if (!id) return;
+  openEdit(id: string) {
     this.router.navigate([`/opportunities/${id}/edit`]);
   }
 
-  openDetails(id?: string) {
-    if (!id) return;
+  openDetails(id: string) {
     this.svc.get(id).subscribe((res: any) => {
       this.selected = res.data || res;
     });

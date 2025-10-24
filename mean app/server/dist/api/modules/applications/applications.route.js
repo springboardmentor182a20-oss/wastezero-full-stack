@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const applications_controller_js_1 = require("./applications.controller.js");
+const router = (0, express_1.Router)();
+router.post("/", applications_controller_js_1.createApplication);
+router.get("/", applications_controller_js_1.getApplicationsByQuery);
+router.get("/:id", applications_controller_js_1.getApplicationById);
+router.patch("/:id/accept", applications_controller_js_1.acceptApplication);
+router.patch("/:id/reject", applications_controller_js_1.rejectApplication);
+exports.default = router;

@@ -3,7 +3,6 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Opportunity {
-  id?: string;
   _id?: string;
   title: string;
   description?: string;
