@@ -42,7 +42,7 @@
           
           <input 
             type="text" 
-            placeholder="Username (optional)" 
+            placeholder="Username" 
             [(ngModel)]="username" 
             name="username"
             class="form-input">
@@ -63,6 +63,65 @@
             name="confirmPassword" 
             required
             class="form-input">
+
+      
+          <!-- NGO-Specific Fields -->
+          <div *ngIf="role === 'ngo'" class="ngo-fields">
+            <h4>Organization Details</h4>
+            <input
+              type="text"
+              placeholder="Organization Name *"
+              [(ngModel)]="organizationName"
+              name="organizationName"
+              required
+              class="form-input"
+            />
+
+            <textarea
+              placeholder="Organization Description *"
+              [(ngModel)]="organizationDescription"
+              name="organizationDescription"
+              rows="3"
+              required
+              class="form-input"
+            ></textarea>
+          </div>
+
+          <!-- Volunteer-Specific Fields -->
+          <div *ngIf="role === 'volunteer'" class="volunteer-fields">
+            <h4>Your Skills & Experience</h4>
+
+            <div class="skill-input">
+              <input
+                type="text"
+                placeholder="Enter a skill"
+                [(ngModel)]="skillInput"
+                name="skillInput"
+                class="form-input"
+              />
+              <button type="button" class="add-skill-btn" (click)="addSkill()">Add</button>
+            </div>
+
+            <div class="skills-list" *ngIf="skills.length > 0">
+              <div class="skill-tag" *ngFor="let skill of skills; let i = index">
+                {{ skill }}
+                <span class="remove-skill" (click)="removeSkill(i)">×</span>
+              </div>
+            </div>
+
+            <select
+              [(ngModel)]="experienceLevel"
+              name="experienceLevel"
+              required
+              class="form-input"
+            >
+              <option value="" disabled selected>Select Experience Level *</option>
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Expert">Expert</option>
+            </select>
+          </div>
+
           
           <div *ngIf="errorMessage" class="error-message">
             {{ errorMessage }}

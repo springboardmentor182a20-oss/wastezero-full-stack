@@ -1,7 +1,11 @@
 import { Schema, model, Document, Types } from "mongoose";
 
 export interface IOpportunity extends Document {
+<<<<<<< Updated upstream
   ngo_id: Types.ObjectId;
+=======
+  id: string;
+>>>>>>> Stashed changes
   ngo_id: Types.ObjectId;  // ✅ change here
   title: string;
   description: string;
@@ -12,7 +16,8 @@ export interface IOpportunity extends Document {
 }
 
 const opportunitySchema = new Schema<IOpportunity>({
-  ngo_id: { type: Schema.Types.ObjectId, ref: "User", required: true },
+  _id: { type: Schema.Types.ObjectId, ref: 'User', required: true },
+  ngo_id : { type: Schema.Types.ObjectId, ref: "User", required: true },
   title: { type: String, required: true },
   description: { type: String, required: true },
   required_skills: { type: [String], required: true },

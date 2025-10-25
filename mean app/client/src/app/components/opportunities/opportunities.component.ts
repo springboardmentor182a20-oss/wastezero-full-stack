@@ -6,7 +6,7 @@ import { OpportunityService, Opportunity } from '../../services/opportunity.serv
 @Component({
   selector: 'app-opportunities',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule],
   templateUrl: './opportunities.component.html',
   styleUrls: ['./opportunities.component.css']
 })

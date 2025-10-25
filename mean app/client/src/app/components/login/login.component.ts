@@ -17,6 +17,7 @@ export class LoginComponent {
   isLoading: boolean = false;
   errorMessage: string = '';
 
+
   constructor(
     private router: Router,
     private authService: AuthService
@@ -37,13 +38,23 @@ export class LoginComponent {
 
     try {
       this.authService.login(this.email, this.password).subscribe({
-        next: (response) => {
+        next: (response : any) => {
           console.log('Login successful, redirecting to dashboard...');
+          this.isLoading = false;
+          this.errorMessage = '';
           this.router.navigate(['/dashboard']);
         },
         error: (error) => {
-          console.error('Login error:', error);
+        if (error.status === 403) {
+          // Account locked or temporarily blocked
+          this.errorMessage = error.error?.message || '🚫 Account locked. Please try again later.';
+        } else if (error.status === 401) {
+          // Invalid credentials
+          this.errorMessage = '❌ Invalid email or password.';
+        } else {
+
           this.errorMessage = error.message || 'An error occurred during login';
+        }
           this.isLoading = false;
         },
         complete: () => {

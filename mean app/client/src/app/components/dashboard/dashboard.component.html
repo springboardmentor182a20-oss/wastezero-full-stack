@@ -42,11 +42,25 @@
         </div>
       </div>
 
-      <div class="sidebar-section">
+      <!-- <div class="sidebar-section">
         <h3>Your Skills</h3>
         <p>No skills added yet</p>
         <button class="link-btn">+ Add Skills</button>
-      </div>
+      </div> -->
+
+      
+  <!-- Volunteer-specific fields -->
+    <div *ngIf="user.role === 'volunteer'">
+      <p><strong>Skills:</strong> {{ user.skills?.length ? user.skills.join(', ') : 'No skills added' }}</p>
+      <p><strong>Experience Level:</strong> {{ user.experienceLevel || 'N/A' }}</p>
+    </div>
+    
+    
+  <!-- NGO-specific fields -->
+    <div *ngIf="user.role === 'ngo'">
+      <p><strong>Organization Name:</strong> {{ user.organizationName || 'N/A' }}</p>
+      <p><strong>Organization Description:</strong> {{ user.organizationDescription || 'N/A' }}</p>
+    </div>
 
       <div class="sidebar-section">
         <h3>Activity</h3>

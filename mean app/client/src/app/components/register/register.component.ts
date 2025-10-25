@@ -18,12 +18,21 @@ export class RegisterComponent {
   password: string = '';
   confirmPassword: string = '';
   role: 'volunteer' | 'ngo' | '' = '';
+
+    // NGO-specific fields
+  organizationName = '';
+  organizationDescription = '';
+
+  // Volunteer-specific fields
+  skills: string[] = [];
+  experienceLevel = '';
   
   // UI state
   currentStep: number = 0; // 0: role selection, 1: registration form
   isLoading: boolean = false;
   errorMessage: string = '';
   successMessage: string = '';
+  skillInput = ''; // For input binding
 
   constructor(
     private router: Router,
@@ -51,14 +60,34 @@ export class RegisterComponent {
     this.username = '';
     this.password = '';
     this.confirmPassword = '';
+    this.organizationName = '';
+    this.organizationDescription = '';
+    this.skills = [];
+    this.experienceLevel = '';
     this.errorMessage = '';
     this.successMessage = '';
   }
 
+    addSkill() {
+    if (this.skillInput.trim()) {
+      this.skills.push(this.skillInput.trim());
+      this.skillInput = '';
+    }
+  }
+
+  removeSkill(index: number) {
+    this.skills.splice(index, 1);
+  }
+
   onRegister() {
     // Validation
-    if (!this.email || !this.password || !this.confirmPassword) {
+    if (!this.email || !this.password || !this.confirmPassword ) {
       this.errorMessage = 'Please fill in all required fields';
+      return;
+    }
+
+    if (!this.username){
+      this.errorMessage = 'Provide a valid Username';
       return;
     }
 
@@ -77,16 +106,41 @@ export class RegisterComponent {
       return;
     }
 
+    // Role-specific validation
+    if (this.role === 'ngo') {
+      if (!this.organizationName || !this.organizationDescription) {
+        this.errorMessage = 'Please fill in organization details';
+        return;
+      }
+    }
+
+    if (this.role === 'volunteer') {
+      if (!this.skills || !this.experienceLevel) {
+        this.errorMessage = 'Please add your skills and experience level';
+        return;
+      }
+    }
+
     this.isLoading = true;
     this.errorMessage = '';
 
     // Prepare registration data
-    const registrationData = {
+    const registrationData :any = {
       email: this.email.trim(),
       password: this.password,
       role: this.role,
       username: this.username.trim() || this.email.split('@')[0]
     };
+
+    if (this.role === 'ngo') {
+      registrationData.organizationName = this.organizationName.trim();
+      registrationData.organizationDescription = this.organizationDescription.trim();
+    } else if (this.role === 'volunteer') {
+      registrationData.skills = this.skills;
+      registrationData.experienceLevel = this.experienceLevel;
+    }
+
+    console.log('Registration Data Sent:', registrationData);
 
     // Call AuthService to register
     this.authService.register(registrationData).subscribe({
