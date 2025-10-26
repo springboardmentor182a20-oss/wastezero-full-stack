@@ -22,7 +22,67 @@
   font-family: Arial, Helvetica, sans-serif;
 }
 .overlay h1 { font-size: 2.4rem; margin-bottom: 0.5rem; }
-.overlay p { font-size: 1.05rem; margin:0; }
+.overlay p { font-size: 1.05rem; margin: 0 0 2rem 0; }
+
+/* Hero buttons */
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary, .btn-secondary {
+  padding: 12px 32px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  min-width: 140px;
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  outline: none;
+  user-select: none;
+}
+
+.btn-primary {
+  background: #03a164;
+  color: white;
+  box-shadow: 0 4px 15px rgba(3, 161, 100, 0.3);
+}
+
+.btn-primary:hover {
+  background: #02885a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 161, 100, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(3, 161, 100, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+}
+
+.btn-secondary:hover {
+  background: white;
+  color: #03a164;
+  transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0);
+}
 
 /* About section */
 .about { background: #ffffff; padding: 3rem 1rem;}
