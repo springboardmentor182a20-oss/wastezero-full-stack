@@ -1,0 +1,77 @@
+
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "MEAN App API",
+    "version": "1.0.0",
+    "description": "OpenAPI docs for the MEAN app backend"
+  },
+  "servers": [{ "url": "http://localhost:5000" }],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Health check",
+        "responses": { "200": { "description": "OK" } }
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "requestBody": {
+          "required": true,
+          "content": {"application/json": {"schema": {"$ref": "#/components/schemas/UserCreate"}}}
+        },
+        "responses": { "200": { "description": "User registered" } }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Login",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Login"}}}},
+        "responses": { "200": { "description": "Auth token" } }
+      }
+    },
+    "/api/auth/verify-email": { "get": { "summary": "Verify email" } },
+    "/api/auth/profile": { "get": { "summary": "Get user profile", "security": [{"bearerAuth": []}] } },
+
+    "/api/dashboard/volunteer": { "get": { "summary": "Volunteer dashboard", "security": [{"bearerAuth": []}] } },
+    "/api/dashboard/ngo": { "get": { "summary": "NGO dashboard", "security": [{"bearerAuth": []}] } },
+
+    "/api/opportunity": {
+      "post": { "summary": "Create opportunity", "requestBody": {"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Opportunity"}}}} },
+      "get": { "summary": "List opportunities" }
+    },
+    "/api/opportunity/{id}": {
+      "get": { "summary": "Get opportunity by id", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}] },
+      "put": { "summary": "Update opportunity", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}], "requestBody": { "content":{"application/json":{"schema":{"$ref":"#/components/schemas/Opportunity"}}}} },
+      "delete": { "summary": "Delete opportunity", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}] }
+    },
+
+    "/api/applications": {
+      "post": { "summary": "Create application", "requestBody": {"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Application"}}}} , "responses":{"200":{"description":"Created"}}},
+      "get": { "summary": "Query applications" }
+    },
+    "/api/applications/{id}": {
+      "get": { "summary": "Get application by id", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}] },
+      "patch": { "summary": "Patch application" }
+    },
+    "/api/applications/{id}/accept": {
+      "patch": { "summary": "Accept application", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}] }
+    },
+    "/api/applications/{id}/reject": {
+      "patch": { "summary": "Reject application", "parameters":[{"name":"id","in":"path","required":true,"schema":{"type":"string"}}] }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "schemas": {
+      "UserCreate": { "type": "object", "properties": {"name": {"type":"string"}, "email": {"type":"string"}, "password": {"type":"string"} } },
+      "Login": { "type": "object", "properties": {"email": {"type":"string"}, "password": {"type":"string"} } },
+      "Opportunity": { "type": "object", "properties": {"id":{"type":"string"},"title":{"type":"string"},"description":{"type":"string"},"tags":{"type":"array","items":{"type":"string"}},"location":{"type":"string"},"duration":{"type":"string"},"status":{"type":"string"}} },
+      "Application": { "type": "object", "properties": {"id":{"type":"string"},"opportunityId":{"type":"string"},"volunteerId":{"type":"string"},"status":{"type":"string"}} }
+    }
+  }
+}
+

@@ -19,7 +19,10 @@ const connectDB = async (): Promise<void> => {
     
   } catch (error) {
     console.error('Error connecting to MongoDB:', error);
-    process.exit(1);
+    // In development allow the server to continue running even if MongoDB
+    // is not available. This prevents the process from exiting so you can
+    // view frontend and other services while you start MongoDB separately.
+    // Do NOT swallow errors silently in production.
   }
 };
 

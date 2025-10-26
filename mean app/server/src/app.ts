@@ -3,8 +3,10 @@ import cors from "cors";
 import dotenv from "dotenv";
 import dashboardRoutes from "./api/modules/dashboard/dashboard.routes";
 import authRoutes from "./api/modules/auth/auth.routes";
+import messageRoutes from "./api/modules/message/message.routes";
 
-// Load environment variables
+import setupSwagger from './docs/swagger';
+
 dotenv.config();
 
 const app = express();
@@ -20,9 +22,14 @@ app.use(cors({
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Routes
+
 app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/messages", messageRoutes);
+
+
+// Swagger/OpenAPI docs
+setupSwagger(app);
 
 // Health check route
 app.get("/api/health", (req, res) => {
@@ -33,7 +40,7 @@ app.get("/api/health", (req, res) => {
   });
 });
 
-// Global error handler
+
 app.use((err: Error, req: express.Request, res: express.Response, next: express.NextFunction) => {
   console.error('Error:', err);
   
