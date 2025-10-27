@@ -1,7 +1,7 @@
-export const environment = {
+export const environment: {
+  production: boolean;
+  devOnly?: { forceZeroDashboard?: boolean };
+} = {
   production: false,
-  // devOnly flags used to toggle temporary dev behaviors (do NOT enable in production)
-  devOnly: {
-    forceZeroDashboard: false
-  }
+  devOnly: { forceZeroDashboard: false }
 };

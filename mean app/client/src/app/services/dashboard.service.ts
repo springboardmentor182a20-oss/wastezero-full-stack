@@ -14,12 +14,12 @@ export interface NgoDashboardData {
 
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
-  // Use backend origin in development to avoid dev-server returning HTML for /api requests
-  base = environment.production ? '/api/dashboard' : 'http://localhost:5000/api/dashboard';
-
+  private base = '/api/dashboard';
   constructor(private http: HttpClient) {}
 
   getNgoDashboard(): Observable<any> {
     return this.http.get(`${this.base}/ngo`);
   }
+
+  // Future: getVolunteerDashboard() etc.
 }
