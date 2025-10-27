@@ -1,0 +1,152 @@
+<div class="dashboard-container">
+  <!-- ✅ Top Navigation Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <!-- Logo -->
+      <div class="logo">
+        <span>SkillBridge</span>
+      </div>
+
+      <!-- Nav links -->
+      <nav class="nav-links">
+        <a href="#">Dashboard</a>
+        <a href="#">Opportunities</a>
+        <a href="#">Messages</a>
+      </nav>
+
+      <!-- Right side -->
+      <div class="nav-right">
+        <span class="role-badge">{{ user?.role || 'User' }}</span>
+        <button class="icon-btn" (click)="logout()" title="Logout">
+          <svg xmlns="http://www.w3.org/2000/svg" 
+               class="icon" viewBox="0 0 24 24" fill="none" 
+               stroke="currentColor">
+            <path stroke-linecap="round" 
+                  stroke-linejoin="round" 
+                  stroke-width="2" 
+                  d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard-body">
+    <!-- ✅ Left Sidebar -->
+    <aside class="sidebar">
+      <div class="profile">
+        <div class="avatar">{{ user?.name?.charAt(0)?.toUpperCase() || 'U' }}{{ user?.name?.split(' ')[1]?.charAt(0)?.toUpperCase() || 'S' }}</div>
+        <div>
+          <h2 class="profile-name">{{ user?.name || 'User' }}</h2>
+          <p class="profile-role">{{ user?.role || 'User' }}</p>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Your Skills</h3>
+        <p>No skills added yet</p>
+        <button class="link-btn">+ Add Skills</button>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Activity</h3>
+        <p>No recent activity</p>
+      </div>
+    </aside>
+
+    <!-- ✅ Main Content -->
+    <main class="main-content">
+      <!-- Your Impact -->
+      <div class="card">
+        <h3>Your Impact</h3>
+        <div class="impact-grid">
+          <div>
+            <p class="number">0</p>
+            <p>Applications</p>
+          </div>
+          <div class="highlight green">
+            <p class="number">0</p>
+            <p>Accepted</p>
+          </div>
+          <div class="highlight yellow">
+            <p class="number">0</p>
+            <p>Pending</p>
+          </div>
+          <div class="highlight indigo">
+            <p class="number">0</p>
+            <p>Skills</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recent Messages -->
+      <div class="card">
+        <h3>Recent Messages</h3>
+        <p class="small-text">No recent messages</p>
+        <button class="link-btn">View All Messages</button>
+      </div>
+
+      <!-- Browse Opportunities -->
+      <div class="card">
+        <p>
+          Discover volunteering opportunities that match your skills and interests.
+        </p>
+        <button class="primary-btn">Browse All Opportunities</button>
+      </div>
+
+      <!-- Opportunities List -->
+      <div class="opportunity-list">
+        <!-- Card 1 -->
+        <div class="card">
+          <h3>Website Redesign for Local Shelter</h3>
+          <p class="small-text">NGO ID: 2</p>
+          <p>
+            Help us redesign our website to improve our online presence and reach more potential adopters.
+          </p>
+          <div class="tags">
+            <span class="tag blue">Web Development</span>
+            <span class="tag purple">UI/UX Design</span>
+          </div>
+          <div class="card-footer">
+            <a href="#">View details</a>
+            <span class="status open">Open</span>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+          <h3>Translation of Educational Materials</h3>
+          <p class="small-text">NGO ID: 2</p>
+          <p>
+            Translate educational materials from English to Spanish, French, or Arabic to support our global literacy programs.
+          </p>
+          <div class="tags">
+            <span class="tag pink">Translation</span>
+            <span class="tag indigo">Language Skills</span>
+          </div>
+          <div class="card-footer">
+            <a href="#">View details</a>
+            <span class="status open">Open</span>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+          <h3>Fundraising Gala Event Coordinator</h3>
+          <p class="small-text">NGO ID: 2</p>
+          <p>
+            Help plan and coordinate our annual fundraising gala to support children's medical research.
+          </p>
+          <div class="tags">
+            <span class="tag yellow">Event Planning</span>
+            <span class="tag blue">Marketing</span>
+          </div>
+          <div class="card-footer">
+            <a href="#">View details</a>
+            <span class="status open">Open</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>

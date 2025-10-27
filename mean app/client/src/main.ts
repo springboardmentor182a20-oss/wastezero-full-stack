@@ -10,9 +10,13 @@ import { NotificationComponent } from './app/components/notification/notificatio
 import { ProfileComponent } from './app/components/profile/profile.component';
 import { CreateOpportunityComponent } from './app/components/opportunities/create-opportunity.component';
 import { EditOpportunityComponent } from './app/components/opportunities/edit-opportunity.component';
+import { LoginComponent } from './app/components/login/login.component';
+import { RegisterComponent } from './app/components/register/register.component';
 
 const routes: Route[] = [
   { path: '', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'register', component: RegisterComponent },
   { path: 'dashboard', component: DashboardComponent },
   { path: 'opportunities', component: OpportunitiesComponent },
   { path: 'opportunities/create', component: CreateOpportunityComponent },

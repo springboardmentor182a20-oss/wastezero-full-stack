@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,7 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.css']
 })
-export class LoginComponent {
+export class LoginComponent implements OnInit {
   email: string = '';
   password: string = '';
   isLoading: boolean = false;
@@ -21,6 +21,10 @@ export class LoginComponent {
     private router: Router,
     private authService: AuthService
   ) {}
+
+  ngOnInit(): void {
+    console.log('LoginComponent initialized');
+  }
 
   selectRole(role: string) {
     this.router.navigate(['/register', role]);

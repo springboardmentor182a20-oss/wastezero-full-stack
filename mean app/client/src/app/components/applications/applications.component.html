@@ -1,0 +1,53 @@
+<div class="container">
+  <h2>Applications</h2>
+  <p class="subtitle">Manage volunteer applications for your posted opportunities</p>
+
+  <!-- Toolbar -->
+  <div class="toolbar">
+    <input
+      type="text"
+      placeholder="Search volunteers..."
+      [(ngModel)]="searchTerm"
+      (input)="filterApplications()"
+    />
+    <select [(ngModel)]="selectedTab" (change)="filterApplications()">
+      <option value="All">All Applications</option>
+      <option value="Pending">Pending</option>
+      <option value="Accepted">Accepted</option>
+      <option value="Rejected">Rejected</option>
+    </select>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="selectedTab === 'All'" (click)="changeTab('All')">All</button>
+    <button [class.active]="selectedTab === 'Pending'" (click)="changeTab('Pending')">Pending</button>
+    <button [class.active]="selectedTab === 'Accepted'" (click)="changeTab('Accepted')">Accepted</button>
+    <button [class.active]="selectedTab === 'Rejected'" (click)="changeTab('Rejected')">Rejected</button>
+  </div>
+
+  <!-- Application Cards -->
+  <div *ngFor="let app of filteredApplications" class="application-card">
+    <div class="card-header">
+      <h3>{{ app.opportunity_title }}</h3>
+      <span class="status"
+            [class.pending]="app.status==='Pending'"
+            [class.accepted]="app.status==='Accepted'"
+            [class.rejected]="app.status==='Rejected'">
+        {{ app.status }}
+      </span>
+    </div>
+
+    <p class="applicant">By {{ app.volunteer_name }} • Applied {{ app.applied_date }}</p>
+    <p class="message">{{ app.message }}</p>
+
+    <div class="skills">
+      <span *ngFor="let skill of app.skills" class="skill-tag">{{ skill }}</span>
+    </div>
+
+    <div class="actions">
+      <button class="accept" (click)="acceptApplication(app.id)">Accept</button>
+      <button class="reject" (click)="rejectApplication(app.id)">Reject</button>
+    </div>
+  </div>
+</div>

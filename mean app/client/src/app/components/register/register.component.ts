@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +11,7 @@ import { AuthService } from '../../services/auth.service';
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.css']
 })
-export class RegisterComponent {
+export class RegisterComponent implements OnInit {
   // Form data
   email: string = '';
   username: string = '';
@@ -29,6 +29,10 @@ export class RegisterComponent {
     private router: Router,
     private authService: AuthService
   ) {}
+
+  ngOnInit(): void {
+    console.log('RegisterComponent initialized');
+  }
 
   selectRole(selectedRole: 'volunteer' | 'ngo') {
     this.role = selectedRole;
