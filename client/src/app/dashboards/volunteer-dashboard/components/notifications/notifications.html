@@ -1,0 +1,31 @@
+<!-- 
+  Root container for the notifications dropdown.
+  This wrapper helps control layout and responsiveness.
+-->
+<div class="notifications-container">
+  <!-- Notification Header -->
+  <div class="dropdown-header">
+    <strong>Notifications</strong>
+    <!-- 
+      The (click) event is ready for when functionality is added.
+      The 'button' role and 'tabindex' improve accessibility.
+    -->
+    <span
+      class="mark-as-read"
+      (click)="onMarkAllAsRead()"
+      role="button"
+      tabindex="0"
+    >
+      Mark all read
+    </span>
+  </div>
+
+  <!-- Visual separator -->
+  <div class="dropdown-divider"></div>
+
+  <!-- Notification Body -->
+  <div class="notification-body">
+    <!-- Placeholder content -->
+    <span>Coming soon, under construction 🚧</span>
+  </div>
+</div>

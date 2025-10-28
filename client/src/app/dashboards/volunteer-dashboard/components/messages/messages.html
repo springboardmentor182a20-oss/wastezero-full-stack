@@ -1,0 +1,79 @@
+<div class="messages-container">
+  <div class="conversation-list-panel">
+    <div class="list-header">
+      <h2>Communication</h2>
+      <p>Message NGOs and coordinators</p>
+    </div>
+    <div class="list-search">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search conversations..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterConversations()"
+      />
+      <i class="fas fa-filter"></i>
+    </div>
+    <div class="conversation-list">
+      <div 
+        *ngFor="let convo of filteredConversations" 
+        class="convo-item"
+        [class.active]="selectedConversation?._id === convo._id"
+        (click)="selectConversation(convo)"
+      >
+        <img [src]="getParticipantImage(convo.participant)" alt="Profile" class="convo-avatar" />
+        <div class="convo-details">
+          <div class="convo-header">
+            <span class="convo-name">{{ getParticipantName(convo.participant) }}</span>
+            <span class="convo-time">{{ formatTime(convo.updatedAt) }}</span>
+          </div>
+          <p class="convo-role">{{ getParticipantRole(convo.participant) }}</p>
+          <p class="convo-snippet">{{ convo.lastMessage?.content }}</p>
+        </div>
+        <span *ngIf="convo.unreadCount > 0" class="unread-badge">{{ convo.unreadCount }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chat-panel" [class.active-mobile]="!!selectedConversation"> 
+    <ng-container *ngIf="selectedConversation; else noChatSelected">
+      <div class="chat-header">
+        <div class="participant-info">
+          <span class="participant-name">{{ getParticipantName(selectedConversation.participant) }}</span>
+          <span class="participant-role">{{ getParticipantRole(selectedConversation.participant) }}</span>
+        </div>
+        <div class="chat-actions">
+          <i class="fas fa-phone-alt" (click)="showContactInfo('phone')"></i>
+          <i class="fas fa-envelope" (click)="showContactInfo('email')"></i>
+        </div>
+      </div>
+      
+      <div class="message-area" #messageArea>
+        <div *ngFor="let msg of messages" class="message-bubble-container" [class.sender]="msg.sender.item._id === currentUserId" [class.receiver]="msg.sender.item._id !== currentUserId">
+          <div class="message-bubble">
+            <p>{{ msg.content }}</p>
+            <span class="message-time">{{ formatTime(msg.createdAt) }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="message-input-area">
+        <textarea 
+          placeholder="Type your message..."
+          [(ngModel)]="newMessageContent"
+          (keydown.enter)="sendMessage(); $event.preventDefault()"
+        ></textarea>
+        <button class="btn btn-send" (click)="sendMessage()">
+          <i class="fas fa-paper-plane"></i> Send
+        </button>
+      </div>
+    </ng-container>
+
+    <ng-template #noChatSelected>
+      <div class="no-chat-selected">
+        <i class="fas fa-comments"></i>
+        <p>Select a conversation to start chatting</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,608 @@
+<input
+  type="file"
+  hidden
+  #logoInput
+  accept="image/png, image/jpeg"
+  (change)="onLogoSelected($event)"
+/>
+<input
+  type="file"
+  hidden
+  #bannerInput
+  accept="image/png, image/jpeg"
+  (change)="onBannerSelected($event)"
+/>
+
+<div class="settings-container">
+  <h2>Settings</h2>
+  <p class="subtitle">Manage your organization profile and preferences</p>
+
+  <div class="tabs">
+    <button [class.active]="activeTab === 'profile'" (click)="selectTab('profile')">
+      Organization Profile
+    </button>
+    <button [class.active]="activeTab === 'team'" (click)="selectTab('team')">
+      Team Management
+    </button>
+    <button
+      [class.active]="activeTab === 'notifications'"
+      (click)="selectTab('notifications')"
+    >
+      Notifications
+    </button>
+    <button
+      [class.active]="activeTab === 'security'"
+      (click)="selectTab('security')"
+    >
+      Security
+    </button>
+  </div>
+
+  <div *ngIf="activeTab === 'profile'">
+    <form [formGroup]="profileForm" (ngSubmit)="saveProfile()">
+      <div class="settings-card">
+        <h3>Organization Information</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="ngoName">Organization Name</label>
+            <input
+              id="ngoName"
+              type="text"
+              formControlName="ngoName"
+              placeholder="Enter organization name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="website">Website</label>
+            <input
+              id="website"
+              type="text"
+              formControlName="website"
+              placeholder="https://example.com"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="missionStatement">Mission Statement</label>
+          <textarea
+            id="missionStatement"
+            formControlName="missionStatement"
+            rows="3"
+            placeholder="Enter your mission statement"
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label for="aboutUs">About Us</label>
+          <textarea
+            id="aboutUs"
+            formControlName="aboutUs"
+            rows="5"
+            placeholder="Tell us about your organization"
+          ></textarea>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="contactEmail">Contact Email</label>
+            <input
+              id="contactEmail"
+              type="email"
+              formControlName="contactEmail"
+              placeholder="contact@example.com"
+            />
+          </div>
+          <div class="form-group">
+            <label for="contactPhone">Contact Phone</label>
+            <input
+              id="contactPhone"
+              type="tel"
+              formControlName="contactPhone"
+              placeholder="+1 (555) 123-4567"
+            />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="address">Address</label>
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            placeholder="123 Community Street, Downtown, City, State 12345"
+          />
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h3>Visual Identity</h3>
+        <div class="form-grid">
+          <div class="form-group upload-group">
+            <label>Organization Logo</label>
+            <div class="upload-box">
+              <img
+                *ngIf="logoPreview"
+                [src]="logoPreview"
+                class="upload-preview-logo"
+                alt="Logo Preview"
+              />
+              <span
+                *ngIf="!logoPreview"
+                class="upload-icon"
+              >
+                {{ ngoName | slice : 0 : 2 | uppercase }}
+              </span>
+              <div class="upload-text">
+                <button
+                  type="button"
+                  class="upload-button"
+                  (click)="logoInput.click()"
+                >
+                  <i class="fas fa-upload"></i> Upload Logo
+                </button>
+                <p>Recommended: 256x256px, PNG or JPG</p>
+              </div>
+            </div>
+          </div>
+          <div class="form-group upload-group">
+            <label>Banner Image</label>
+            <div
+              class="upload-box banner-box"
+              [style.background-image]="
+                bannerPreview ? 'url(' + bannerPreview + ')' : 'none'
+              "
+            >
+              <div class="upload-text">
+                <button
+                  type="button"
+                  class="upload-button"
+                  (click)="bannerInput.click()"
+                >
+                  <i class="fas fa-upload"></i> Upload Banner
+                </button>
+                <p>Recommended: 1200x400px, PNG or JPG</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <div
+          *ngIf="profileMessage"
+          class="message"
+          [class.error]="profileMessage.startsWith('Error:')"
+        >
+          {{ profileMessage }}
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="profileForm.invalid || (profileForm.pristine && !selectedLogo && !selectedBanner)"
+        >
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="activeTab === 'team'">
+    <div class="settings-card">
+      <div class="card-header">
+        <h3>Team Members</h3>
+        <button class="btn btn-primary" (click)="openAddMemberModal()">
+          <i class="fas fa-plus"></i> Add Member
+        </button>
+      </div>
+
+      <div
+        *ngIf="teamMessage"
+        class="message"
+        [class.error]="teamMessage.startsWith('Error:')"
+      >
+        {{ teamMessage }}
+      </div>
+
+      <ul class="team-list" *ngIf="teamMembers.length > 0; else noMembers">
+        <li *ngFor="let member of teamMembers" class="team-member">
+          <div class="member-info">
+            <span class="member-initials">{{
+              member.fullName | slice : 0 : 2 | uppercase
+            }}</span>
+            <div>
+              <strong>{{ member.fullName }}</strong>
+              <p>{{ member.email }}</p>
+              <span>{{ member.role }}</span>
+              <span
+                class="status-badge"
+                [class.active]="member.status === 'active'"
+                [class.inactive]="member.status === 'inactive'"
+              >
+                {{ member.status }}
+              </span>
+            </div>
+          </div>
+          <div class="member-actions">
+            <button class="btn-icon" (click)="openEditMemberModal(member)" title="Edit member">
+              <i class="fas fa-pencil-alt"></i>
+            </button>
+            <button
+              class="btn-icon btn-danger"
+              (click)="openDeleteMemberModal(member)"
+              title="Delete member"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </li>
+      </ul>
+
+      <ng-template #noMembers>
+        <div class="empty-state">
+          <p>No team members added yet.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'notifications'">
+    <form [formGroup]="notificationsForm" (ngSubmit)="saveNotifications()">
+      <div class="settings-card" formGroupName="emailNotifications">
+        <h3>Email Notifications</h3>
+        <ul class="notification-list">
+          <li>
+            <span>New volunteer applications</span>
+            <label class="switch">
+              <input type="checkbox" formControlName="newVolunteerApplications" />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span>Application status updates</span>
+            <label class="switch">
+              <input
+                type="checkbox"
+                formControlName="applicationStatusUpdates"
+              />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span>New messages from volunteers</span>
+            <label class="switch">
+              <input
+                type="checkbox"
+                formControlName="newMessagesFromVolunteers"
+              />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span>When opportunities are fully staffed</span>
+            <label class="switch">
+              <input
+                type="checkbox"
+                formControlName="opportunitiesFullyStaffed"
+              />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span>Weekly summary reports</span>
+            <label class="switch">
+              <input type="checkbox" formControlName="weeklySummaryReports" />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span>System maintenance updates</span>
+            <label class="switch">
+              <input
+                type="checkbox"
+                formControlName="systemMaintenanceUpdates"
+              />
+              <span class="slider"></span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="settings-card" formGroupName="communicationPreferences">
+        <h3>Communication Preferences</h3>
+        <ul class="notification-list">
+          <li>
+            <span
+              >Send daily digest emails
+              <small>Receive a summary of daily activities</small></span
+            >
+            <label class="switch">
+              <input type="checkbox" formControlName="dailyEmails" />
+              <span class="slider"></span>
+            </label>
+          </li>
+          <li>
+            <span
+              >SMS notifications for urgent matters
+              <small>Get text messages for critical updates</small></span
+            >
+            <label class="switch">
+              <input
+                type="checkbox"
+                formControlName="smsNotificationsForUrgent"
+              />
+              <span class="slider"></span>
+            </label>
+          </li>
+        </ul>
+      </div>
+
+      <div class="form-actions">
+        <div
+          *ngIf="notificationMessage"
+          class="message"
+          [class.error]="notificationMessage.startsWith('Error:')"
+        >
+          {{ notificationMessage }}
+        </div>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="notificationsForm.pristine"
+        >
+          <i class="fas fa-save"></i> Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div *ngIf="activeTab === 'security'">
+    <div class="settings-card">
+      <h3>Password & Authentication</h3>
+      <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()">
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input
+            id="currentPassword"
+            type="password"
+            formControlName="currentPassword"
+          />
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input
+            id="newPassword"
+            type="password"
+            formControlName="newPassword"
+          />
+        </div>
+        <div class="form-group">
+          <label for="confirmNewPassword">Confirm New Password</label>
+          <input
+            id="confirmNewPassword"
+            type="password"
+            formControlName="confirmNewPassword"
+          />
+          <div
+            *ngIf="
+              passwordForm.errors?.['mismatch'] &&
+              passwordForm.get('confirmNewPassword')?.touched
+            "
+            class="error-text"
+          >
+            Passwords do not match.
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" [disabled]="passwordForm.invalid">
+          <i class="fas fa-key"></i> Update Password
+        </button>
+      </form>
+    </div>
+
+    <div class="settings-card">
+      <h3>Two-Factor Authentication</h3>
+      <ul class="notification-list">
+        <li>
+          <span
+            >Enable Two-Factor Authentication
+            <small>Add an extra layer of security to your account</small></span
+          >
+          <label class="switch">
+            <input
+              type="checkbox"
+              (change)="onToggle2FA($event)"
+              [checked]="is2FAEnabled"
+            />
+            <span class="slider"></span>
+          </label>
+        </li>
+      </ul>
+    </div>
+
+    <div class="settings-card">
+      <h3>Account Actions</h3>
+      <div class="action-item">
+        <div>
+          <strong>Export Data</strong>
+          <p>Download all your organization data</p>
+        </div>
+        <button class="btn btn-secondary" disabled>
+          <i class="fas fa-download"></i> Export Data
+        </button>
+      </div>
+
+      <div class="action-item danger-zone">
+        <div>
+          <strong>Danger Zone</strong>
+          <p>These actions cannot be undone</p>
+        </div>
+        <button class="btn btn-danger" (click)="onDeleteAccount()">
+          <i class="fas fa-trash"></i> Delete Organization Account
+        </button>
+      </div>
+    </div>
+
+    <div
+      *ngIf="securityMessage"
+      class="message"
+      [class.error]="securityMessage.startsWith('Error:')"
+    >
+      {{ securityMessage }}
+    </div>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="showAddMemberModal"
+  (click)="closeAddMemberModal()"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <form [formGroup]="addMemberForm" (ngSubmit)="onAddMember()">
+      <div class="modal-header">
+        <h3>Add Team Member</h3>
+        <button type="button" class="btn-icon" (click)="closeAddMemberModal()" title="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Invite a new team member to your organization.</p>
+        <div class="form-group">
+          <label for="addFullName">Full Name</label>
+          <input
+            id="addFullName"
+            type="text"
+            formControlName="fullName"
+            placeholder="Enter full name"
+          />
+        </div>
+        <div class="form-group">
+          <label for="addEmail">Email Address</label>
+          <input
+            id="addEmail"
+            type="email"
+            formControlName="email"
+            placeholder="Enter email address"
+          />
+          <div
+            *ngIf="addMemberForm.get('email')?.hasError('serverError')"
+            class="error-text"
+          >
+            {{ addMemberForm.get('email')?.errors?.['serverError'] }}
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="addRole">Role</label>
+          <select id="addRole" formControlName="role">
+            <option [ngValue]="null" disabled>Select a role</option>
+            <option *ngFor="let role of teamRoles" [value]="role">
+              {{ role }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeAddMemberModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="addMemberForm.invalid"
+        >
+          Add Member
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="showEditMemberModal && currentMember"
+  (click)="closeEditMemberModal()"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <form [formGroup]="editMemberForm" (ngSubmit)="onUpdateMember()">
+      <div class="modal-header">
+        <h3>Edit Team Member</h3>
+        <button type="button" class="btn-icon" (click)="closeEditMemberModal()" title="Close modal">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Update team member information.</p>
+        <div class="form-group">
+          <label for="editFullName">Full Name</label>
+          <input id="editFullName" type="text" formControlName="fullName" />
+        </div>
+        <div class="form-group">
+          <label for="editEmail">Email Address</label>
+          <input id="editEmail" type="email" formControlName="email" />
+        </div>
+        <div class="form-group">
+          <label for="editRole">Role</label>
+          <select id="editRole" formControlName="role">
+            <option *ngFor="let role of teamRoles" [value]="role">
+              {{ role }}
+            </option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button
+          type="button"
+          class="btn btn-secondary"
+          (click)="closeEditMemberModal()"
+        >
+          Cancel
+        </button>
+        <button
+          type="submit"
+          class="btn btn-primary"
+          [disabled]="editMemberForm.invalid || editMemberForm.pristine"
+        >
+          Save Changes
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div
+  class="modal-backdrop"
+  *ngIf="showDeleteMemberModal && currentMember"
+  (click)="closeDeleteMemberModal()"
+>
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>Are you sure?</h3>
+      <button
+        type="button"
+        class="btn-icon"
+        (click)="closeDeleteMemberModal()"
+        title="Close modal"
+      >
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p>
+        This will remove <strong>{{ currentMember.fullName }}</strong> from your
+        team. This action cannot be undone.
+      </p>
+    </div>
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="closeDeleteMemberModal()"
+      >
+        Cancel
+      </button>
+      <button type="button" class="btn btn-danger" (click)="onDeleteMember()">
+        Delete
+      </button>
+    </div>
+  </div>
+</div>

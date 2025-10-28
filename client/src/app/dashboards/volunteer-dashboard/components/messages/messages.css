@@ -1,0 +1,434 @@
+/* messages.css - Professional, Responsive, and Clean Styling */
+
+/* --- Color Palette --- */
+/* Primary (Accent): #007bff (Blue) */
+/* Secondary/Background: #f4f6f9 (Light Gray) */
+/* Conversation Active: #e6f0ff (Lighter Blue) */
+/* Text/Icons: #333 (Dark Gray) */
+/* Time/Snippet Text: #6c757d (Medium Gray) */
+/* Unread Badge: #dc3545 (Red) */
+
+:host {
+  display: flex;
+  height: 100vh; /* Use full viewport height */
+  overflow: hidden;
+  background-color: #f4f6f9; /* Light background for the whole dashboard */
+}
+
+/* --- Main Container Layout --- */
+.messages-container {
+  display: flex;
+  width: 100%;
+  max-width: 1400px; /* Optional: limit max width on large screens */
+  margin: 0 auto;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+  background-color: #fff; /* White background for the panels */
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* --- 1. Conversation List Panel (Sidebar) --- */
+.conversation-list-panel {
+  flex-basis: 350px; /* Fixed width for desktop */
+  min-width: 280px;
+  border-right: 1px solid #e9ecef; /* Separator line */
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  transition: transform 0.3s ease-in-out;
+}
+
+.list-header {
+  padding: 30px 20px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.list-header h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.list-header p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0;
+}
+
+.list-search {
+  padding: 10px 15px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  align-items: center;
+}
+
+.list-search i {
+  color: #6c757d;
+  margin-right: 10px;
+}
+
+.list-search input {
+  flex-grow: 1;
+  padding: 8px 0;
+  border: none;
+  font-size: 1rem;
+  outline: none;
+  color: #333;
+}
+
+.conversation-list {
+  flex-grow: 1;
+  overflow-y: auto; /* Scrollable list of conversations */
+}
+
+/* Conversation Item Styling */
+.convo-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #f4f6f9;
+  position: relative;
+  transition: background-color 0.2s;
+}
+
+.convo-item:hover {
+  background-color: #f8f9fa; /* Hover effect */
+}
+
+.convo-item.active {
+  background-color: #e6f0ff; /* Active conversation background */
+  border-left: 4px solid #007bff; /* Visual indicator for active convo */
+  padding-left: 16px; /* Adjust for border */
+}
+
+.convo-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-right: 15px;
+  border: 1px solid #e9ecef;
+}
+
+.convo-details {
+  flex-grow: 1;
+  overflow: hidden;
+}
+
+.convo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.convo-name {
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70%;
+}
+
+.convo-time {
+  font-size: 0.75rem;
+  color: #6c757d;
+  flex-shrink: 0;
+}
+
+.convo-role {
+  font-size: 0.8rem;
+  color: #007bff; /* Use accent color for role */
+  margin-top: 2px;
+}
+
+.convo-snippet {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.unread-badge {
+  background-color: #dc3545;
+  color: white;
+  font-size: 0.7rem;
+  font-weight: bold;
+  border-radius: 50%;
+  padding: 4px 7px;
+  margin-left: 10px;
+  flex-shrink: 0;
+}
+
+/* --- 2. Chat Panel (Main Area) --- */
+.chat-panel {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.chat-header {
+  padding: 15px 20px;
+  border-bottom: 1px solid #e9ecef;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+}
+
+.participant-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.participant-name {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.participant-role {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.chat-actions i {
+  font-size: 1.2rem;
+  color: #007bff;
+  margin-left: 15px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.chat-actions i:hover {
+  color: #0056b3;
+}
+
+/* Message Area (Scrollable Chat History) */
+.message-area {
+  flex-grow: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #f4f6f9; /* Light gray background for chat area */
+}
+
+.message-bubble-container {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.message-bubble {
+  max-width: 60%;
+  padding: 10px 15px;
+  border-radius: 18px;
+  position: relative;
+  word-wrap: break-word;
+}
+
+.message-bubble p {
+  margin: 0;
+  line-height: 1.4;
+  font-size: 0.95rem;
+}
+
+.message-time {
+  display: block;
+  font-size: 0.7rem;
+  margin-top: 5px;
+  text-align: right;
+  opacity: 0.7;
+}
+
+/* Receiver (Other Party) Styles */
+.receiver {
+  justify-content: flex-start;
+}
+
+.receiver .message-bubble {
+  background-color: #fff;
+  color: #333;
+  border: 1px solid #e9ecef;
+  border-bottom-left-radius: 2px;
+}
+
+.receiver .message-time {
+  color: #6c757d;
+}
+
+/* Sender (Current User) Styles */
+.sender {
+  justify-content: flex-end;
+}
+
+.sender .message-bubble {
+  background-color: #007bff; /* Primary color for sent messages */
+  color: white;
+  border-bottom-right-radius: 2px;
+}
+
+.sender .message-time {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* Message Input Area */
+.message-input-area {
+  padding: 10px 20px;
+  border-top: 1px solid #e9ecef;
+  display: flex;
+  align-items: flex-end; /* Align textarea and button vertically */
+  background-color: #fff;
+}
+
+.message-input-area textarea {
+  flex-grow: 1;
+  height: 45px; /* Base height */
+  max-height: 150px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  resize: vertical;
+  font-size: 1rem;
+  outline: none;
+  margin-right: 10px;
+  transition: border-color 0.2s;
+}
+
+.message-input-area textarea:focus {
+  border-color: #007bff;
+}
+
+.btn-send {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.btn-send:hover {
+  background-color: #0056b3;
+}
+
+.btn-send i {
+  margin-right: 5px;
+}
+
+
+/* No Chat Selected Placeholder */
+.no-chat-selected {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #6c757d;
+  background-color: #f4f6f9;
+}
+
+.no-chat-selected i {
+  font-size: 3rem;
+  margin-bottom: 15px;
+  color: #ced4da;
+}
+
+.no-chat-selected p {
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+/* --- 3. Media Queries (Mobile Responsiveness) --- */
+
+@media (max-width: 768px) {
+  .messages-container {
+    flex-direction: row; /* Keep flex-direction row */
+    height: 100%;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* Initially hide the chat panel on mobile */
+  .chat-panel {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 10; /* Bring chat to front when active */
+    transform: translateX(100%);
+    transition: transform 0.3s ease-in-out;
+  }
+
+  /* Show the chat panel when a conversation is selected */
+  .chat-panel.active-mobile {
+    transform: translateX(0);
+  }
+
+  /* Adjust list panel for mobile, taking full width */
+  .conversation-list-panel {
+    flex-basis: 100%;
+    min-width: 100%;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Hide the list panel when chat is active. This requires a small adjustment in the TS file or a class toggle, but for pure CSS responsiveness, we'll focus on the chat overlay. */
+  /* To properly implement a mobile-friendly view where selecting a conversation pushes the list panel off-screen, a class (like 'active-mobile') needs to be conditionally added to the `messages-container` or `chat-panel` in the TypeScript/HTML based on `selectedConversation`. */
+  
+  /* Assuming a class can be toggled on `chat-panel` when `selectedConversation` is true: */
+  .chat-panel {
+    /* Set to be full screen on mobile */
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Temporarily hide the list for demonstration; in a real app, you'd use a class toggle in the TS file */
+  /* A better workflow is to use a class on a parent element, but without changing the TS/HTML structure, let's keep the CSS simple by just showing the chat panel over the list. */
+}
+
+/* Optimization for smaller phones */
+@media (max-width: 576px) {
+  .convo-item {
+    padding: 10px 15px;
+  }
+
+  .convo-avatar {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  .convo-name {
+    font-size: 0.95rem;
+  }
+
+  .chat-header {
+    padding: 10px 15px;
+  }
+
+  .chat-actions i {
+    font-size: 1rem;
+    margin-left: 10px;
+  }
+
+  .message-bubble {
+    max-width: 80%; /* Give more space for messages on small screens */
+  }
+
+  .message-input-area textarea {
+    height: 40px;
+  }
+
+  .btn-send {
+    padding: 8px 12px;
+  }
+}

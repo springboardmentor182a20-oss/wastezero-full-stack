@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>SkillBridge</title>
+  <!-- Sets the viewport for responsive design, ensuring proper scaling on all devices. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Defines the base URL for relative links, critical for Angular routing to work correctly. -->
+  <base href="/" />
+  
+  <!-- Font Awesome CSS for icons. Using a CDN for external delivery. -->
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" 
+    xintegrity="sha512-1ycn6IcaQQ40/MKBW2W4Rhis/DbILU74C1vSrLJxCq57o941Ym01SwNsOMqvEBFlcgUa6xLiPY/NS5R+E6ztJQ==" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer" 
+  />
+</head>
+<body>
+  <!-- The root element where Angular bootstraps and renders the application. -->
+  <app-root></app-root>
+
+  <!-- Google reCAPTCHA v2 (checkbox) SDK script. 
+     The 'async' and 'defer' attributes ensure non-blocking script loading. -->
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+  <!-- Global script for handling the reCAPTCHA callback. -->
+  <script>
+    /**
+     * Global callback function invoked by the reCAPTCHA widget upon successful resolution.
+     * It receives the verification token and dispatches a custom event to communicate
+     * this token back to the Angular application's components or services.
+     *      * @param {string} token The reCAPTCHA verification token.
+     */
+    function onCaptchaResolved(token) {
+      // Create a CustomEvent containing the token in the 'detail' property.
+      const e = new CustomEvent('recaptchaResolved', { detail: token });
+      // Dispatch the event globally so Angular components can listen for it.
+      window.dispatchEvent(e);
+    }
+
+    // Expose the onCaptchaResolved function globally so the external reCAPTCHA widget 
+    // can find and call it once the user completes the challenge.
+    window.onCaptchaResolved = window.onCaptchaResolved || onCaptchaResolved;
+  </script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+/* --- Page Layout --- */
+.login-page {
+  position: relative;
+  /* Ensures the page takes at least the full viewport height */
+  min-height: 100vh;
+  /* Flexbox centers the card horizontally and vertically */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.background {
+  /* Fixes the background so it doesn't scroll with content */
+  position: fixed;
+  top: 0;
+  left: 0;
+  /* Ensures background covers the entire viewport */
+  width: 100vw;
+  height: 100vh;
+  background: url('/assets/images/log in/Log in_background.png') no-repeat
+    center center;
+  background-size: cover;
+  /* Darkens the background image for better text contrast on the card */
+  filter: brightness(0.6);
+  /* Sits behind all other content */
+  z-index: -1;
+}
+
+/* --- Login Card --- */
+.card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  /* --- Key Responsive Property --- */
+  /* 1. It will never be wider than 380px */
+  max-width: 380px;
+  /* 2. On screens smaller than 380px, it takes 90% of the width */
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+}
+
+/* --- Logo & Titles --- */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+.logo img {
+  width: 32px;
+  margin-right: 8px;
+}
+.logo span {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+h2 {
+  margin: 0.5rem 0;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+.subtitle {
+  font-size: 0.9rem;
+  color: #555;
+  margin-bottom: 1.5rem;
+}
+
+/* --- Error Messages --- */
+.error-message {
+  color: #d93025; /* Standard error red */
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+.validation-error {
+  color: #d93025;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  text-align: left;
+}
+
+/* --- Form Elements --- */
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: #333;
+}
+.form-group input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease;
+  /* Ensures padding doesn't affect the 'width: 100%' */
+  box-sizing: border-box;
+}
+.form-group input:focus {
+  outline: none;
+  border-color: #007bff; /* Professional blue for focus */
+}
+
+/* --- reCAPTCHA --- */
+.captcha-box {
+  display: block;
+  margin: 1rem auto;
+  transform: scale(1);
+  transform-origin: center;
+}
+/* This media query shrinks the reCAPTCHA widget on very small screens,
+   as the widget itself is not natively responsive. */
+@media (max-width: 340px) {
+  .captcha-box {
+    transform: scale(0.9);
+  }
+}
+
+/* --- Options Row (Remember/Forgot) --- */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem; /* Spacing between checkbox and text */
+}
+.options a {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.options a:hover {
+  text-decoration: underline;
+}
+
+/* --- Buttons --- */
+button {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  box-sizing: border-box;
+}
+/* Style for active button */
+button:enabled {
+  background: #007bff;
+  color: white;
+}
+/* Style for disabled button (e.g., form invalid or loading) */
+button:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+/* --- Footer Links --- */
+.signup {
+  margin: 1rem 0;
+  font-size: 0.9rem;
+}
+.signup .link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.signup .link:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  font-size: 0.7rem;
+  color: #777;
+}
+.footer .link {
+  color: #007bff;
+  text-decoration: none;
+  cursor: pointer;
+}
+.footer .link:hover {
+  text-decoration: underline;
+}
+
+/* --- General Responsive Adjustments --- */
+/* For smaller devices (e.g., mobile phones) */
+@media (max-width: 600px) {
+  .card {
+    /* Reduce padding and margin on small screens */
+    margin: 1rem;
+    padding: 1.5rem;
+  }
+  h2 {
+    font-size: 1.3rem;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+  }
+}

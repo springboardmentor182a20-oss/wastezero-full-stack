@@ -1,0 +1,264 @@
+:host {
+  --primary-color: #3366ff;
+  --primary-hover: #5f91ff;
+  --primary-active: #e0ebff;
+  --error-color: #e63946;
+  --error-bg: #fff5f5;
+  --light-bg: #f5f5f5;
+  --toggle-bg: #f2f2f2;
+  --border-color: #ccc;
+  --text-color: #333;
+  --text-light: #555;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --white: #fff;
+  --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  --border-radius-lg: 16px;
+  --border-radius-md: 12px;
+  --border-radius-sm: 10px;
+  --border-radius-xs: 8px;
+  --border-radius-xxs: 6px;
+}
+
+/* Apply box-sizing to all elements within the component */
+* {
+  box-sizing: border-box;
+}
+
+/* Background with overlay image */
+.background {
+  /* Using a professional placeholder image */
+  background: url('/assets/images/sign in/Sign in_background.png')
+    center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* White card */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius-lg);
+  padding: 2rem;
+  width: 100%;
+  max-width: 430px;
+  box-shadow: var(--card-shadow);
+  color: var(--text-color);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+.logo img {
+  width: 36px;
+  margin-right: 10px;
+  border-radius: 4px;
+}
+
+/* Toggle buttons */
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  border-radius: var(--border-radius-md);
+  background: var(--toggle-bg);
+  padding: 4px;
+}
+.toggle button {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--border-radius-xs);
+  font-weight: 600;
+  color: var(--text-light);
+  transition: background 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+.toggle button.active {
+  background: var(--primary-active);
+  color: var(--primary-color);
+}
+.toggle button:not(.active):hover {
+  background: #e9e9e9;
+}
+
+/* Form group */
+.form-group {
+  margin-bottom: 0.9rem;
+  display: flex;
+  flex-direction: column;
+}
+.form-group small,
+.terms-error,
+.captcha-error {
+  color: var(--error-color);
+  font-size: 0.78rem;
+  margin-top: 0.2rem;
+  padding-left: 0.2rem;
+}
+
+/* Inputs */
+form input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-sm);
+  font-size: 0.95rem;
+  transition: border 0.2s, background 0.2s;
+}
+form input:focus {
+  border-color: var(--primary-color);
+  outline: none;
+  background: var(--white);
+  box-shadow: 0 0 0 2px var(--primary-active);
+}
+form input.invalid {
+  border-color: var(--error-color);
+  background: var(--error-bg);
+}
+form input.invalid:focus {
+  box-shadow: 0 0 0 2px #fdd;
+}
+
+/* Row for first + last name */
+.row {
+  display: flex;
+  gap: 0.7rem;
+}
+.row .form-group {
+  flex: 1;
+}
+
+/* Captcha */
+.captcha {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem; /* Reduced margin */
+}
+.captcha canvas {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-xxs);
+}
+.captcha .refresh-btn {
+  background: #eee;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--border-radius-xxs);
+  font-size: 1.2rem;
+  transition: background 0.2s;
+}
+.captcha .refresh-btn:hover {
+  background: #ddd;
+}
+.captcha .captcha-input {
+  flex: 1;
+  padding: 0.7rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius-xxs);
+  font-size: 0.95rem;
+}
+
+/* Error shown below captcha row */
+.captcha-error {
+  margin-bottom: 0.9rem;
+}
+
+/* Terms & Conditions */
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem; /* Reduced margin */
+}
+.terms input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+.terms a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* Error shown below terms row */
+.terms-error {
+  margin-bottom: 0.9rem;
+}
+
+/* Global Error Message */
+.error-message {
+  background: var(--error-bg);
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+  padding: 0.8rem;
+  border-radius: var(--border-radius-xs);
+  margin-bottom: 1.2rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Sign up button */
+.signup-btn {
+  width: 100%;
+  padding: 0.9rem;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.signup-btn:hover {
+  background: var(--primary-hover);
+}
+.signup-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Sign in link */
+.signin-link {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.signin-link a {
+  color: var(--primary-color);
+  font-weight: 500;
+  text-decoration: none;
+}
+.signin-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .card {
+    padding: 1.5rem;
+    max-width: 95%;
+  }
+  .row {
+    flex-direction: column;
+    gap: 0;
+  }
+}

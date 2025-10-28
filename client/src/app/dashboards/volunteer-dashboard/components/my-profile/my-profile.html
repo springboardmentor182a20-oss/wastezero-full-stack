@@ -1,0 +1,324 @@
+<div class="my-profile-container">
+  <div class="profile-page-header">
+    <h1>My Profile</h1>
+    <p>Manage your personal information and volunteer profile</p>
+  </div>
+
+  <div class="profile-tabs" role="tablist" aria-label="Profile sections">
+    <button
+      id="profileInfo-tab"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'profileInfo'"
+      [attr.aria-controls]="'profileInfo-panel'"
+      [class.active]="activeTab === 'profileInfo'"
+      (click)="selectTab('profileInfo')"
+    >
+      Profile Information
+    </button>
+    <button
+      id="stats-tab"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'stats'"
+      [attr.aria-controls]="'stats-panel'"
+      [class.active]="activeTab === 'stats'"
+      (click)="selectTab('stats')"
+    >
+      Stats & Achievements
+    </button>
+    <button
+      id="preferences-tab"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'preferences'"
+      [attr.aria-controls]="'preferences-panel'"
+      [class.active]="activeTab === 'preferences'"
+      (click)="selectTab('preferences')"
+    >
+      Preferences
+    </button>
+    <button
+      id="help-tab"
+      role="tab"
+      [attr.aria-selected]="activeTab === 'help'"
+      [attr.aria-controls]="'help-panel'"
+      [class.active]="activeTab === 'help'"
+      (click)="selectTab('help')"
+    >
+      Help & Support
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <div
+      *ngIf="activeTab === 'profileInfo'"
+      class="tab-pane"
+      id="profileInfo-panel"
+      role="tabpanel"
+      aria-labelledby="profileInfo-tab"
+    >
+      <form [formGroup]="profileForm" (ngSubmit)="onProfileSave()">
+        <div class="profile-card">
+          <div class="avatar-upload">
+            <label for="file-upload" class="avatar-preview">
+              <img
+                *ngIf="previewUrl; else initials"
+                [src]="previewUrl"
+                alt="Profile Preview"
+              />
+              <ng-template #initials>
+                <div class="initials-circle">{{ user.initials }}</div>
+              </ng-template>
+              <div class="camera-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"
+                  ></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
+              </div>
+            </label>
+            <input
+              id="file-upload"
+              type="file"
+              (change)="onFileSelected($event)"
+              accept="image/png, image/jpeg"
+            />
+          </div>
+
+          <div class="profile-card-info">
+            <h2>{{ user.name }}</h2>
+            <p>{{ user.email }}</p>
+            <div class="tags">
+              <span class="tag active">Active Volunteer</span>
+              <span class="tag verified">Verified</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Personal Information</h3>
+          <p>Update your personal details</p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                id="firstName"
+                type="text"
+                formControlName="firstName"
+                placeholder="Alex"
+              />
+              <small
+                *ngIf="
+                  profileForm.get('firstName')?.hasError('required') &&
+                  profileForm.get('firstName')?.touched
+                "
+                class="validation-error"
+              >
+                First name is required.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                id="lastName"
+                type="text"
+                formControlName="lastName"
+                placeholder="Volunteer"
+              />
+              <small
+                *ngIf="
+                  profileForm.get('lastName')?.hasError('required') &&
+                  profileForm.get('lastName')?.touched
+                "
+                class="validation-error"
+              >
+                Last name is required.
+              </small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                formControlName="email"
+                placeholder="alex.volunteer@email.com"
+                readonly
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input
+                id="phone"
+                type="tel"
+                formControlName="phone"
+                placeholder="+1 (555) 123-4567"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="location">Location</label>
+              <input
+                id="location"
+                type="text"
+                formControlName="location"
+                placeholder="San Francisco, CA"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="dateOfBirth">Date of Birth</label>
+              <input
+                id="dateOfBirth"
+                type="date"
+                formControlName="dateOfBirth"
+              />
+              <small
+                *ngIf="
+                  profileForm.get('dateOfBirth')?.hasError('futureDate') &&
+                  profileForm.get('dateOfBirth')?.touched
+                "
+                class="validation-error"
+              >
+                Date of birth cannot be in the future.
+              </small>
+            </div>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="bio">Bio</label>
+            <textarea
+              id="bio"
+              formControlName="bio"
+              rows="4"
+              placeholder="Passionate about making a difference in my community..."
+            ></textarea>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="skills">Skills</label>
+            <input
+              id="skills"
+              type="text"
+              formControlName="skills"
+              placeholder="Communication, Leadership, Event Planning..."
+            />
+            <small>Separate skills with a comma (e.g., "Skill 1, Skill 2")</small>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="interests">Interests</label>
+            <input
+              id="interests"
+              type="text"
+              formControlName="interests"
+              placeholder="Environment, Education, Community Development..."
+            />
+            <small>
+              Separate interests with a comma (e.g., "Interest 1, Interest 2")
+            </small>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn-primary"
+              [disabled]="isSubmittingProfile"
+            >
+              {{ isSubmittingProfile ? 'Saving...' : 'Save Changes' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div
+      *ngIf="activeTab === 'stats'"
+      class="tab-pane coming-soon"
+      id="stats-panel"
+      role="tabpanel"
+      aria-labelledby="stats-tab"
+    >
+      <h2>Coming Soon</h2>
+      <p>This feature is under construction.</p>
+    </div>
+
+    <div
+      *ngIf="activeTab === 'preferences'"
+      class="tab-pane"
+      id="preferences-panel"
+      role="tabpanel"
+      aria-labelledby="preferences-tab"
+    >
+      <form [formGroup]="preferencesForm" (ngSubmit)="onPreferencesSave()">
+        <div class="form-section">
+          <h3>Volunteering Preferences</h3>
+          <p>Set your availability and preferences</p>
+
+          <div class="form-group">
+            <label for="availability">Availability</label>
+            <select id="availability" formControlName="availability">
+              <option>Weekends Only</option>
+              <option>Weekdays Only</option>
+              <option>Evenings Only</option>
+              <option>Flexible</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="commitment">Preferred Commitment Level</label>
+            <select id="commitment" formControlName="preferredCommitmentLevel">
+              <option>Light (1-5 hours/week)</option>
+              <option>Moderate (5-10 hours/week)</option>
+              <option>Heavy (10+ hours/week)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="travel">Maximum Travel Distance</label>
+            <select id="travel" formControlName="maximumTravelDistance">
+              <option>Within 5 miles</option>
+              <option>Within 10 miles</option>
+              <option>Within 25 miles</option>
+              <option>Within 50 miles</option>
+              <option>Any distance</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="submit"
+              class="btn-primary"
+              [disabled]="isSubmittingPreferences"
+            >
+              {{ isSubmittingPreferences ? 'Saving...' : 'Save Preferences' }}
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div
+      *ngIf="activeTab === 'help'"
+      class="tab-pane coming-soon"
+      id="help-panel"
+      role="tabpanel"
+      aria-labelledby="help-tab"
+    >
+      <h2>Coming Soon</h2>
+      <p>This feature is under construction.</p>
+    </div>
+  </div>
+</div>

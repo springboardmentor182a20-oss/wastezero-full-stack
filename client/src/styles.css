@@ -1,0 +1,27 @@
+/*
+ * Global CSS for the application's root elements (html and body).
+ * These styles are critical for setting up the correct height and scroll behavior
+ * for a full-screen application layout, ensuring content correctly fills the viewport.
+ */
+html, body {
+  /*
+   * Sets the height to 'auto' but uses '!important' (a strong override) to ensure
+   * the height is determined by the content. This is a common technique when
+   * a specific framework or library might interfere with initial height settings.
+   */
+  height: auto !important;
+
+  /*
+   * Ensures that the body and html elements are at least the height of the viewport (100% of vertical height).
+   * This is key for full-page backgrounds and ensuring the footer remains at the bottom
+   * even when content is sparse.
+   */
+  min-height: 100vh;
+
+  /*
+   * Explicitly enables vertical scrolling if the content exceeds the viewport height.
+   * 'auto' ensures scrollbars only appear when necessary, but 'overflow-y: auto'
+   * on the main body is often used to control the primary application scroll.
+   */
+  overflow-y: auto;
+}

@@ -1,0 +1,336 @@
+<div class="signup-container">
+  <div class="card">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="assets/images/logo/logo.png" alt="Skill Bridge" />
+      <span>Skill Bridge</span>
+    </div>
+
+    <!-- Toggle buttons -->
+    <div class="toggle">
+      <button
+        type="button"
+        [class.active]="role === 'volunteer'"
+        (click)="toggleRole('volunteer')"
+      >
+        Sign up as Volunteer
+      </button>
+      <button
+        type="button"
+        [class.active]="role === 'ngo'"
+        (click)="toggleRole('ngo')"
+      >
+        Sign up as NGO
+      </button>
+    </div>
+
+    <!-- Form -->
+    <form [formGroup]="signupForm" (ngSubmit)="submit()">
+      <!-- NGO Name -->
+      <div class="form-group">
+        <label for="ngoName" class="sr-only">NGO Name</label>
+        <input
+          id="ngoName"
+          formControlName="ngoName"
+          placeholder="NGO Name"
+          [class.invalid]="f['ngoName'].touched && f['ngoName'].invalid"
+          aria-required="true"
+        />
+        <small *ngIf="f['ngoName'].touched && f['ngoName'].errors?.['required']">
+          NGO name is required
+        </small>
+        <small *ngIf="f['ngoName'].touched && f['ngoName'].errors?.['pattern']">
+          Must contain uppercase & lowercase letters
+        </small>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email" class="sr-only">Email ID</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Email ID"
+          [class.invalid]="f['email'].touched && f['email'].invalid"
+          aria-required="true"
+        />
+        <small *ngIf="f['email'].touched && f['email'].errors?.['required']">
+          Email is required
+        </small>
+        <small *ngIf="f['email'].touched && f['email'].errors?.['email']">
+          Enter a valid email
+        </small>
+      </div>
+
+      <!-- DARPAN ID -->
+      <div class="form-group">
+        <label for="darpanId" class="sr-only">DARPAN ID</label>
+        <input
+          id="darpanId"
+          formControlName="darpanId"
+          placeholder="DARPAN ID"
+          [class.invalid]="f['darpanId'].touched && f['darpanId'].invalid"
+          aria-required="true"
+        />
+        <small
+          *ngIf="f['darpanId'].touched && f['darpanId'].errors?.['required']"
+        >
+          DARPAN ID is required
+        </small>
+        <!-- UPDATED: Error message for new validation rule -->
+        <small
+          *ngIf="f['darpanId'].touched && f['darpanId'].errors?.['pattern']"
+        >
+          Must be exactly 9 numbers
+        </small>
+      </div>
+
+      <!-- State + District -->
+      <div class="row">
+        <div class="form-group-inline">
+          <label for="state" class="sr-only">State</label>
+          <select
+            id="state"
+            formControlName="state"
+            [class.invalid]="f['state'].touched && f['state'].invalid"
+            aria-required="true"
+          >
+            <option value="">-- Select State --</option>
+            <option *ngFor="let state of states" [value]="state">
+              {{ state }}
+            </option>
+          </select>
+          <small *ngIf="f['state'].touched && f['state'].errors?.['required']">
+            State is required
+          </small>
+        </div>
+
+        <div class="form-group-inline">
+          <label for="district" class="sr-only">District</label>
+          <select
+            id="district"
+            formControlName="district"
+            [class.invalid]="f['district'].touched && f['district'].invalid"
+            aria-required="true"
+          >
+            <option value="">-- Select District --</option>
+            <option *ngFor="let district of districts" [value]="district">
+              {{ district }}
+            </option>
+          </select>
+          <small
+            *ngIf="f['district'].touched && f['district'].errors?.['required']"
+          >
+            District is required
+          </small>
+        </div>
+      </div>
+
+      <!-- Sector + NGO Type -->
+      <div class="row">
+        <div class="form-group-inline">
+          <label for="sector" class="sr-only">Sector</label>
+          <select
+            id="sector"
+            formControlName="sector"
+            [class.invalid]="f['sector'].touched && f['sector'].invalid"
+            aria-required="true"
+          >
+            <option value="">-- Select Sector --</option>
+            <option>Aged/Elderly</option>
+            <option>Agriculture</option>
+            <option>Animal Husbandry, Dairying & Fisheries</option>
+            <option>Animal Welfare</option>
+            <option>Art & Culture</option>
+            <option>Biotechnology</option>
+            <option>Children</option>
+            <option>Civic Issues</option>
+            <option>Dalit Upliftment</option>
+            <option>Differently Abled</option>
+            <option>Disaster Management</option>
+            <option>Drinking Water</option>
+            <option>Education & Literacy</option>
+            <option>Environment & Forests</option>
+            <option>Food Processing</option>
+            <option>Health & Family Welfare</option>
+            <option>HIV/AIDS</option>
+            <option>Housing</option>
+            <option>Human Rights</option>
+            <option>Information & Communication Technology</option>
+            <option>Labour & Employment</option>
+            <option>Land Resources</option>
+            <option>Legal Awareness & Aid</option>
+            <option>Micro Finance (SHGs)</option>
+            <option>Minority Issues</option>
+            <option>New & Renewable Energy</option>
+            <option>Nutrition</option>
+            <option>Panchayati Raj</option>
+            <option>Prisoner's Issues</option>
+            <option>Religious</option>
+            <option>Right to Information & Advocacy</option>
+            <option>Rural Development & Poverty Alleviation</option>
+            <option>Science & Technology</option>
+            <option>Scientific & Industrial Research</option>
+            <option>Skill Development</option>
+            <option>Sports</option>
+            <option>Tourism</option>
+            <option>Tribal Affairs</option>
+            <option>Urban Development & Poverty Alleviation</option>
+            <option>Vacational Training</option>
+            <option>Water Resources</option>
+            <option>Women's Development & Empowerment</option>
+            <option>Youth Affairs</option>
+            <!-- add others as needed -->
+          </select>
+          <small
+            *ngIf="f['sector'].touched && f['sector'].errors?.['required']"
+          >
+            Sector is required
+          </small>
+        </div>
+
+        <div class="form-group-inline">
+          <label for="ngoType" class="sr-only">NGO Type</label>
+          <select
+            id="ngoType"
+            formControlName="ngoType"
+            [class.invalid]="f['ngoType'].touched && f['ngoType'].invalid"
+            aria-required="true"
+          >
+            <option value="">-- NGO Type --</option>
+            <option>Section 8 Company</option>
+            <option>Society</option>
+            <option>Trust</option>
+          </select>
+          <small
+            *ngIf="f['ngoType'].touched && f['ngoType'].errors?.['required']"
+          >
+            NGO type is required
+          </small>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password" class="sr-only">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Password"
+          [class.invalid]="f['password'].touched && f['password'].invalid"
+          aria-required="true"
+        />
+        <small
+          *ngIf="f['password'].touched && f['password'].errors?.['required']"
+        >
+          Password is required
+        </small>
+        <small
+          *ngIf="f['password'].touched && f['password'].errors?.['pattern']"
+        >
+          Must include upper, lower, number, underscore & special char
+        </small>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword" class="sr-only">Confirm Password</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirm Password"
+          [class.invalid]="
+            (f['confirmPassword'].touched && f['confirmPassword'].invalid) ||
+            (f['confirmPassword'].touched &&
+              signupForm.errors?.['passwordMismatch'])
+          "
+          aria-required="true"
+        />
+        <small
+          *ngIf="
+            f['confirmPassword'].touched &&
+            f['confirmPassword'].errors?.['required']
+          "
+        >
+          Confirm password is required
+        </small>
+        <!-- UPDATED: Show error from custom form validator -->
+        <small
+          *ngIf="
+            f['confirmPassword'].touched &&
+            !f['confirmPassword'].errors?.['required'] &&
+            signupForm.errors?.['passwordMismatch']
+          "
+        >
+          Passwords do not match
+        </small>
+      </div>
+
+      <!-- Captcha -->
+      <div class="captcha">
+        <canvas #captchaCanvas width="120" height="40"></canvas>
+        <button
+          type="button"
+          (click)="generateCaptcha()"
+          title="Refresh captcha"
+          aria-label="Refresh captcha"
+        >
+          ↻
+        </button>
+        <label for="captcha" class="sr-only">Enter captcha</label>
+        <input
+          id="captcha"
+          formControlName="captcha"
+          placeholder="Enter captcha"
+          [class.invalid]="f['captcha'].touched && f['captcha'].invalid"
+          aria-required="true"
+        />
+      </div>
+      <small *ngIf="f['captcha'].touched && f['captcha'].errors?.['required']">
+        Captcha is required
+      </small>
+
+      <!-- Terms & Conditions -->
+      <div class="terms">
+        <input
+          type="checkbox"
+          formControlName="agree"
+          id="agree"
+          aria-required="true"
+        />
+        <label for="agree">
+          I agree to the
+          <a routerLink="/terms-and-conditions" target="_blank">
+            Terms and Conditions
+          </a>
+        </label>
+      </div>
+      <small *ngIf="f['agree'].touched && f['agree'].errors?.['required']">
+        You must agree before continuing
+      </small>
+
+      <!-- ADDED: General Form Error Display -->
+      <div *ngIf="formError" class="form-error">
+        {{ formError }}
+      </div>
+
+      <!-- Submit -->
+      <button
+        class="signup-btn"
+        type="submit"
+        [disabled]="signupForm.invalid"
+      >
+        Sign Up
+      </button>
+
+      <!-- Sign in -->
+      <p class="signin">
+        Already have an account?
+        <a (click)="goToLogin()" role="button" tabindex="0">Sign in</a>
+      </p>
+    </form>
+  </div>
+</div>

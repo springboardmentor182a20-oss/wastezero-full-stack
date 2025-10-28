@@ -1,0 +1,62 @@
+<div class="container">
+  <div class="card">
+    <div class="logo">
+      <img src="assets/images/logo/logo.png" alt="Skill Bridge Logo" />
+      <span>Skill Bridge</span>
+    </div>
+
+    <div class="icon blue">
+      <span>✉️</span>
+    </div>
+
+    <h2>Verify Your Email</h2>
+    <p>
+      We've sent a 6-digit verification code to <br />
+      <strong>{{ email }}</strong>
+    </p>
+
+    <form [formGroup]="verifyForm" (ngSubmit)="onVerify()">
+      <input
+        formControlName="code"
+        type="text"
+        inputmode="numeric"
+        maxlength="6"
+        placeholder="000000"
+        class="code-input"
+        aria-label="Enter 6-digit verification code"
+      />
+
+      <button type="submit" [disabled]="isLoading || verifyForm.invalid">
+        {{ isLoading ? 'Verifying...' : 'Verify Email' }}
+      </button>
+    </form>
+
+    <p
+      class="status-message"
+      *ngIf="message"
+      [class.is-error]="message.isError"
+      [class.is-success]="!message.isError"
+      role="alert"
+    >
+      {{ message.text }}
+    </p>
+
+    <p class="resend">
+      Didn’t receive the code?
+      <a (click)="resendCode()" [class.disabled]="isLoading">Resend Code</a>
+    </p>
+
+    <div class="tips">
+      <ul>
+        <li>Check your spam/junk folder</li>
+        <li>The code expires in 10 minutes</li>
+        <li>Make sure **{{ email }}** is correct</li>
+      </ul>
+    </div>
+
+    <p class="back-link">
+      Wrong email?
+      <a (click)="goBackToSignup()">Go back to sign up</a>
+    </p>
+  </div>
+</div>

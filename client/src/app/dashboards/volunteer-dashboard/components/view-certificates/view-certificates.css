@@ -1,0 +1,96 @@
+/* Styles for the ViewCertificates component.
+  Uses CSS variables for a consistent and professional theme.
+*/
+
+:host {
+  /* Define color palette */
+  --color-primary-dark: #343a40;
+  --color-primary-light: #495057;
+  --color-secondary-text: #6c757d;
+  --color-background: #ffffff;
+  --color-border: #e9ecef;
+  --color-icon: #007bff; /* A professional blue */
+
+  /* Ensure the component can take up space */
+  display: block;
+  width: 100%;
+}
+
+/* Full-page wrapper to center the content vertically and horizontally.
+  Ensures it scales to different screen heights.
+*/
+.coming-soon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 70vh; /* Use min-height to adapt to content */
+  padding: 1rem;
+  box-sizing: border-box; /* Ensures padding doesn't break layout */
+}
+
+/* The main content card.
+  Designed to be responsive and visually clean.
+*/
+.coming-soon-container {
+  text-align: center;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 12px; /* Softer, more modern rounded corners */
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 500px; /* Constrains max width on large screens */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Subtle shadow for depth */
+  transition: all 0.3s ease;
+}
+
+/* Styles for the decorative SVG icon.
+*/
+.certificate-icon {
+  width: 4rem;
+  height: 4rem;
+  color: var(--color-icon);
+  margin-bottom: 1.5rem;
+}
+
+/* Main heading style.
+  Font size is responsive using 'rem'.
+*/
+.coming-soon-title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  margin: 0 0 0.75rem 0;
+}
+
+/* Paragraph text style.
+*/
+.coming-soon-text {
+  font-size: 1rem;
+  color: var(--color-secondary-text);
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Media query for mobile responsiveness.
+  On screens smaller than 600px, reduce padding.
+*/
+@media (max-width: 600px) {
+  .coming-soon-wrapper {
+    padding: 1rem;
+    min-height: 50vh; /* Adjust height for smaller screens */
+  }
+
+  .coming-soon-container {
+    padding: 2rem 1.5rem; /* Reduce padding on mobile */
+  }
+
+  .coming-soon-title {
+    font-size: 1.5rem; /* Slightly smaller title */
+  }
+
+  .certificate-icon {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+}

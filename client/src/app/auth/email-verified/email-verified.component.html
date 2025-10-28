@@ -1,0 +1,42 @@
+<div class="container">
+  <div class="card">
+    <div class="logo">
+      <img src="assets/images/logo/logo.png" alt="Skill Bridge logo">
+      <span>Skill Bridge</span>
+    </div>
+
+    <div class="icon green">
+      <span role="img" aria-label="Checkmark success icon">✔️</span>
+    </div>
+
+    <h2>Email Verified! 🎉</h2>
+    <p>
+      Your email has been successfully verified. 
+      You now have access to your 
+      <strong *ngIf="accountType === 'volunteer'">Volunteer</strong>
+      <strong *ngIf="accountType === 'ngo'">NGO</strong>
+      <strong *ngIf="!accountType">account</strong>.
+    </p>
+
+    <div class="success-box">
+      <ng-container [ngSwitch]="accountType">
+        <span *ngSwitchCase="'volunteer'">
+          Welcome to Skill Bridge! You're all set to start volunteering and connecting with NGOs.
+        </span>
+
+        <span *ngSwitchCase="'ngo'">
+          Welcome to Skill Bridge! Your NGO account is ready to manage projects and find talent.
+        </span>
+
+        <span *ngSwitchDefault>
+          Welcome to Skill Bridge! Your account is ready. Please log in to get started.
+        </span>
+      </ng-container>
+    </div>
+
+    <div class="actions">
+      <button (click)="goToLogin()" type="button">Login Now</button>
+      <button class="secondary" (click)="registerAnother()" type="button">Register Another Account</button>
+    </div>
+  </div>
+</div>

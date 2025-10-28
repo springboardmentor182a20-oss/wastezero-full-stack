@@ -1,0 +1,477 @@
+<div class="settings-modal-overlay" (click)="closeModal()">
+  <div class="settings-modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2>Settings</h2>
+        <p>Manage your account settings and preferences</p>
+      </div>
+      <button class="close-btn" (click)="closeModal()">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="tab-nav">
+        <button
+          [class.active]="activeTab === 'appearance'"
+          (click)="selectTab('appearance')"
+        >
+          Appearance
+        </button>
+        <button
+          [class.active]="activeTab === 'notifications'"
+          (click)="selectTab('notifications')"
+        >
+          Notifications
+        </button>
+        <button
+          [class.active]="activeTab === 'account'"
+          (click)="selectTab('account')"
+        >
+          Account
+        </button>
+        <button
+          [class.active]="activeTab === 'privacy'"
+          (click)="selectTab('privacy')"
+        >
+          Privacy
+        </button>
+        <button
+          [class.active]="activeTab === 'language'"
+          (click)="selectTab('language')"
+        >
+          Language
+        </button>
+      </div>
+
+      <div class="tab-content" *ngIf="!isLoading">
+        <div *ngIf="activeTab === 'appearance'">
+          <div class="form-section">
+            <h4 class="section-title">Theme</h4>
+            <div class="setting-item">
+              <div>
+                <label for="darkMode">Dark Mode</label>
+                <p class="setting-subtext">Use dark theme across the app</p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="darkMode"
+                  [(ngModel)]="settings.appearance.darkMode"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="compactMode">Compact Mode</label>
+                <p class="setting-subtext">Reduce spacing for more content</p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="compactMode"
+                  [(ngModel)]="settings.appearance.compactMode"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4 class="section-title">Display</h4>
+            <div class="setting-item">
+              <label for="displaySize">Font Size</label>
+              <select
+                id="displaySize"
+                class="form-select"
+                [(ngModel)]="settings.appearance.displaySize"
+              >
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              class="btn btn-primary"
+              (click)="saveSettings('appearance')"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'notifications'">
+          <div class="form-section">
+            <h4 class="section-title">Notification Channels</h4>
+            <div class="setting-item">
+              <div>
+                <label for="emailNotifications">Email Notifications</label>
+                <p class="setting-subtext">Receive updates via email</p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="emailNotifications"
+                  [(ngModel)]="settings.notifications.channels.email"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="pushNotifications">Push Notifications</label>
+                <p class="setting-subtext">Receive browser notifications</p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="pushNotifications"
+                  [(ngModel)]="settings.notifications.channels.push"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="smsNotifications">SMS Notifications</label>
+                <p class="setting-subtext">Receive text messages</p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="smsNotifications"
+                  [(ngModel)]="settings.notifications.channels.sms"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4 class="section-title">Notification Preferences</h4>
+            <div class="setting-item">
+              <div>
+                <label for="appUpdates">Application Updates</label>
+                <p class="setting-subtext">
+                  Get notified about application status changes
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="appUpdates"
+                  [(ngModel)]="settings.notifications.preferences.applicationUpdates"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="newOpps">New Opportunities</label>
+                <p class="setting-subtext">
+                  Notify me about new volunteer opportunities
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="newOpps"
+                  [(ngModel)]="settings.notifications.preferences.newOpportunities"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="weeklyDigest">Weekly Digest</label>
+                <p class="setting-subtext">
+                  Receive a weekly summary of activities
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="weeklyDigest"
+                  [(ngModel)]="settings.notifications.preferences.weeklyDigest"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button
+              class="btn btn-primary"
+              (click)="saveSettings('notifications')"
+            >
+              Save Changes
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'account'">
+          <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+            <div class="form-section">
+              <h4 class="section-title">Change Password</h4>
+              <div class="form-group">
+                <label for="currentPassword">Current Password</label>
+                <input
+                  type="password"
+                  id="currentPassword"
+                  class="form-input"
+                  formControlName="currentPassword"
+                />
+              </div>
+              <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input
+                  type="password"
+                  id="newPassword"
+                  class="form-input"
+                  formControlName="newPassword"
+                />
+                <small
+                  *ngIf="passwordForm.get('newPassword')?.touched && passwordForm.get('newPassword')?.errors?.['minlength']"
+                >
+                  Must be at least 8 characters.
+                </small>
+              </div>
+              <div class="form-group">
+                <label for="confirmNewPassword">Confirm New Password</label>
+                <input
+                  type="password"
+                  id="confirmNewPassword"
+                  class="form-input"
+                  formControlName="confirmNewPassword"
+                />
+                <small
+                  *ngIf="passwordForm.get('confirmNewPassword')?.touched && passwordForm.errors?.['mismatch']"
+                >
+                  Passwords do not match.
+                </small>
+              </div>
+
+              <div
+                *ngIf="passwordMessage"
+                [class]="'message ' + passwordMessage.type"
+              >
+                {{ passwordMessage.text }}
+              </div>
+
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="passwordForm.invalid"
+              >
+                Change Password
+              </button>
+            </div>
+          </form>
+
+          <div class="form-section">
+            <h4 class="section-title">Data Management</h4>
+            <button type="button" class="btn-download-data">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download My Data</span>
+            </button>
+            <p class="setting-description">
+              Download a copy of your volunteer data and activity history.
+            </p>
+          </div>
+
+          <div class="form-section danger-zone">
+            <h4 class="section-title">Danger Zone</h4>
+
+            <p>
+              Once you delete your account, there is no going back. Please be
+              certain. Type "DELETE" to confirm.
+            </p>
+            <div class="delete-container">
+              <input
+                type="text"
+                class="form-input"
+                placeholder="DELETE"
+                [(ngModel)]="deleteConfirmation"
+              />
+              <button
+                class="btn btn-danger"
+                (click)="deleteAccount()"
+                [disabled]="deleteConfirmation !== 'DELETE'"
+              >
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'privacy'">
+          <div class="form-section">
+            <h4 class="section-title">Profile Visibility</h4>
+            <div class="setting-item">
+              <label for="profileVisibility">Who can see your profile</label>
+              <select
+                id="profileVisibility"
+                class="form-select"
+                [(ngModel)]="settings.privacy.profileVisibility"
+              >
+                <option value="public">Public - Anyone can view</option>
+                <option value="organizations">
+                  Organizations - Only approved organizations
+                </option>
+                <option value="private">Private - Only you</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4 class="section-title">Contact Information</h4>
+            <div class="setting-item">
+              <div>
+                <label for="showEmail">Show Email Address</label>
+                <p class="setting-subtext">
+                  Allow organizations to see your email
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="showEmail"
+                  [(ngModel)]="settings.privacy.showEmail"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <div>
+                <label for="showPhone">Show Phone Number</label>
+                <p class="setting-subtext">
+                  Allow organizations to see your phone
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="showPhone"
+                  [(ngModel)]="settings.privacy.showPhone"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4 class="section-title">Communication</h4>
+            <div class="setting-item">
+              <div>
+                <label for="allowMessages">Allow Messages</label>
+                <p class="setting-subtext">
+                  Organizations can send you messages
+                </p>
+              </div>
+              <label class="toggle-switch">
+                <input
+                  type="checkbox"
+                  id="allowMessages"
+                  [(ngModel)]="settings.privacy.allowMessages"
+                />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-primary" (click)="saveSettings('privacy')">
+              Save Changes
+            </button>
+          </div>
+        </div>
+
+        <div *ngIf="activeTab === 'language'">
+          <div class="form-section">
+            <h4 class="section-title">Language & Region</h4>
+            <div class="form-group">
+              <label for="language">Language</label>
+              <select
+                id="language"
+                class="form-select"
+                [(ngModel)]="settings.language.language"
+              >
+                <option value="en">English (US)</option>
+                <option value="en-gb">English (UK)</option>
+                <option value="es">Español</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="timezone">Timezone</label>
+              <select
+                id="timezone"
+                class="form-select"
+                [(ngModel)]="settings.language.timezone"
+              >
+                <option value="UTC">UTC</option>
+                <option value="America/New_York">
+                  Eastern Time (US & Canada)
+                </option>
+                <option value="America/Los_Angeles">
+                  Pacific Time (US & Canada)
+                </option>
+                <option value="Asia/Kolkata">India Standard Time</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="dateFormat">Date Format</label>
+              <select
+                id="dateFormat"
+                class="form-select"
+                [(ngModel)]="settings.language.dateFormat"
+              >
+                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-primary" (click)="saveSettings('language')">
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-spinner" *ngIf="isLoading">Loading Settings...</div>
+    </div>
+  </div>
+</div>

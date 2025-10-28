@@ -1,0 +1,85 @@
+<div class="overview-container">
+  <header class="overview-header">
+    <h1>Dashboard Overview</h1>
+    <p>Welcome back! Here's what's happening with your organization.</p>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card" *ngFor="let card of statCards">
+      <div class="stat-content">
+        <p class="stat-title">{{ card.title }}</p> 
+        <h2 class="stat-value">{{ card.value }}</h2>
+        <p class="stat-change">{{ card.change }}</p>
+      </div>
+      <div class="icon-wrapper" [ngClass]="card.color">
+        <svg *ngIf="card.icon === 'briefcase'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        <svg *ngIf="card.icon === 'users'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        <svg *ngIf="card.icon === 'clock'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        <svg *ngIf="card.icon === 'check'" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="main-content-grid">
+    <div class="content-card">
+      <div class="card-header">
+        <h3>Recent Applications</h3>
+        <a routerLink="/ngo/volunteers" class="view-all-link">View All</a> 
+      </div>
+      <ul class="application-list">
+        <li *ngFor="let app of recentApplications">
+          <div class="avatar">{{ app.avatar }}</div>
+          <div class="app-details">
+            <p class="app-name">{{ app.name }}</p>
+            <p class="app-role">{{ app.role }}</p> 
+          </div>
+          <div class="app-status">
+            <span class="badge" [ngClass]="'badge-' + app.status">{{ app.status }}</span> 
+            <p class="app-time">{{ app.time }}</p>
+          </div>
+        </li>
+        <li *ngIf="recentApplications.length === 0">
+          <p class="app-role no-data-message">No recent applications found.</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <div class="card-header">
+        <h3>Recent Notifications</h3>
+        <button class="mark-all-button" disabled title="Feature coming soon">Mark All Read</button> 
+      </div>
+      <ul class="notification-list">
+        <li *ngFor="let notification of recentNotifications">
+          <p class="notification-title">{{ notification.title }}</p>
+          <p class="notification-time">{{ notification.time }}</p>
+        </li>
+      </ul>
+      <p *ngIf="recentNotifications.length === 0" class="app-role no-data-message">No new notifications.</p>
+    </div>
+  </section>
+
+  <section class="content-card full-width-card">
+      <div class="card-header">
+        <h3>Upcoming Events</h3>
+        <button class="view-all-link" disabled title="Event Management Coming Soon">View Calendar</button> 
+      </div>
+      <div class="events-grid">
+        <div class="event-card" *ngFor="let event of upcomingEvents">
+          <p class="event-title">{{ event.title }}</p>
+          <p class="event-date">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            {{ event.date }}
+          </p>
+          <p class="event-volunteers">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+            **{{ event.volunteers }}** Volunteers Needed
+          </p>
+        </div>
+        <div class="event-card no-events" *ngIf="upcomingEvents.length === 0">
+          <p class="event-title">No Upcoming Events Scheduled</p>
+          <p class="event-date">Plan your next volunteer drive!</p>
+        </div>
+      </div>
+  </section>
+</div>

@@ -1,0 +1,304 @@
+<div class="explore-container">
+  <div class="main-header">
+    <h1>Explore Volunteer Opportunities</h1>
+    <p>Discover roles that match your **skills** and **passion**.</p>
+  </div>
+
+  <div class="search-filter-bar">
+    <div class="search-bar">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <circle cx="11" cy="11" r="8" />
+        <line x1="21" y1="21" x2="16.65" y2="16.65" />
+      </svg>
+      <input
+        type="search"
+        placeholder="Search by NGO name, title, or keywords..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="filterAndDisplayOpportunities()"
+        aria-label="Search opportunities"
+      />
+    </div>
+
+    <button class="btn btn-filter" (click)="toggleFilters()" [attr.aria-expanded]="showFilters">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+      </svg>
+      <span>Filters</span>
+    </button>
+  </div>
+
+  <div class="filter-panel" *ngIf="showFilters">
+    <h4>Location Type</h4>
+    <div class="filter-group">
+      <label>
+        <input
+          type="radio"
+          name="location"
+          value="all"
+          [(ngModel)]="filterLocation"
+          (change)="filterAndDisplayOpportunities()"
+        />
+        All
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="location"
+          value="remote"
+          [(ngModel)]="filterLocation"
+          (change)="filterAndDisplayOpportunities()"
+        />
+        Remote
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="location"
+          value="on-site"
+          [(ngModel)]="filterLocation"
+          (change)="filterAndDisplayOpportunities()"
+        />
+        On-site / Hybrid
+      </label>
+    </div>
+  </div>
+
+  <header class="tabs-header">
+    <div class="tabs" role="tablist">
+      <button
+        class="tab-item"
+        [class.active]="activeTab === 'all'"
+        (click)="selectTab('all')"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'all'"
+      >
+        All Opportunities ({{ getTabCount('all') }})
+      </button>
+
+      <button
+        class="tab-item"
+        [class.active]="activeTab === 'recommended'"
+        (click)="selectTab('recommended')"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'recommended'"
+      >
+        Recommended ({{ getTabCount('recommended') }})
+      </button>
+
+      <button
+        class="tab-item"
+        [class.active]="activeTab === 'saved'"
+        (click)="selectTab('saved')"
+        role="tab"
+        [attr.aria-selected]="activeTab === 'saved'"
+      >
+        Saved ({{ getTabCount('saved') }})
+      </button>
+    </div>
+
+    <p class="match-text" *ngIf="activeTab === 'recommended'">
+      These opportunities match your profile, skills, and past volunteering experience.
+    </p>
+  </header>
+
+  <main>
+    <div *ngIf="isLoading" class="state-message">
+      <p>Finding opportunities for you...</p>
+    </div>
+
+    <div *ngIf="!isLoading && error" class="state-message error" role="alert">
+      <p>{{ error }}</p>
+      <button class="btn btn-primary" (click)="loadOpportunities()">
+        Try Again
+      </button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && !error">
+      <div
+        *ngIf="displayedOpportunities.length > 0; else noOpportunities"
+        class="opportunities-grid"
+      >
+        <div class="opportunity-card" *ngFor="let opp of displayedOpportunities">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">{{ opp.opportunityTitle }}</h3>
+              <p class="ngo-name">{{ opp.ngoId?.ngoName }}</p>
+            </div>
+
+            <button
+              class="bookmark-btn"
+              [class.saved]="isSaved(opp._id)"
+              [disabled]="saveStatus[opp._id] === 'saving'"
+              [attr.aria-label]="isSaved(opp._id) ? 'Unsave opportunity' : 'Save opportunity for later'"
+              (click)="toggleSaveOpportunity(opp._id)"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"
+                ></path>
+              </svg>
+            </button>
+          </div>
+
+          <div class="tags-container">
+            <span
+              *ngIf="opp.ngoId?.ngoType"
+              class="tag"
+              [ngClass]="getTagClass(opp.ngoId?.ngoType)"
+            >
+              {{ opp.ngoId?.ngoType }}
+            </span>
+            <span *ngIf="opp.workType === 'remote'" class="tag tag-remote">
+              Remote
+            </span>
+          </div>
+
+          <p class="description">{{ opp.description }}</p>
+
+          <div class="details">
+            <div class="detail-item" *ngIf="opp.location">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span>{{ opp.location }}</span>
+            </div>
+
+            <div class="detail-item" *ngIf="opp.duration">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <span>{{ opp.duration }}</span>
+            </div>
+
+            <div class="detail-item" *ngIf="opp.startDate">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2" />
+                <line x1="16" x2="16" y1="2" y2="6" />
+                <line x1="8" x2="8" y1="2" y2="6" />
+                <line x1="3" x2="21" y1="10" y2="10" />
+              </svg>
+              <span>Starts {{ opp.startDate | date: 'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+
+          <div
+            class="skills-section"
+            *ngIf="opp.requiredSkills && opp.requiredSkills.length > 0"
+          >
+            <h4>Skills Required</h4>
+            <div class="skills-container">
+              <span class="skill-tag" *ngFor="let skill of opp.requiredSkills">
+                {{ skill }}
+              </span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button
+              class="btn btn-primary"
+              (click)="applyForOpportunity(opp._id)"
+              [disabled]="applyStatus[opp._id] === 'applying'"
+            >
+              <span *ngIf="applyStatus[opp._id] === 'idle'">Apply Now</span>
+              <span *ngIf="applyStatus[opp._id] === 'applying'"
+                >Applying...</span
+              >
+              <span *ngIf="applyStatus[opp._id] === 'error'">Error - Retry?</span>
+            </button>
+
+            <button
+              class="btn btn-secondary"
+              (click)="toggleSaveOpportunity(opp._id)"
+              [disabled]="saveStatus[opp._id] === 'saving'"
+            >
+              <span *ngIf="saveStatus[opp._id] === 'saving'">Saving...</span>
+              <span *ngIf="saveStatus[opp._id] === 'idle' && isSaved(opp._id)"
+                >Unsave</span
+              >
+              <span *ngIf="saveStatus[opp._id] === 'idle' && !isSaved(opp._id)"
+                >Save for Later</span
+              >
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noOpportunities>
+        <div class="state-message">
+          <p>
+            No opportunities found
+            <span *ngIf="searchTerm">matching "**{{ searchTerm }}**"</span>
+            in the **{{ activeTab }}** category.
+          </p>
+          <button 
+            *ngIf="activeTab === 'saved' || activeTab === 'recommended'" 
+            class="btn btn-secondary" 
+            (click)="selectTab('all')"
+          >
+            View All Opportunities
+          </button>
+        </div>
+      </ng-template>
+    </ng-container>
+  </main>
+</div>

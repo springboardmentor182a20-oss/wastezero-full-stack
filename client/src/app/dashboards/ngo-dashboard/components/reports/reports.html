@@ -1,0 +1,32 @@
+<div class="reports-container">
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading feature details...</p>
+  </div>
+
+  <div *ngIf="error" class="error-state">
+    <span class="icon">⚠️</span>
+    <h1>Error!</h1>
+    <p>{{ error }}</p>
+  </div>
+
+  <div *ngIf="!isLoading && !error" class="placeholder-content">
+    
+    
+
+    <h1 class="main-title">Feature Under Construction</h1>
+    
+    <p class="status-message">{{ statusMessage }}</p>
+
+    <p class="cta-message">
+      We're working hard to bring you comprehensive reporting tools. 
+      Check back soon for **powerful insights** into your NGO's impact and volunteer performance!
+    </p>
+    
+    <button class="back-button" onclick="window.history.back()">
+      Go Back to Dashboard
+    </button>
+  </div>
+
+</div>

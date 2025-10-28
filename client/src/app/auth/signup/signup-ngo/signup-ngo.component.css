@@ -1,0 +1,312 @@
+:host {
+  display: block;
+  /* Ensure asset path is correct, assuming 'assets' is in 'src/' */
+  background: url('/assets/images/sign in/Sign in_background.png') center/cover
+    no-repeat;
+  min-height: 100vh;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* ADDED: A standard reset for box-sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Center the card */
+.signup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 4rem); /* Account for host padding */
+}
+
+/* Card styling */
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 1rem;
+  padding: 2rem;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(6px);
+}
+
+/* Logo */
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.logo img {
+  width: 36px;
+  height: 36px;
+  margin-right: 8px;
+}
+.logo span {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #333;
+}
+
+/* Toggle buttons */
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  background: #f2f2f2;
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+}
+.toggle button {
+  flex: 1;
+  padding: 0.6rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  color: #666;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+.toggle button.active {
+  background: #e6f0ff;
+  color: #3366ff;
+}
+
+/* Form group for inputs with errors */
+.form-group {
+  margin-bottom: 1rem;
+}
+
+/* Inputs and selects */
+input,
+select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid #ccc;
+  /* margin-bottom: 1rem; */ /* Moved margin to form-group */
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  background-color: #fff; /* Ensure inputs are white */
+}
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #3366ff;
+  box-shadow: 0 0 0 2px rgba(51, 102, 255, 0.2);
+}
+input.invalid,
+select.invalid {
+  border-color: #e63946;
+}
+select {
+  /* Ensure select arrow is visible */
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23333'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1.2em 1.2em;
+  padding-right: 2.5rem; /* Space for arrow */
+}
+
+/* Error messages */
+small {
+  display: block;
+  font-size: 0.8rem;
+  color: #e63946;
+  /* margin-top: -0.5rem; */ /* Removed negative margin for better flow */
+  /* margin-bottom: 0.75rem; */
+  padding-top: 0.25rem;
+}
+
+/* Row for side-by-side fields */
+.row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.row .form-group-inline {
+  flex: 1;
+  min-width: 0; /* Allow flex items to shrink */
+}
+.row .form-group-inline small {
+  /* Ensure errors in rows don't add extra bottom margin */
+  margin-bottom: 0;
+}
+.row input,
+.row select {
+  margin-bottom: 0; /* Errors handle the spacing */
+}
+
+/* Captcha */
+.captcha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 0.5rem;
+  margin-bottom: 0; /* Errors handle spacing */
+}
+.captcha canvas {
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+.captcha button {
+  background: #eee;
+  border: 1px solid #ccc;
+  cursor: pointer;
+  padding: 0 0.6rem;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  height: 40px; /* Match canvas height */
+  transition: background-color 0.2s;
+}
+.captcha button:hover {
+  background-color: #ddd;
+}
+.captcha input {
+  /* UPDATED: Allows shrinking and growing */
+  flex: 1 1 100px;
+  min-width: 100px;
+  padding: 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  height: 40px; /* Match canvas height */
+  margin-bottom: 0;
+}
+
+/* Terms */
+.terms {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem; /* Add space above terms */
+  font-size: 0.9rem;
+}
+.terms input[type='checkbox'] {
+  width: auto; /* Don't stretch checkbox */
+}
+.terms label {
+  color: #333;
+}
+.terms a {
+  color: #3366ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+.terms a:hover {
+  text-decoration: underline;
+}
+
+/* ADDED: General Form Error Styling */
+.form-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 0.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+/* Sign up button */
+.signup-btn {
+  width: 100%;
+  padding: 0.8rem;
+  background: #5ac98b;
+  border: none;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 1rem;
+}
+.signup-btn:hover {
+  background: #49b178;
+  box-shadow: 0 4px 12px rgba(73, 177, 120, 0.3);
+}
+.signup-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Sign in link */
+.signin {
+  text-align: center;
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+.signin a {
+  color: #3366ff;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.signin a:hover {
+  text-decoration: underline;
+}
+
+/* ADDED: Screen-reader only class for accessibility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card {
+    max-width: 90%;
+    padding: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  :host {
+    padding: 1rem;
+  }
+  .signup-container {
+    min-height: calc(100vh - 2rem);
+  }
+  .card {
+    padding: 1.2rem;
+    border-radius: 0.75rem;
+  }
+  .logo span {
+    font-size: 1rem;
+  }
+  .toggle button {
+    font-size: 0.8rem; /* Smaller font for toggle */
+    padding: 0.5rem;
+  }
+  /* Stack rows on small screens */
+  .row {
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  /* Ensure captcha input takes full width when it wraps */
+  .captcha {
+    gap: 0.75rem;
+  }
+  .captcha input {
+    flex-basis: 100%; /* Make input take full width */
+    min-width: 0;
+  }
+}

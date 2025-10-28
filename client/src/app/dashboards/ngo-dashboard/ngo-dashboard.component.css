@@ -1,0 +1,47 @@
+/* -------------------------------------------------------------------- */
+/* Global Dashboard Layout Styles */
+/* -------------------------------------------------------------------- */
+
+/* Ensures the dashboard occupies at least the full viewport height and uses flex for horizontal layout */
+.dashboard-container {
+  display: flex;
+  position: relative;
+  min-height: 100vh;
+}
+
+/* On desktop, the sidebar is a set width (e.g., md:w-64 is applied in HTML),
+   so the main content needs to account for the sidebar's width when it's *not* fixed.
+   For simplicity and responsiveness, we rely on the HTML/Tailwind classes (md:ml-64)
+   to push the main content correctly on larger screens.
+*/
+.main-content {
+  /* No fixed width here; flex-grow handles the primary expansion */
+  flex-grow: 1;
+}
+
+/* -------------------------------------------------------------------- */
+/* Notification Panel Overlay Styles */
+/* -------------------------------------------------------------------- */
+
+/* Fixed overlay for the notification panel (modal backdrop) */
+.panel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Professional, subtle dark backdrop */
+  background-color: rgba(30, 41, 59, 0.7); /* Slate-900 with 70% opacity */
+  
+  /* High z-index to cover all dashboard content, but lower than the actual notifications panel */
+  z-index: 900;
+  cursor: pointer;
+  
+  /* Add a smooth fade-in effect */
+  opacity: 1;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* You could add classes here if the notifications panel was a child of this component,
+   but since it is a sibling with fixed positioning, the `panel-overlay` needs to be global.
+*/

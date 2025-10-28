@@ -1,0 +1,66 @@
+<aside class="sidebar">
+
+  <div class="sidebar-header">
+    <h2 class="ngo-name" [title]="ngoName || 'NGO Dashboard'">
+      {{ isLoading ? 'Loading...' : (ngoName || 'NGO Dashboard') }}
+    </h2>
+    <p class="dashboard-label">NGO Dashboard</p>
+    <img src="assets/images/logo/logo.png" alt="SkillBridge Logo" class="logo-icon" />
+    <h2 class="mobile-logo">SkillBridge</h2>
+  </div>
+
+  <div class="sidebar-actions">
+    <button 
+      class="btn btn-primary" 
+      (click)="navigateToNewOpportunity()" 
+      aria-label="Create new opportunity">
+      <span class="icon" aria-hidden="true">＋</span>
+      <span class="btn-text">New Opportunity</span>
+    </button>
+
+    <button 
+      class="btn btn-secondary" 
+      (click)="onNotificationsClick()" 
+      aria-label="View notifications">
+      <span class="icon" aria-hidden="true">🔔</span>
+      <span class="btn-text">Notifications</span>
+    </button>
+
+    <button 
+      class="btn btn-icon btn-settings-mobile" 
+      (click)="navigateToSettings()" 
+      aria-label="Go to Settings">
+      <span class="icon" aria-hidden="true">⚙️</span>
+    </button>
+  </div>
+
+  <nav class="sidebar-nav" role="navigation">
+    <ul>
+      <li routerLink="/ngo/overview" routerLinkActive="active" tabindex="0" aria-label="Go to Overview">
+        <span class="nav-icon" aria-hidden="true">🏠</span>
+        <span class="nav-text">Overview</span>
+      </li>
+      <li routerLink="/ngo/opportunities" routerLinkActive="active" tabindex="0" aria-label="Go to Opportunities">
+        <span class="nav-icon" aria-hidden="true">📋</span>
+        <span class="nav-text">Opportunities</span>
+      </li>
+      <li routerLink="/ngo/volunteers" routerLinkActive="active" tabindex="0" aria-label="Go to Volunteers">
+        <span class="nav-icon" aria-hidden="true">👥</span>
+        <span class="nav-text">Volunteers</span>
+      </li>
+      <li routerLink="/ngo/messages" routerLinkActive="active" tabindex="0" aria-label="Go to Messages">
+        <span class="nav-icon" aria-hidden="true">💬</span>
+        <span class="nav-text">Messages</span>
+      </li>
+      <li routerLink="/ngo/reports" routerLinkActive="active" tabindex="0" aria-label="Go to Reports">
+        <span class="nav-icon" aria-hidden="true">📊</span>
+        <span class="nav-text">Reports</span>
+      </li>
+      <li class="nav-item-settings" routerLink="/ngo/settings" routerLinkActive="active" tabindex="0" aria-label="Go to Settings">
+        <span class="nav-icon" aria-hidden="true">⚙️</span>
+        <span class="nav-text">Settings</span>
+      </li>
+    </ul>
+  </nav>
+
+</aside>

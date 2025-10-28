@@ -1,0 +1,51 @@
+<!-- 
+  BACKDROP:
+  This element covers the entire screen behind the panel.
+  - It becomes visible and clickable when isOpen is true.
+  - Clicking it triggers the onClose() method to close the panel.
+  - aria-hidden="true" as it's purely presentational.
+-->
+<div
+  class="notifications-backdrop"
+  [class.open]="isOpen"
+  (click)="onClose()"
+  aria-hidden="true"
+></div>
+
+<!-- 
+  PANEL:
+  This is the main container for the notifications.
+  - It slides in from the right when isOpen is true.
+  - 'role="dialog"' and 'aria-modal="true"' improve accessibility
+    by telling screen readers it's a modal dialog.
+  - 'aria-label' provides a name for the dialog.
+  - 'aria-hidden' is toggled based on the isOpen state.
+-->
+<div
+  class="notifications-panel"
+  [class.open]="isOpen"
+  role="dialog"
+  aria-label="Notifications"
+  aria-modal="true"
+  [attr.aria-hidden]="!isOpen"
+>
+  <!-- HEADER SECTION -->
+  <div class="notifications-header">
+    <h2>Notifications</h2>
+    <button class="close-btn" (click)="onClose()" aria-label="Close notifications">
+      &#x2715; <!-- Using HTML entity for '✕' for better compatibility -->
+    </button>
+  </div>
+
+  <!-- CONTENT SECTION -->
+  <div class="notifications-content">
+    <!-- 
+      Placeholder content for when notifications are not yet implemented.
+      This section is centered vertically and horizontally.
+    -->
+    <div class="placeholder-content">
+      <p>Coming Soon 🚀</p>
+      <span>This functionality is under construction.</span>
+    </div>
+  </div>
+</div>

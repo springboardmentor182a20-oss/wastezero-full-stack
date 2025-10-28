@@ -1,0 +1,180 @@
+/* * Styles for the Notifications Component
+ * Uses a slide-in panel from the right with a backdrop.
+ */
+
+/* --- GLOBAL VARIABLES (Using :host for component encapsulation) --- */
+:host {
+  --panel-width: 360px;
+  --transition-speed: 0.35s;
+  --backdrop-color: rgba(0, 0, 0, 0.4);
+  --panel-bg: #ffffff;
+  --header-bg: #f9fafb;
+  --border-color: #eaeaea;
+  --text-primary: #0d0c22;
+  --text-secondary: #555;
+  --text-placeholder: #777;
+  --shadow: -6px 0 15px rgba(0, 0, 0, 0.15);
+
+  /* Using Inter as the primary font, with system fallbacks */
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* --- BACKDROP --- */
+/* Dims the background content when the panel is open */
+.notifications-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--backdrop-color);
+  z-index: 999; /* Positioned below the panel */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--transition-speed) ease-in-out, 
+              visibility var(--transition-speed) ease-in-out;
+}
+
+.notifications-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- PANEL CONTAINER --- */
+/* The main slide-in panel */
+.notifications-panel {
+  position: fixed;
+  top: 0;
+  right: calc(-1 * var(--panel-width)); /* Hidden off-screen to the right */
+  width: var(--panel-width);
+  max-width: 90vw; /* Ensures it doesn't take up too much space on small viewports */
+  height: 100vh; /* Full viewport height */
+  background-color: var(--panel-bg);
+  box-shadow: var(--shadow);
+  border-left: 1px solid var(--border-color);
+  z-index: 1000; /* Positioned above the backdrop */
+  
+  display: flex;
+  flex-direction: column; /* Stacks header, content */
+  transition: right var(--transition-speed) ease-in-out;
+}
+
+/* Panel slides into view when 'open' class is applied */
+.notifications-panel.open {
+  right: 0;
+}
+
+/* --- HEADER --- */
+/* Contains title and close button */
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--header-bg);
+  flex-shrink: 0; /* Prevents header from shrinking if content overflows */
+}
+
+.notifications-header h2 {
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin: 0;
+  font-weight: 600;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 0.25rem; /* Increases clickable area for accessibility */
+  line-height: 1; /* Helps center the '✕' icon */
+  transition: color 0.2s ease, transform 0.2s ease;
+  border-radius: 50%; /* Makes it a circle, good for icon buttons */
+}
+
+.close-btn:hover {
+  color: #000;
+  transform: scale(1.1); /* Slight zoom on hover */
+}
+
+.close-btn:focus-visible {
+  outline: 2px solid blue; /* Accessibility: adds focus ring */
+  outline-offset: 2px;
+}
+
+
+/* --- CONTENT --- */
+/* Scrolling area for notification items */
+.notifications-content {
+  flex: 1; /* Allows content to grow and fill available space */
+  overflow-y: auto; /* Enables scrolling if content overflows */
+  padding: 1rem 1.25rem;
+  
+  /* Centering the placeholder */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Placeholder Style */
+.placeholder-content {
+  color: var(--text-placeholder);
+  animation: fadeIn 1s ease-in-out;
+}
+
+.placeholder-content p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.placeholder-content span {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* --- RESPONSIVE DESIGN --- */
+/* For mobile screens (600px and below) */
+@media (max-width: 600px) {
+  .notifications-panel {
+    width: 100%; /* Panel takes full width */
+    max-width: 100vw;
+    right: -100%; /* Hidden fully off-screen */
+    border-left: none; /* No border needed at full width */
+    box-shadow: -3px 0 12px rgba(0, 0, 0, 0.1); /* Softer shadow */
+  }
+
+  .notifications-panel.open {
+    right: 0;
+  }
+
+  .notifications-header h2 {
+    font-size: 1.1rem; /* Slightly smaller font on mobile */
+  }
+
+  .placeholder-content p {
+    font-size: 1.1rem;
+  }
+
+  .placeholder-content span {
+    font-size: 0.9rem;
+  }
+}
+
+/* --- ANIMATIONS --- */
+/* Simple fade-in for the placeholder text */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,618 @@
+/* --- Root Variables (for easy color changes) --- */
+:host {
+  --primary-color: #0056b3;
+  --primary-color-dark: #004494;
+  --danger-color: #d93025;
+  --danger-color-dark: #b0261e;
+  --text-dark: #111;
+  --text-body: #333;
+  --text-light: #555;
+  --text-lighter: #777;
+  --border-color: #e0e0e0;
+  --border-light: #f0f0f0;
+  --bg-white: #ffffff;
+  --bg-light: #f9f9f9;
+  --bg-disabled: #f4f4f4;
+}
+
+/* --- Main Container & Typography --- */
+.settings-container {
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 0 16px; /* Add padding for small screens */
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+}
+
+h2 {
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-body);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.subtitle {
+  font-size: 16px;
+  color: var(--text-light);
+  margin-bottom: 24px;
+}
+
+/* --- Tabs --- */
+.tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-light);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px; /* Overlaps border-bottom */
+  transition: all 0.2s ease-in-out;
+  white-space: nowrap; /* Prevent tabs from wrapping */
+}
+
+.tabs button:hover {
+  color: var(--text-dark);
+  background-color: var(--bg-light);
+}
+
+.tabs button.active {
+  color: var(--primary-color);
+  border-bottom-color: var(--primary-color);
+}
+
+/* --- Settings Card (Base for all sections) --- */
+.settings-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 16px; /* Add gap for wrapping */
+}
+
+.card-header h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* --- Forms --- */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-body);
+  margin-bottom: 8px;
+}
+
+.form-group input[type='text'],
+.form-group input[type='email'],
+.form-group input[type='tel'],
+.form-group input[type='password'],
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box; /* Important */
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Styles for readonly and disabled fields */
+.form-group input:read-only,
+.form-group input:disabled,
+.form-group textarea:read-only,
+.form-group textarea:disabled,
+.form-group select:disabled {
+  background-color: var(--bg-disabled);
+  color: var(--text-lighter);
+  cursor: not-allowed;
+  border-color: #ddd;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(0, 86, 179, 0.1);
+}
+
+/* Ensure readonly fields don't show focus ring */
+.form-group input:read-only:focus,
+.form-group textarea:read-only:focus {
+  border-color: #ddd;
+  box-shadow: none;
+}
+
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.error-text {
+  color: var(--danger-color);
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+/* Message styling (for success and error) */
+.message {
+  font-size: 14px;
+  color: var(--primary-color);
+  flex-grow: 1; /* Allows message to take space */
+}
+.message.error {
+  color: var(--danger-color);
+}
+.message:not(:empty) {
+  animation: fadeIn 0.3s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Buttons --- */
+.btn {
+  padding: 10px 16px;
+  font-size: 15px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: var(--bg-white);
+}
+.btn-primary:hover {
+  background-color: var(--primary-color-dark);
+}
+.btn-primary:disabled {
+  background-color: #aaa;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.btn-secondary {
+  background-color: var(--bg-white);
+  color: var(--text-body);
+  border: 1px solid #ccc;
+}
+.btn-secondary:hover {
+  background-color: var(--bg-light);
+}
+.btn-secondary:disabled {
+  background-color: var(--bg-light);
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background-color: var(--danger-color);
+  color: var(--bg-white);
+}
+.btn-danger:hover {
+  background-color: var(--danger-color-dark);
+}
+
+.btn-icon {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+.btn-icon:hover {
+  background-color: var(--border-light);
+}
+.btn-icon.btn-danger {
+  color: var(--danger-color);
+}
+.btn-icon.btn-danger:hover {
+  background-color: #fde8e7;
+}
+
+/* --- (i) Profile: Upload Fields --- */
+.upload-group .upload-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 1px dashed #ccc;
+  border-radius: 6px;
+  padding: 16px;
+}
+.upload-group .banner-box {
+  justify-content: center;
+  min-height: 120px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.upload-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-light);
+  flex-shrink: 0;
+}
+.upload-preview-logo {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+.upload-text p {
+  font-size: 13px;
+  color: var(--text-lighter);
+  margin: 4px 0 0;
+}
+.upload-button {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--primary-color);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+.upload-button i {
+  margin-right: 6px;
+}
+
+/* --- (ii) Team Management --- */
+.team-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.team-member {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.team-member:last-child {
+  border-bottom: none;
+}
+.member-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.member-initials {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--border-color);
+  color: var(--text-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.member-info p {
+  margin: 2px 0;
+  font-size: 14px;
+  color: var(--text-light);
+  word-break: break-all; /* Prevent long emails from overflowing */
+}
+.member-info span {
+  font-size: 13px;
+  color: var(--text-lighter);
+}
+.status-badge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+  text-transform: capitalize;
+}
+.status-badge.active {
+  background-color: #e6f7ec;
+  color: #0e6b30;
+}
+.status-badge.inactive {
+  background-color: var(--border-light);
+  color: var(--text-light);
+}
+.member-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+.empty-state {
+  text-align: center;
+  padding: 20px;
+  color: var(--text-lighter);
+}
+
+/* --- (iii) Notifications --- */
+.notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.notification-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px; /* Add gap for spacing */
+}
+.notification-list span {
+  font-size: 15px;
+  color: var(--text-body);
+}
+.notification-list span small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-lighter);
+  margin-top: 2px;
+}
+
+/* Toggle Switch CSS */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 44px; /* smaller */
+  height: 24px; /* smaller */
+  flex-shrink: 0; /* Prevent switch from shrinking */
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+.slider:before {
+  position: absolute;
+  content: '';
+  height: 18px; /* smaller */
+  width: 18px; /* smaller */
+  left: 3px; /* adjusted */
+  bottom: 3px; /* adjusted */
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+input:checked + .slider {
+  background-color: var(--primary-color); /* Use primary color */
+}
+input:checked + .slider:before {
+  transform: translateX(20px); /* adjusted */
+}
+
+/* --- (iv) Security --- */
+.action-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-light);
+}
+.action-item:first-child {
+  border-top: none;
+}
+.action-item p {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: var(--text-light);
+}
+.danger-zone strong {
+  color: var(--danger-color);
+}
+
+/* --- Modals --- */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+.modal-content {
+  background: var(--bg-white);
+  border-radius: 8px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin: 20px; /* Add margin for small screens */
+}
+.modal-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-header h3 {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-size: 18px;
+}
+.modal-body {
+  padding: 24px;
+}
+.modal-body p {
+  font-size: 15px;
+  color: var(--text-light);
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+.modal-footer {
+  padding: 16px 24px;
+  background: var(--bg-light);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* --- NEW TABS STYLING FOR MOBILE --- */
+  .tabs {
+    flex-direction: column; /* Stack the buttons vertically */
+    border-bottom: none; /* Remove the horizontal line under the tabs */
+    margin-bottom: 16px; /* Adjust spacing */
+  }
+
+  .tabs button {
+    width: 100%; /* Make each button full width */
+    text-align: left; /* Align text to the left */
+    padding: 16px; /* Give them more padding for tapping */
+    border-bottom: 1px solid var(--border-light); /* Separator */
+    margin-bottom: 0; /* Remove bottom margin */
+    border-radius: 0; /* Flatten the buttons */
+  }
+
+  .tabs button.active {
+    /* New active state for vertical layout */
+    border-bottom-color: var(--border-light); /* Keep separator */
+    border-left: 4px solid var(--primary-color); /* Add a left "active" bar */
+    background-color: var(--bg-light); /* Highlight the background */
+    padding-left: 12px; /* Adjust padding to account for new border */
+  }
+
+  .tabs button:first-child {
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+  }
+
+  .tabs button:last-child {
+    border-bottom: none; /* Remove border from the last button */
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+  /* --- END NEW TABS STYLING --- */
+
+  .action-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .form-actions {
+    justify-content: stretch;
+  }
+  
+  .form-actions .btn {
+    flex-grow: 1; /* Make buttons full-width */
+  }
+
+  .form-actions .message {
+    margin-right: 0;
+    text-align: center;
+    width: 100%;
+  }
+
+  .team-member {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .member-actions {
+    align-self: flex-end;
+  }
+}

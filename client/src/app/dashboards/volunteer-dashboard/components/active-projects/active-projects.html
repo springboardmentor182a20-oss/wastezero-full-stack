@@ -1,0 +1,132 @@
+<!-- client/src/app/dashboards/volunteer-dashboard/components/active-projects/active-projects.html -->
+
+<div class="active-projects-container">
+  <div class="header">
+    <h2>Your Projects</h2>
+    <p>Manage your ongoing volunteering commitments and review completed projects</p>
+  </div>
+
+  <div class="summary-cards">
+    <div class="summary-card">
+      <span class="label">Active Projects</span>
+      <span class="value">{{ activeProjects.length }}</span>
+    </div>
+    <div class="summary-card">
+      <span class="label">Total Hours Logged</span>
+      <span class="value">{{ totalHours }}</span>
+    </div>
+    <div class="summary-card">
+      <span class="label">Completed Projects</span>
+      <span class="value">{{ completedCount }}</span>
+    </div>
+  </div>
+
+  <div *ngIf="isLoading" class="loading-spinner">Loading projects...</div>
+
+  <div *ngIf="!isLoading" class="project-list">
+
+    <!-- Ongoing Projects Section -->
+    <h3>Ongoing ({{ activeProjects.length }})</h3>
+    <div *ngIf="activeProjects.length === 0" class="no-projects">
+      <p>You have no active projects right now. Approved applications will appear here.</p>
+    </div>
+
+    <div *ngFor="let project of activeProjects" class="project-card active-card">
+      <div class="card-header">
+        <h3>{{ project.opportunityInfoSnapshot.title }}</h3>
+        <span class="ngo-type">{{ project.opportunityInfoSnapshot.ngoType }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="detail-item">
+          <strong>NGO:</strong>
+          <span>{{ project.opportunityInfoSnapshot.ngoName }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Coordinator:</strong>
+          <span>
+            {{ project.activeProject.ngoTeamContacts.length > 0
+              ? project.activeProject.ngoTeamContacts[0].name
+              : 'N/A' }}
+          </span>
+        </div>
+        <div class="detail-item">
+          <strong>Started:</strong>
+          <span>{{ project.applicationDetails.approvedAt | date: 'mediumDate' }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Ends:</strong>
+          <span>{{ project.opportunityInfoSnapshot.endDate | date: 'mediumDate' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-secondary" (click)="onContactCoordinator(project)">
+          Contact Coordinator
+        </button>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Completed Projects Section -->
+    <h3>Completed ({{ completedProjects.length }})</h3>
+    <div *ngIf="completedProjects.length === 0" class="no-projects">
+      <p>No projects have been marked as complete by the NGO yet.</p>
+    </div>
+
+    <div *ngFor="let project of completedProjects" class="project-card completed-card">
+      <div class="card-header">
+        <h3>{{ project.opportunityInfoSnapshot.title }}</h3>
+        <span class="ngo-type">{{ project.opportunityInfoSnapshot.ngoType }}</span>
+      </div>
+
+      <div class="card-body">
+        <div class="detail-item">
+          <strong>NGO:</strong>
+          <span>{{ project.opportunityInfoSnapshot.ngoName }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Completed Date:</strong>
+          <span>{{ project.applicationDetails.completedAt | date: 'mediumDate' }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Hours Logged:</strong>
+          <span>{{ project.review.hoursCompleted || 'N/A' }}</span>
+        </div>
+        <div class="detail-item">
+          <strong>Performance Rating:</strong>
+          <span>{{ project.review.performanceRating || 'Awaiting Review' }}</span>
+        </div>
+        <div class="detail-item feedback">
+          <strong>NGO Feedback:</strong>
+          <span>{{ project.review.feedback || 'No feedback provided.' }}</span>
+        </div>
+      </div>
+
+      <div class="card-footer">
+        <button class="btn btn-secondary" (click)="onContactCoordinator(project)">
+          Contact Coordinator
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Coordinator Modal -->
+<div *ngIf="isContactModalVisible" class="modal-backdrop" (click)="onCloseContactModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h4>Coordinator Details</h4>
+      <button class="close-btn" (click)="onCloseContactModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p *ngIf="selectedProjectContacts.length === 0">No contacts available for this project.</p>
+      <div *ngFor="let contact of selectedProjectContacts" class="contact-item">
+        <strong>{{ contact.name }}</strong> ({{ contact.position }})
+        <span>{{ contact.email }}</span>
+      </div>
+    </div>
+  </div>
+</div>

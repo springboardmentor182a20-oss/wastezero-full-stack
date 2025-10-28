@@ -1,0 +1,188 @@
+<!-- Background container -->
+<div class="background">
+  <!-- Main content card -->
+  <div class="card">
+    <!-- Logo -->
+    <div class="logo">
+      <!-- Using a placeholder for the logo -->
+      <img
+        src="assets/images/logo/logo.png"
+        alt="Skill Bridge Logo"
+      />
+      <span>Skill Bridge</span>
+    </div>
+
+    <!-- Role Toggle buttons -->
+    <div class="toggle">
+      <button
+        type="button"
+        [class.active]="role() === 'volunteer'"
+        (click)="toggleRole('volunteer')"
+      >
+        Sign up as Volunteer
+      </button>
+      <button
+        type="button"
+        [class.active]="role() === 'ngo'"
+        (click)="toggleRole('ngo')"
+      >
+        Sign up as NGO
+      </button>
+    </div>
+
+    <!-- Signup Form -->
+    <form [formGroup]="signupForm" (ngSubmit)="submit()">
+      <!-- First & Last Name Row -->
+      <div class="row">
+        <div class="form-group">
+          <input
+            formControlName="firstName"
+            placeholder="First Name"
+            [class.invalid]="f['firstName'].touched && f['firstName'].invalid"
+          />
+          @if (f['firstName'].touched && f['firstName'].errors?.['required']) {
+          <small>First name is required</small>
+          }
+          @if (f['firstName'].touched && f['firstName'].errors?.['pattern']) {
+          <small>Must contain uppercase & lowercase letters</small>
+          }
+        </div>
+        <div class="form-group">
+          <input
+            formControlName="lastName"
+            placeholder="Last Name"
+            [class.invalid]="f['lastName'].touched && f['lastName'].invalid"
+          />
+          @if (f['lastName'].touched && f['lastName'].errors?.['required']) {
+          <small>Last name is required</small>
+          }
+          @if (f['lastName'].touched && f['lastName'].errors?.['pattern']) {
+          <small>Must contain uppercase & lowercase letters</small>
+          }
+        </div>
+      </div>
+
+      <!-- Username -->
+      <div class="form-group">
+        <input
+          formControlName="username"
+          placeholder="Username"
+          [class.invalid]="f['username'].touched && f['username'].invalid"
+        />
+        @if (f['username'].touched && f['username'].errors?.['required']) {
+        <small>Username is required</small>
+        }
+        @if (f['username'].touched && f['username'].errors?.['pattern']) {
+        <small>Must contain uppercase, lowercase, number & underscore</small>
+        }
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <input
+          formControlName="email"
+          placeholder="Email"
+          type="email"
+          [class.invalid]="f['email'].touched && f['email'].invalid"
+        />
+        @if (f['email'].touched && f['email'].errors?.['required']) {
+        <small>Email is required</small>
+        }
+        @if (f['email'].touched && f['email'].errors?.['email']) {
+        <small>Enter a valid email</small>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <input
+          formControlName="password"
+          placeholder="Password"
+          type="password"
+          [class.invalid]="f['password'].touched && f['password'].invalid"
+        />
+        @if (f['password'].touched && f['password'].errors?.['required']) {
+        <small>Password is required</small>
+        }
+        @if (f['password'].touched && f['password'].errors?.['pattern']) {
+        <small>Must contain uppercase, lowercase, number & special character</small>
+        }
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <input
+          formControlName="confirmPassword"
+          placeholder="Confirm Password"
+          type="password"
+          [class.invalid]="
+            f['confirmPassword'].touched && f['confirmPassword'].invalid
+          "
+        />
+        @if (f['confirmPassword'].touched && f['confirmPassword'].errors?.['required'])
+        {
+        <small>Confirm Password is required</small>
+        }
+      </div>
+
+      <!-- Captcha -->
+      <div class="captcha">
+        <canvas #captchaCanvas width="120" height="40"></canvas>
+        <button
+          type="button"
+          (click)="generateCaptcha()"
+          title="Refresh captcha"
+          class="refresh-btn"
+        >
+          ↻
+        </button>
+        <input
+          formControlName="captcha"
+          placeholder="Ans"
+          [class.invalid]="f['captcha'].touched && f['captcha'].invalid"
+          class="captcha-input"
+        />
+      </div>
+      <!-- Captcha specific error -->
+      @if (f['captcha'].touched && f['captcha'].errors?.['required']) {
+      <small class="captcha-error">Captcha is required</small>
+      }
+
+      <!-- Terms & Conditions -->
+      <div class="terms">
+        <input type="checkbox" formControlName="agree" id="agree" />
+        <label for="agree">
+          I agree to the
+          <a routerLink="/terms-and-conditions" target="_blank"
+            >Terms & Conditions</a
+          >
+        </label>
+      </div>
+      <!-- Terms specific error -->
+      @if (f['agree'].touched && f['agree'].errors?.['required']) {
+      <small class="terms-error">You must agree before signing up</small>
+      }
+
+      <!-- Global Error Message -->
+      @if (errorMessage()) {
+      <div class="error-message">
+        {{ errorMessage() }}
+      </div>
+      }
+
+      <!-- Sign up button -->
+      <button type="submit" class="signup-btn" [disabled]="submitted()">
+        @if (submitted()) {
+        <span>Signing up...</span>
+        } @else {
+        <span>Sign Up</span>
+        }
+      </button>
+
+      <!-- Sign in link -->
+      <p class="signin-link">
+        Already have an account? <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,263 @@
+/* === Container: Full screen center alignment with background === */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  /* Use a professional, slightly muted background for a clean look */
+  background: url("/assets/images/sign in/Sign in_background.png") center/cover no-repeat;
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  /* Reduced overlay opacity and blur for a clearer, yet still separated, look */
+  background: rgba(255, 255, 255, 0.7); /* soft overlay for readability */
+  backdrop-filter: blur(5px); /* subtle blur for professional look */
+  z-index: 0;
+}
+
+/* === Card === */
+.card {
+  position: relative;
+  z-index: 1;
+  background: #fff;
+  padding: 2.5rem 2rem; /* Adjusted padding for a more spacious feel */
+  border-radius: 1rem;
+  width: 90%;
+  max-width: 440px; /* Slightly wider max-width for modern feel */
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* More pronounced, yet soft shadow */
+}
+
+/* === Logo (top-left inline style) === */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700; /* Bolder font for logo name */
+  font-size: 1.3rem;
+  gap: 0.5rem;
+  color: #1f2937; /* Darker text for prominence */
+}
+
+.logo img {
+  width: 32px; /* Slightly larger logo */
+  height: 32px;
+}
+
+/* === Icon circle === */
+.icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+}
+
+.icon span {
+  line-height: 1;
+}
+
+/* Added style for the blue icon to match the component's setup */
+.icon.blue {
+  background: #e0f2fe; /* light blue */
+  color: #2563eb; /* primary blue */
+}
+
+/* === Headings === */
+h2 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #1f2937;
+}
+
+p {
+  color: #4b5563;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+/* === Verification input === */
+.code-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.5rem; /* Larger font for clear digits */
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  border: 2px solid #e5e7eb; /* Thicker, softer border */
+  border-radius: 0.5rem;
+  letter-spacing: 0.5em; /* Increased spacing for better visibility */
+  font-weight: 600;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.code-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); /* Clearer focus ring */
+}
+
+/* === Primary button === */
+button {
+  width: 100%;
+  padding: 1rem; /* Slightly larger padding for better click area */
+  border: none;
+  border-radius: 0.5rem;
+  background: #2563eb; /* Primary color */
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-1px); /* Subtle lift on hover */
+}
+
+button:disabled {
+  background: #93c5fd;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* === Status messages (Renamed from .message for clarity) === */
+.status-message {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.status-message.is-error {
+  color: #b91c1c; /* Darker red */
+  background: #fee2e2; /* Light red background */
+  border: 1px solid #fca5a5;
+}
+
+.status-message.is-success {
+  color: #065f46; /* Dark green */
+  background: #d1fae5; /* Light green background */
+  border: 1px solid #6ee7b7;
+}
+
+/* === Resend section === */
+.resend {
+  font-size: 0.95rem;
+  margin-top: 1.2rem;
+  color: #4b5563;
+}
+
+.resend a {
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.resend a:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}
+
+/* New: Style for disabled resend link when loading */
+.resend a.disabled {
+  color: #9ca3af; /* Gray out link */
+  cursor: not-allowed;
+  pointer-events: none; /* Make it unclickable */
+  text-decoration: none;
+}
+
+
+/* === Tips box === */
+.tips {
+  margin-top: 1.5rem;
+  font-size: 0.85rem;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  text-align: left;
+  color: #6b7280;
+}
+
+.tips ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style-type: '👉 '; /* Custom bullet point for a modern look */
+}
+
+.tips li {
+  margin-bottom: 0.6rem;
+  line-height: 1.4;
+}
+.tips li:last-child {
+  margin-bottom: 0;
+}
+
+/* === Back to signup link === */
+.back-link {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.back-link a {
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+  color: #1d4ed8;
+}
+
+/* === Responsive adjustments === */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    max-width: 95%; /* Use more space on small screens */
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+  }
+
+  .code-input {
+    font-size: 1.3rem;
+    padding: 0.8rem;
+    letter-spacing: 0.4em;
+  }
+
+  button {
+    padding: 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .tips {
+    margin-top: 1rem;
+  }
+}

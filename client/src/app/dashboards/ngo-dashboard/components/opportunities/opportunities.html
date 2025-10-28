@@ -1,0 +1,316 @@
+<div class="opportunity-container">
+  <div class="content-wrapper"> <header class="page-header">
+      <div>
+        <h1>Opportunity Management</h1>
+        <p>Create and manage volunteer opportunities</p>
+      </div>
+      <button class="create-btn" (click)="openCreateModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Create Opportunity
+      </button>
+    </header>
+
+    <div class="controls-section">
+      <div class="search-bar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" placeholder="Search opportunities (Title, Description, Location)..."
+          [(ngModel)]="searchTerm" (ngModelChange)="filterOpportunities()" />
+      </div>
+
+      <button class="filter-btn" (click)="toggleFilterModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+        </svg>
+        Filters
+      </button>
+    </div>
+
+    <nav class="tabs">
+      <button [class.active]="activeTab === 'All'" (click)="selectTab('All')">
+        All ({{ allOpportunities.length }})
+      </button>
+      <button [class.active]="activeTab === 'Active'" (click)="selectTab('Active')">
+        Active ({{ a_count }})
+      </button>
+      <button [class.active]="activeTab === 'Paused'" (click)="selectTab('Paused')">
+        Paused ({{ p_count }})
+      </button>
+      <button [class.active]="activeTab === 'Deleted'" (click)="selectTab('Deleted')">
+        Deleted ({{ d_count }})
+      </button>
+    </nav>
+
+    <main class="opportunity-list">
+      <div *ngIf="isLoading || isLoadingDeleted" class="loading-state">
+        Loading opportunities...
+      </div>
+
+      <ng-container *ngIf="!isLoading && !isLoadingDeleted && filteredOpportunities.length > 0; else emptyState">
+        <div class="opportunity-card" *ngFor="let opp of filteredOpportunities">
+          <div class="card-header">
+            <div class="card-title">
+              <h2>{{ opp.opportunityTitle }}</h2>
+              <span class="status-badge" [ngClass]="opp.status">{{ opp.status }}</span>
+              <span class="work-type-badge">{{ opp.workType }}</span>
+            </div>
+
+            <div class="card-actions" *ngIf="activeTab !== 'Deleted'">
+              <button class="icon-btn" title="Pause/Resume" (click)="toggleStatus(opp)">
+                <svg *ngIf="opp.status === 'active'" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <rect x="6" y="4" width="4" height="16"></rect>
+                  <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+                <svg *ngIf="opp.status === 'paused'" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <polygon points="6 3 20 12 6 21 6 3" />
+                </svg>
+              </button>
+
+              <button class="icon-btn" title="Edit" (click)="openEditModal(opp)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+                </svg>
+              </button>
+
+              <button class="icon-btn danger" title="Delete" (click)="onDelete(opp._id)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18" />
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                  <line x1="10" y1="11" x2="10" y2="17" />
+                  <line x1="14" y1="11" x2="14" y2="17" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="card-actions" *ngIf="activeTab === 'Deleted'">
+              <button class="recover-btn" (click)="onRecover(opp._id)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+                Recover
+              </button>
+            </div>
+          </div>
+
+          <p class="card-description">{{ opp.description }}</p>
+
+          <div class="card-tags">
+            <span class="tag" *ngFor="let skill of opp.requiredSkills">{{ skill }}</span>
+          </div>
+
+          <div class="card-details">
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              {{ opp.location }}
+            </span>
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              {{ opp.duration }}
+            </span>
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+              Starts {{ opp.startDate | date: 'mediumDate' }}
+            </span>
+            <span *ngIf="activeTab !== 'Deleted'">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              {{ opp.applicantsCount }} applicants
+            </span>
+          </div>
+        </div>
+      </ng-container>
+
+      <ng-template #emptyState>
+        <div class="empty-state" *ngIf="!isLoading && !isLoadingDeleted">
+          <p *ngIf="searchTerm.trim() === '' && activeTab !== 'Deleted'">
+            No **{{ activeTab.toLowerCase() }}** opportunities found.
+          </p>
+          <p *ngIf="searchTerm.trim() === '' && activeTab === 'Deleted'">
+            This is the trash. Deleted opportunities will appear here for 30 days.
+          </p>
+          <p *ngIf="searchTerm.trim() !== ''">
+            No opportunities match your search for "**{{ searchTerm }}**" in the {{ activeTab.toLowerCase() }} tab.
+          </p>
+        </div>
+      </ng-template>
+    </main>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isModalOpen" (click)="toggleModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h2>{{ isEditMode ? 'Edit' : 'Create New' }} Opportunity</h2>
+      <button class="close-btn" (click)="toggleModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <p class="modal-subtitle">
+      Fill out the form below to
+      {{ isEditMode ? 'update the' : 'create a new volunteer' }} opportunity.
+    </p>
+
+    <form class="opportunity-form" #oppForm="ngForm" (ngSubmit)="saveOpportunity()">
+      <fieldset [disabled]="submissionStatus === 'submitting' || submissionStatus === 'success'">
+
+        <label for="title">Opportunity Title</label>
+        <input type="text" id="title" name="title" placeholder="Enter opportunity title"
+          [(ngModel)]="currentOpportunity.title" required #title="ngModel" />
+        <div *ngIf="title.invalid && title.touched" class="validation-error">
+          Title is required.
+        </div>
+
+        <label for="description">Description</label>
+        <textarea id="description" name="description" placeholder="Describe the opportunity and responsibilities"
+          [(ngModel)]="currentOpportunity.description" required #description="ngModel"></textarea>
+        <div *ngIf="description.invalid && description.touched" class="validation-error">
+          Description is required.
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="duration">Duration</label>
+            <input type="text" id="duration" name="duration" placeholder="Days/Weeks/Months"
+              [(ngModel)]="currentOpportunity.duration" required #duration="ngModel" />
+            <div *ngIf="duration.invalid && duration.touched" class="validation-error">
+              Duration is required.
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="location">Location</label>
+            <input type="text" id="location" name="location" placeholder="City, State, Country"
+              [(ngModel)]="currentOpportunity.location" required #location="ngModel" />
+            <div *ngIf="location.invalid && location.touched" class="validation-error">
+              Location is required.
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate" [(ngModel)]="currentOpportunity.startDate" required
+              #startDate="ngModel" />
+            <div *ngIf="startDate.invalid && startDate.touched" class="validation-error">
+              Start date is required.
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="endDate">End Date (Optional)</label>
+            <input type="date" id="endDate" name="endDate" [(ngModel)]="currentOpportunity.endDate" />
+          </div>
+        </div>
+
+        <label for="skills">Required Skills (comma-separated)</label>
+        <input type="text" id="skills" name="skills" placeholder="Skill1, Skill2, Skill3"
+          [(ngModel)]="currentOpportunity.skills" />
+
+        <label for="workType">Work Type</label>
+        <select id="workType" name="workType" [(ngModel)]="currentOpportunity.workType" required #workType="ngModel">
+          <option value="" disabled selected>Select work type</option>
+          <option value="remote">Remote</option>
+          <option value="on-site">On-site</option>
+          <option value="hybrid">Hybrid</option>
+        </select>
+        <div *ngIf="workType.invalid && workType.touched" class="validation-error">
+          Work type is required.
+        </div>
+      </fieldset>
+
+      <div class="feedback-message" *ngIf="feedbackMessage"
+        [ngClass]="{ success: submissionStatus === 'success', error: submissionStatus === 'error' }">
+        {{ feedbackMessage }}
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="cancel-btn" (click)="toggleModal()"
+          [disabled]="submissionStatus === 'submitting'">
+          Cancel
+        </button>
+        <button type="submit" class="submit-btn"
+          [disabled]="!oppForm.form.valid || submissionStatus === 'submitting' || submissionStatus === 'success'">
+          <span *ngIf="submissionStatus === 'submitting'">Saving...</span>
+          <span *ngIf="submissionStatus !== 'submitting'">
+            {{ isEditMode ? 'Save Changes' : 'Create Opportunity' }}
+          </span>
+        </button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay" *ngIf="isFilterModalOpen" (click)="toggleFilterModal()">
+  <div class="modal-content filter-modal" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <h2>Filter Opportunities</h2>
+      <button class="close-btn" (click)="toggleFilterModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </header>
+
+    <form class="opportunity-form" #filterForm="ngForm" (ngSubmit)="applyFilters()">
+      <label for="filterWorkType">Work Type</label>
+      <select id="filterWorkType" name="locationType" [ngModel]="activeFilters.locationType">
+        <option [ngValue]="null">All Work Types</option>
+        <option value="remote">Remote</option>
+        <option value="on-site">On-site</option>
+        <option value="hybrid">Hybrid</option>
+      </select>
+
+      <label for="filterSkills">Skills</label>
+      <input type="text" id="filterSkills" name="skills" placeholder="Search by required skill"
+        [ngModel]="activeFilters.skills" />
+
+      <footer class="modal-footer">
+        <button type="button" class="cancel-btn" (click)="clearFilters()">Clear Filters</button>
+        <button type="submit" class="submit-btn">Apply Filters</button>
+      </footer>
+    </form>
+  </div>
+</div>

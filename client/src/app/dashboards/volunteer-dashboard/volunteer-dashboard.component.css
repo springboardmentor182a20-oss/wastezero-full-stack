@@ -1,0 +1,34 @@
+:host {
+  display: block;
+  height: 100vh;
+  background-color: #f8f9fa; /* A light background for the whole page */
+}
+
+.dashboard-layout {
+  display: flex;
+  height: 100%;
+}
+
+.sidebar-container {
+  /* Prevents the sidebar from shrinking when the window is resized */
+  flex-shrink: 0;
+  /* The width is set within the sidebar component itself */
+}
+
+.main-content-area {
+  flex-grow: 1; /* Allows this area to take up the remaining space */
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Prevents the main area from creating its own scrollbar */
+}
+
+app-top-bar {
+  /* Prevents the top bar from shrinking */
+  flex-shrink: 0;
+}
+
+.content-outlet {
+  flex-grow: 1; /* This makes the content area fill the remaining vertical space */
+  padding: 2rem;
+  overflow-y: auto; /* Adds a scrollbar only if the content is too long */
+}

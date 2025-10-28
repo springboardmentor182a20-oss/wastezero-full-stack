@@ -1,0 +1,367 @@
+/* client/src/app/dashboards/volunteer-dashboard/components/my-profile/my-profile.css */
+
+/* --- Main Layout --- */
+.my-profile-container {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+  /* UPDATED: Modern, professional system font stack */
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
+    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+.profile-page-header {
+  margin-bottom: 2rem;
+}
+
+.profile-page-header h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.profile-page-header p {
+  font-size: 1rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+/* --- Tabs --- */
+.profile-tabs {
+  display: flex;
+  border-bottom: 1px solid #dee2e6;
+  margin-bottom: 2rem;
+}
+
+.profile-tabs button {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #6c757d;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px; /* Overlap border */
+  transition: all 0.2s ease;
+}
+
+.profile-tabs button:hover {
+  color: #333;
+}
+
+.profile-tabs button.active {
+  color: #007bff;
+  border-bottom-color: #007bff;
+  font-weight: 600;
+}
+
+/* --- Tab Content --- */
+.tab-pane {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.coming-soon {
+  padding: 3rem;
+  text-align: center;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+.coming-soon h2 {
+  color: #333;
+}
+.coming-soon p {
+  color: #6c757d;
+}
+
+/* --- Profile Header Card --- */
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.avatar-upload {
+  position: relative;
+}
+
+.avatar-upload input[type='file'] {
+  display: none;
+}
+
+.avatar-preview {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: block;
+}
+
+.avatar-preview img,
+.avatar-preview .initials-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-preview .initials-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  font-weight: 600;
+  background-color: #e9ecef;
+  color: #495057;
+}
+
+.avatar-preview .camera-icon {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 50%;
+  color: #333;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.avatar-preview:hover .camera-icon {
+  opacity: 1;
+}
+
+.profile-card-info h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0;
+}
+.profile-card-info p {
+  font-size: 1rem;
+  color: #6c757d;
+  margin: 0.25rem 0 0.75rem;
+}
+.profile-card-info .tags {
+  display: flex;
+  gap: 0.5rem;
+}
+.profile-card-info .tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+}
+.tag.active {
+  background-color: #d4edda;
+  color: #155724;
+}
+.tag.verified {
+  background-color: #cce5ff;
+  color: #004085;
+}
+
+/* --- Form Section --- */
+.form-section {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+}
+
+.form-section h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+.form-section p {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin: 0.25rem 0 1.5rem;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 0.75rem;
+  font-size: 1rem;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+  box-sizing: border-box; /* Important for padding */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+  background-color: #ffffff;
+}
+
+.form-group input[readonly] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group small {
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-top: 0.25rem;
+}
+
+/* --- Validation Error Style --- */
+.form-group .validation-error {
+  color: #dc3545; /* Bootstrap's danger color */
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.form-actions {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+  text-align: right;
+}
+
+.btn-primary {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: #000000;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #333;
+}
+
+/* --- ADDED: Disabled button state --- */
+.btn-primary:disabled {
+  background-color: #6c757d;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* --- Mobile Responsive Styles --- */
+@media (max-width: 768px) {
+  .my-profile-container {
+    padding: 1rem;
+  }
+
+  .profile-page-header h1 {
+    font-size: 1.75rem;
+  }
+
+  /* --- Vertical Tabs --- */
+  .profile-tabs {
+    flex-direction: column;
+    align-items: stretch;
+    border-bottom: none;
+    margin-bottom: 1.5rem;
+  }
+
+  .profile-tabs button {
+    text-align: left;
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 0;
+    border-left: 3px solid transparent;
+    border-radius: 4px 4px 0 0;
+  }
+
+  .profile-tabs button.active {
+    border-bottom-color: #dee2e6;
+    border-left-color: #007bff;
+    background-color: #f8f9fa;
+  }
+
+  /* --- Stacked Profile Card --- */
+  .profile-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .profile-card-info .tags {
+    justify-content: center;
+  }
+
+  /* --- Single Column Form --- */
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .form-section {
+    padding: 1rem;
+  }
+
+  /* --- Full Width Buttons --- */
+  .form-actions {
+    text-align: center;
+  }
+
+  .form-actions .btn-primary {
+    width: 100%;
+    box-sizing: border-box; /* Ensure padding doesn't break width */
+  }
+}
+/* --- End Responsive Styles --- */

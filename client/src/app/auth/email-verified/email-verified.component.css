@@ -1,0 +1,190 @@
+/* --- Global Styling and Container Setup --- */
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  background: #f3f4f6; /* Light gray background */
+  box-sizing: border-box;
+}
+
+/* --- Card (Main Content Box) Styling --- */
+.card {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+  /* Soft, elevated shadow for depth */
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08); 
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px); /* Slight lift on hover */
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* --- Logo Section --- */
+.logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  font-weight: 700; /* Increased weight for a professional logo */
+  font-size: 1.45rem; /* Slightly larger for emphasis */
+  color: #111827; /* Dark text color */
+  gap: 0.5rem;
+}
+
+.logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* --- Animated Success Icon --- */
+.icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem auto;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  background: #dcfce7; /* Light green background */
+  color: #16a34a; /* Dark green icon color */
+  animation: pop-in 0.6s ease forwards;
+}
+
+/* Keyframe animation for a clean, attention-grabbing success pop-in */
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* --- Headings & Text --- */
+h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: #111827;
+}
+
+p {
+  color: #4b5563;
+  margin-bottom: 1rem;
+  line-height: 1.6; /* Improved readability */
+  font-size: 1rem;
+}
+
+/* Highlighting the account type in the paragraph */
+p strong {
+  color: #2563eb; /* Use primary button color for strong text */
+  font-weight: 700;
+}
+
+/* --- Success Box for Detailed Message --- */
+.success-box {
+  border: 1px solid #86efac;
+  background: #f0fdf4;
+  color: #15803d;
+  padding: 0.85rem 1rem;
+  border-radius: 0.6rem; /* Slightly more rounded */
+  margin-bottom: 1.5rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  transition: transform 0.3s ease;
+}
+
+.success-box:hover {
+  transform: scale(1.01); /* Subtle hover effect */
+}
+
+/* --- Buttons (Actions) --- */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem; /* Space before buttons */
+}
+
+button {
+  width: 100%;
+  padding: 0.85rem 0; /* Slightly more vertical padding */
+  border: none;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  user-select: none; /* Prevent text selection on click */
+}
+
+/* Primary Button: Login Now (Blue Gradient) */
+button:first-child {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+button:first-child:hover {
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* Secondary Button: Register Another Account (Light Gray) */
+button.secondary {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+button.secondary:hover {
+  background: #d1d5db;
+  color: #111827;
+  transform: translateY(-1px);
+}
+
+/* --- Responsive Adjustments (Mobile Compatibility) --- */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem;
+    margin: 0.5rem; /* Ensure padding on very small screens */
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .success-box {
+    font-size: 0.9rem;
+  }
+
+  button {
+    font-size: 0.95rem;
+    padding: 0.7rem 0;
+  }
+
+  .icon {
+    width: 70px;
+    height: 70px;
+    font-size: 30px;
+  }
+}

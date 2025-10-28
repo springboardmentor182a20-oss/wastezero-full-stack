@@ -1,0 +1,301 @@
+<div class="applications-container">
+
+  <div class="main-header">
+    <h1>Applications</h1>
+    <p>Track and manage your volunteer applications</p>
+  </div>
+
+  <div class="stat-cards-grid">
+    <div class="stat-card">
+      <h4>Total Applications</h4>
+      <div class="stat-value">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <span>{{ counts.all }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <h4>Pending Review</h4>
+      <div class="stat-value pending">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+        <span>{{ counts.pending }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <h4>Approved</h4>
+      <div class="stat-value approved">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>{{ counts.approved }}</span>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <h4>Interview Scheduled</h4>
+      <div class="stat-value interview">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+          <circle cx="8.5" cy="7" r="4"></circle>
+          <polyline points="17 11 19 13 23 9"></polyline>
+        </svg>
+        <span>{{ counts.interview }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar-container">
+    <div class="search-bar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input
+        type="search"
+        placeholder="Search by title, NGO name..."
+        [(ngModel)]="searchTerm"
+        (ngModelChange)="onFilterChange()"
+      >
+    </div>
+
+    <div class="sort-by">
+      <label for="sort-select">Sort By</label>
+      <select id="sort-select" [(ngModel)]="sortBy" (ngModelChange)="onFilterChange()">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+      </select>
+    </div>
+
+    <button class="btn-clear-filters" (click)="clearFilters()">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+        <line x1="18" y1="9" x2="12" y2="15"></line>
+        <line x1="12" y1="9" x2="18" y2="15"></line>
+      </svg>
+      Clear Filters
+    </button>
+  </div>
+
+  <div class="tabs-header">
+    <button class="tab-item" [class.active]="activeTab === 'all'" (click)="selectTab('all')">
+      All ({{ counts.all }})
+    </button>
+    <button class="tab-item" [class.active]="activeTab === 'pending'" (click)="selectTab('pending')">
+      Pending ({{ counts.pending }})
+    </button>
+    <button class="tab-item" [class.active]="activeTab === 'approved'" (click)="selectTab('approved')">
+      Approved ({{ counts.approved }})
+    </button>
+    <button class="tab-item" [class.active]="activeTab === 'rejected'" (click)="selectTab('rejected')">
+      Rejected ({{ counts.rejected }})
+    </button>
+    <button class="tab-item" [class.active]="activeTab === 'interview'" (click)="selectTab('interview')">
+      Interview ({{ counts.interview }})
+    </button>
+  </div>
+
+  <main>
+    <div *ngIf="isLoading" class="state-message">
+      <p>Loading your applications...</p>
+    </div>
+
+    <div *ngIf="!isLoading && error" class="state-message error">
+      <p>{{ error }}</p>
+      <button class="btn btn-primary" (click)="loadApplications()">Try Again</button>
+    </div>
+
+    <ng-container *ngIf="!isLoading && !error">
+      <div *ngIf="displayedApplications.length > 0; else noApplications" class="applications-grid">
+
+        <div class="app-card" *ngFor="let app of displayedApplications">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">{{ app.opportunityInfoSnapshot.title }}</h3>
+              <p class="ngo-name">{{ app.opportunityInfoSnapshot.ngoName }}</p>
+            </div>
+            <div class="status-badge" [ngClass]="getStatusClass(app.applicationDetails.status)">
+              {{ formatStatus(app.applicationDetails.status) | titlecase }}
+            </div>
+          </div>
+
+          <div class="tags-container">
+            <span *ngIf="app.opportunityInfoSnapshot.ngoType" class="tag" [ngClass]="getTagClass(app.opportunityInfoSnapshot.ngoType)">
+              {{ app.opportunityInfoSnapshot.ngoType }}
+            </span>
+            <span *ngIf="app.opportunityInfoSnapshot.workType === 'remote'" class="tag tag-remote">Remote</span>
+          </div>
+
+          <p class="description">{{ app.opportunityInfoSnapshot.description }}</p>
+
+          <div class="details">
+            <div class="detail-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>{{ app.opportunityInfoSnapshot.location }}</span>
+            </div>
+
+            <div class="detail-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                <line x1="16" x2="16" y1="2" y2="6"></line>
+                <line x1="8" x2="8" y1="2" y2="6"></line>
+                <line x1="3" x2="21" y1="10" y2="10"></line>
+              </svg>
+              <span>Applied on {{ app.applicationDetails.appliedAt | date: 'dd/MM/yyyy' }}</span>
+            </div>
+
+            <div class="detail-item">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <span>Last updated {{ app.updatedAt | date: 'dd/MM/yyyy' }}</span>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-secondary" (click)="openDetailsModal(app)">View Details</button>
+
+            <button
+              *ngIf="app.applicationDetails.status === 'pending'"
+              class="btn btn-danger"
+              (click)="withdrawApplication(app._id)"
+              [disabled]="withdrawStatus[app._id] === 'withdrawing'"
+            >
+              <span *ngIf="withdrawStatus[app._id] === 'idle'">Withdraw</span>
+              <span *ngIf="withdrawStatus[app._id] === 'withdrawing'">Withdrawing...</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noApplications>
+        <div class="state-message">
+          <p>
+            You have no applications
+            <span *ngIf="activeTab !== 'all'">in the "{{ activeTab | titlecase }}"</span>
+            category.
+          </p>
+          <button *ngIf="activeTab !== 'all'" class="btn btn-secondary" (click)="selectTab('all')">View All</button>
+        </div>
+      </ng-template>
+    </ng-container>
+  </main>
+</div>
+
+<div class="modal-overlay" *ngIf="selectedApplication" (click)="closeDetailsModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">{{ selectedApplication.opportunityInfoSnapshot.title }}</h2>
+        <p class="modal-ngo-name">{{ selectedApplication.opportunityInfoSnapshot.ngoName }}</p>
+      </div>
+      <div class="status-badge" [ngClass]="getStatusClass(selectedApplication.applicationDetails.status)">
+        {{ formatStatus(selectedApplication.applicationDetails.status) | titlecase }}
+      </div>
+      <button class="modal-close-btn" (click)="closeDetailsModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-section">
+        <h4 class="modal-section-title">Application Timeline</h4>
+        <div class="timeline-container">
+          <div class="timeline-item" *ngFor="let event of selectedApplication.applicationTimeline; let isLast = last">
+            <div class="timeline-icon" [ngClass]="getStatusClass(event.status)">
+              <svg *ngIf="event.status === 'applied' || event.status === 'pending'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+              <svg *ngIf="event.status === 'approved'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <svg *ngIf="event.status === 'interview_scheduled'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="18" x="3" y="4" rx="2" ry="2"></rect>
+                <line x1="16" x2="16" y1="2" y2="6"></line>
+                <line x1="8" x2="8" y1="2" y2="6"></line>
+                <line x1="3" x2="21" y1="10" y2="10"></line>
+              </svg>
+              <svg *ngIf="event.status === 'rejected' || event.status === 'withdrawn'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </div>
+
+            <div class="timeline-content">
+              <p class="timeline-status">{{ formatStatus(event.status) | titlecase }}</p>
+              <p class="timeline-date">{{ event.timestamp | date: 'medium' }}</p>
+              <p *ngIf="event.note" class="timeline-note">{{ event.note }}</p>
+            </div>
+
+            <div *ngIf="!isLast" class="timeline-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4 class="modal-section-title">Opportunity Details</h4>
+        <h4 class="modal-section-title">Description</h4>
+        <p>{{ selectedApplication.opportunityInfoSnapshot.description }}</p>
+      </div>
+
+      <div class="modal-section">
+        
+        <div class="modal-details-grid">
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">NGO Type</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.ngoType }}</span>
+          </div>
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">Location</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.location }}</span>
+          </div>
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">Work Type</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.workType | titlecase }}</span>
+          </div>
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">Start Date</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.startDate | date: 'longDate' }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section">
+        <h4 class="modal-section-title">Organization Contact</h4>
+        <div class="modal-details-grid">
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">Email</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.ngoEmail }}</span>
+          </div>
+          <div class="modal-detail-item">
+            <span class="modal-detail-label">Phone</span>
+            <span class="modal-detail-value">{{ selectedApplication.opportunityInfoSnapshot.ngoPhone }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeDetailsModal()">Close</button>
+    </div>
+  </div>
+</div>

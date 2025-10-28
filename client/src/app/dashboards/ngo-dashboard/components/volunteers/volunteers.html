@@ -1,0 +1,499 @@
+<div class="volunteer-management-container">
+  
+  <header class="page-header">
+    <h1>Volunteer Management ✨</h1>
+    <p>Manage applications and track volunteer engagement</p>
+  </header>
+
+  <div class="controls-container">
+    <div class="search-bar">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="search-icon" aria-hidden="true">
+        <path fill-rule="evenodd" d="M9 3.5a5.5 5.5 0 100 11 5.5 5.5 0 000-11zM2 9a7 7 0 1112.452 4.391l3.328 3.329a.75.75 0 11-1.06 1.06l-3.329-3.328A7 7 0 012 9z" clip-rule="evenodd" />
+      </svg>
+      <input type="text" [(ngModel)]="searchTerm" placeholder="Search volunteers by name, email, or opportunity..." aria-label="Search volunteers">
+    </div>
+    <button type="button" class="btn btn-secondary btn-with-icon" (click)="toggleFilters()" aria-expanded="showFilters" aria-controls="filter-panel">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="btn-icon" aria-hidden="true">
+        <path fill-rule="evenodd" d="M2.628 1.601C5.028 1.206 7.49 1 10 1s4.973.206 7.372.601a.75.75 0 01.628.74v2.288a2.25 2.25 0 01-.659 1.59l-4.682 4.683a2.25 2.25 0 00-.659 1.59v3.033a.75.75 0 01-1.12.649l-1.75-1.05a.75.75 0 01-.38-.649V12.5l-4.682-4.683A2.25 2.25 0 012 6.228V2.34a.75.75 0 01.628-.74z" clip-rule="evenodd" />
+      </svg>
+      Filters
+    </button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button 
+      type="button"
+      role="tab"
+      aria-controls="applications-panel"
+      [attr.aria-selected]="activeTab === 'applications'"
+      class="tab-button" 
+      [class.active]="activeTab === 'applications'" 
+      (click)="selectTab('applications')">
+      Applications ({{ applications.length }})
+    </button>
+    <button 
+      type="button"
+      role="tab"
+      aria-controls="interview-panel"
+      [attr.aria-selected]="activeTab === 'interview'"
+      class="tab-button" 
+      [class.active]="activeTab === 'interview'" 
+      (click)="selectTab('interview')">
+      Interview ({{ interviewApplications.length }})
+    </button>
+    <button 
+      type="button"
+      role="tab"
+      aria-controls="active-panel"
+      [attr.aria-selected]="activeTab === 'active'"
+      class="tab-button" 
+      [class.active]="activeTab === 'active'" 
+      (click)="selectTab('active')">
+      Active Volunteers ({{ activeVolunteers.length }})
+    </button>
+    <button 
+      type="button"
+      role="tab"
+      aria-controls="past-panel"
+      [attr.aria-selected]="activeTab === 'past'"
+      class="tab-button" 
+      [class.active]="activeTab === 'past'" 
+      (click)="selectTab('past')">
+      Past Volunteers ({{ pastVolunteers.length }})
+    </button>
+  </nav>
+
+  <div class="content-area">
+    
+    <div *ngIf="isLoading" class="loading-state">
+      <div class="spinner" role="status" aria-label="Loading"></div>
+      <p>Loading volunteers...</p>
+    </div>
+
+    <div *ngIf="error && !isLoading" class="error-state">
+      <h3>Oops! Something went wrong.</h3>
+      <p>{{ error }}</p>
+      <button type="button" class="btn btn-primary" (click)="loadApplications()">Try Again</button>
+    </div>
+
+    <div *ngIf="!isLoading && !error" [ngSwitch]="activeTab">
+
+      <div *ngSwitchCase="'applications'" class="volunteer-list" role="tabpanel" id="applications-panel">
+        <div *ngIf="applications.length > 0; else emptyState">
+          <div *ngFor="let app of applications" class="volunteer-card">
+            <div class="volunteer-info">
+              <div class="initials-circle">{{ getInitials(app.volunteerInfoSnapshot.firstName, app.volunteerInfoSnapshot.lastName) }}</div>
+              <div class="info-text">
+                <h3>{{ app.volunteerInfoSnapshot.firstName }} {{ app.volunteerInfoSnapshot.lastName }}</h3>
+                <p>{{ app.opportunityInfoSnapshot.title }}</p>
+              </div>
+            </div>
+            <div class="volunteer-details">
+              <div class="detail-item">
+                <span>Status</span>
+                <span class="status-badge status-{{ app.applicationDetails.status }}">{{ formatStatus(app.applicationDetails.status) }}</span>
+              </div>
+              <div class="detail-item">
+                <span>Applied</span>
+                <span *ngIf="app.applicationDetails.appliedAt">{{ app.applicationDetails.appliedAt | date: 'MMM d, y' }}</span>
+              </div>
+            </div>
+            <div class="volunteer-actions">
+              <button type="button" class="btn btn-secondary" (click)="openDetails(app)">View Details</button>
+              <button type="button" class="btn btn-icon btn-danger-outline" (click)="updateStatus(app, 'rejected')" title="Reject">
+                &times;
+              </button>
+              <button type="button" class="btn btn-icon btn-success-outline" (click)="updateStatus(app, 'approved')" title="Approve">
+                &check;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'interview'" class="volunteer-list" role="tabpanel" id="interview-panel">
+        <div *ngIf="interviewApplications.length > 0; else emptyState">
+          <div *ngFor="let app of interviewApplications" class="volunteer-card">
+            <div class="volunteer-info">
+              <div class="initials-circle">{{ getInitials(app.volunteerInfoSnapshot.firstName, app.volunteerInfoSnapshot.lastName) }}</div>
+              <div class="info-text">
+                <h3>{{ app.volunteerInfoSnapshot.firstName }} {{ app.volunteerInfoSnapshot.lastName }}</h3>
+                <p>{{ app.opportunityInfoSnapshot.title }}</p>
+              </div>
+            </div>
+            <div class="volunteer-details">
+              <div class="detail-item">
+                <span>Interview Date</span>
+                <span>{{ app.interview.interviewDate | date: 'MMM d, y' }} at {{ app.interview.interviewTime }}</span>
+              </div>
+              <div class="detail-item">
+                <span>Type</span>
+                <span>{{ app.interview.interviewType }}</span>
+              </div>
+              <div class="detail-item">
+                <span>Status</span>
+                <span class="status-badge status-{{ app.applicationDetails.status }}">{{ formatStatus(app.applicationDetails.status) }}</span>
+              </div>
+            </div>
+            <div class="volunteer-actions">
+              <button type="button" class="btn btn-danger" (click)="updateStatus(app, 'rejected')">Reject</button>
+              <button type="button" class="btn btn-success" (click)="updateStatus(app, 'approved')">Approve</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'active'" class="volunteer-list" role="tabpanel" id="active-panel">
+        <div *ngIf="activeVolunteers.length > 0; else emptyState">
+          <div *ngFor="let app of activeVolunteers" class="volunteer-card">
+            <div class="volunteer-info">
+              <div class="initials-circle">{{ getInitials(app.volunteerInfoSnapshot.firstName, app.volunteerInfoSnapshot.lastName) }}</div>
+              <div class="info-text">
+                <h3>{{ app.volunteerInfoSnapshot.firstName }} {{ app.volunteerInfoSnapshot.lastName }}</h3>
+                <p>{{ app.opportunityInfoSnapshot.title }}</p>
+              </div>
+            </div>
+            <div class="volunteer-details">
+              <div class="detail-item">
+                <span>Started</span>
+                <span>{{ app.applicationDetails.approvedAt | date: 'MMM d, y' }}</span>
+              </div>
+              <div class="detail-item" *ngIf="app.review.hoursCompleted !== null">
+                <span>Hours</span>
+                <span>{{ app.review.hoursCompleted }}</span>
+              </div>
+              <div class="detail-item" *ngIf="app.review.performanceRating">
+                <span>Performance</span>
+                <span class="performance-{{ app.review.performanceRating | lowercase }}">{{ app.review.performanceRating }}</span>
+              </div>
+            </div>
+            <div class="volunteer-actions">
+              <button type="button" class="btn btn-primary" (click)="updateStatus(app, 'completed')">Mark as Complete</button>
+              <button type="button" class="btn btn-secondary" (click)="openSendMessage(app)">Message</button>
+              <button type="button" class="btn btn-secondary" (click)="openReview(app)">Review</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div *ngSwitchCase="'past'" class="volunteer-list" role="tabpanel" id="past-panel">
+        <div *ngIf="pastVolunteers.length > 0; else emptyState">
+          <div *ngFor="let app of pastVolunteers" class="volunteer-card">
+            <div class="volunteer-info">
+              <div class="initials-circle initials-{{ app.applicationDetails.status }}">{{ getInitials(app.volunteerInfoSnapshot.firstName, app.volunteerInfoSnapshot.lastName) }}</div>
+              <div class="info-text">
+                <h3>{{ app.volunteerInfoSnapshot.firstName }} {{ app.volunteerInfoSnapshot.lastName }}</h3>
+                <p>{{ app.opportunityInfoSnapshot.title }}</p>
+              </div>
+            </div>
+            <div class="volunteer-details">
+              <div class="detail-item">
+                <span>Status</span>
+                <span class="status-badge status-{{ app.applicationDetails.status }}">{{ formatStatus(app.applicationDetails.status) }}</span>
+              </div>
+              <div class="detail-item" *ngIf="app.applicationDetails.completedAt">
+                <span>Completed</span>
+                <span>{{ app.applicationDetails.completedAt | date: 'MMM d, y' }}</span>
+              </div>
+                <div class="detail-item" *ngIf="app.applicationDetails.rejectedAt">
+                <span>Rejected</span>
+                <span>{{ app.applicationDetails.rejectedAt | date: 'MMM d, y' }}</span>
+              </div>
+              <div class="detail-item" *ngIf="app.review.performanceRating">
+                <span>Performance</span>
+                <span class="performance-{{ app.review.performanceRating | lowercase }}">{{ app.review.performanceRating }}</span>
+              </div>
+            </div>
+            <div class="volunteer-actions">
+              <button type="button" class="btn btn-secondary" (click)="openReview(app)" title="View/Edit Review">Review</button>
+              <button type="button" class="btn btn-secondary" *ngIf="app.applicationDetails.status === 'completed'" (click)="openCertificate(app)" title="Generate Certificate">Certificate</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="empty-icon" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM8.25 9.375A2.625 2.625 0 113 9.375a2.625 2.625 0 015.25 0z" />
+        </svg>
+        <h3>No volunteers found</h3>
+        <p>There are no volunteers in this category or matching your search/filters.</p>
+      </div>
+    </ng-template>
+
+  </div>
+
+</div>
+
+<div *ngIf="showDetailsModal && selectedApplication" class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="details-modal-title">
+  <div class="modal-content modal-lg" (click)="$event.stopPropagation()">
+    <header class="modal-header">
+      <div id="details-modal-title">
+        <h2>Application Details</h2>
+        <p>Review the volunteer application details and take action.</p>
+      </div>
+      <button type="button" class="btn-icon btn-close" (click)="closeModal()" aria-label="Close modal">&times;</button>
+    </header>
+    
+    <div class="modal-body">
+      <div class="details-header">
+        <div class="initials-circle-lg">{{ getInitials(selectedApplication.volunteerInfoSnapshot.firstName, selectedApplication.volunteerInfoSnapshot.lastName) }}</div>
+        <div class="details-title">
+          <h3>{{ selectedApplication.volunteerInfoSnapshot.firstName }} {{ selectedApplication.volunteerInfoSnapshot.lastName }}</h3>
+          <p>Applied for: <strong>{{ selectedApplication.opportunityInfoSnapshot.title }}</strong></p>
+        </div>
+        <span class="status-badge status-{{ selectedApplication.applicationDetails.status }}">{{ formatStatus(selectedApplication.applicationDetails.status) }}</span>
+      </div>
+
+      <div class="details-grid">
+        <div class="details-section">
+          <h4>Contact Information</h4>
+          <p><strong>Email:</strong> <a [href]="'mailto:' + selectedApplication.volunteerInfoSnapshot.email">{{ selectedApplication.volunteerInfoSnapshot.email }}</a></p>
+          <p><strong>Phone:</strong> {{ selectedApplication.volunteerInfoSnapshot.phone || 'N/A' }}</p>
+          <p><strong>Location:</strong> {{ selectedApplication.volunteerInfoSnapshot.location || 'N/A' }}</p>
+        </div>
+        <div class="details-section">
+          <h4>Interests</h4>
+          <div *ngIf="selectedApplication.volunteerInfoSnapshot.interests?.length; else noInterests">
+            <div class="skills-list">
+              <span *ngFor="let interest of selectedApplication.volunteerInfoSnapshot.interests" class="skill-tag">{{ interest }}</span>
+            </div>
+          </div>
+          <ng-template #noInterests><p>No interests listed.</p></ng-template>
+        </div>
+        <div class="details-section">
+          <h4>Skills</h4>
+          <div *ngIf="selectedApplication.volunteerInfoSnapshot.skills?.length; else noSkills">
+            <div class="skills-list">
+              <span *ngFor="let skill of selectedApplication.volunteerInfoSnapshot.skills" class="skill-tag">{{ skill }}</span>
+            </div>
+          </div>
+          <ng-template #noSkills><p>No skills listed.</p></ng-template>
+        </div>
+        <div class="details-section details-span-2">
+          <h4>Bio / Motivation</h4>
+          <p class="motivation-text">{{ selectedApplication.volunteerInfoSnapshot.bio || selectedApplication.applicationDetails.motivation || 'The volunteer has not provided a detailed bio or motivation.' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="openSendMessage(selectedApplication)">Message</button>
+      <button type="button" class="btn btn-secondary" (click)="openInterview(selectedApplication)">Schedule Interview</button>
+      <div class="spacer"></div>
+      <button type="button" class="btn btn-danger" (click)="updateStatus(selectedApplication, 'rejected')">Reject</button>
+      <button type="button" class="btn btn-success" (click)="updateStatus(selectedApplication, 'approved')">Approve</button>
+    </footer>
+  </div>
+</div>
+
+<div *ngIf="showInterviewModal && selectedApplication" class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="interview-modal-title">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <form #interviewForm="ngForm" (ngSubmit)="scheduleInterview()">
+      <header class="modal-header">
+        <h2 id="interview-modal-title">Schedule Interview</h2>
+        <button type="button" class="btn-icon btn-close" (click)="closeModal()" aria-label="Close modal">&times;</button>
+      </header>
+      
+      <div class="modal-body">
+        <p>Schedule an interview with <strong>{{ selectedApplication.volunteerInfoSnapshot.firstName }} {{ selectedApplication.volunteerInfoSnapshot.lastName }}</strong></p>
+        
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="interviewDate">Interview Date</label>
+            <input type="date" id="interviewDate" name="interviewDate" class="form-control" 
+                    [(ngModel)]="interviewData.date" required>
+          </div>
+          <div class="form-group">
+            <label for="interviewTime">Interview Time</label>
+            <input type="time" id="interviewTime" name="interviewTime" class="form-control" 
+                    [(ngModel)]="interviewData.time" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="interviewType">Interview Type</label>
+          <select id="interviewType" name="interviewType" class="form-control" 
+                    [(ngModel)]="interviewData.type">
+            <option value="In-Person">In-Person</option>
+            <option value="Virtual">Virtual (Video Call)</option>
+            <option value="Phone">Phone Call</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="interviewNotes">Additional Notes</label>
+          <textarea id="interviewNotes" name="interviewNotes" class="form-control" rows="4" 
+                    [(ngModel)]="interviewData.notes" placeholder="Add any notes for the interview..."></textarea>
+          </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!interviewForm.valid">Schedule Interview</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="showReviewModal && selectedApplication" class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <form #reviewForm="ngForm" (ngSubmit)="submitReview()">
+      <header class="modal-header">
+        <h2 id="review-modal-title">Submit Review</h2>
+        <button type="button" class="btn-icon btn-close" (click)="closeModal()" aria-label="Close modal">&times;</button>
+      </header>
+      
+      <div class="modal-body">
+        <p>Provide performance feedback for <strong>{{ selectedApplication.volunteerInfoSnapshot.firstName }} {{ selectedApplication.volunteerInfoSnapshot.lastName }}</strong>.</p>
+        
+        <div class="form-group">
+          <label>Performance Rating</label>
+          <div class="rating-group">
+            <button type="button" class="btn rating-btn" 
+                      [class.selected]="reviewData.rating === 'Excellent'" 
+                      (click)="selectRating('Excellent')">Excellent</button>
+            <button type="button" class="btn rating-btn" 
+                      [class.selected]="reviewData.rating === 'Good'" 
+                      (click)="selectRating('Good')">Good</button>
+            <button type="button" class="btn rating-btn" 
+                      [class.selected]="reviewData.rating === 'Average'" 
+                      (click)="selectRating('Average')">Average</button>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="reviewFeedback">Feedback</label>
+          <textarea id="reviewFeedback" name="reviewFeedback" class="form-control" rows="4" 
+                    [(ngModel)]="reviewData.feedback" placeholder="Share your observations and feedback..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="reviewHours">Hours Completed</label>
+          <input type="number" id="reviewHours" name="reviewHours" class="form-control" 
+                    [(ngModel)]="reviewData.hours" placeholder="Enter total hours" required min="0">
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!reviewForm.valid || !reviewData.rating || reviewData.hours === null">Submit Review</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+<div *ngIf="showSendMessageModal && selectedApplication" class="modal-backdrop" (click)="closeModal()" role="dialog" aria-modal="true" aria-labelledby="message-modal-title">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <form #messageForm="ngForm" (ngSubmit)="sendMessage()">
+      <header class="modal-header">
+        <h2 id="message-modal-title">Send Message</h2>
+        <button type="button" class="btn-icon btn-close" (click)="closeModal()" aria-label="Close modal">&times;</button>
+      </header>
+      
+      <div class="modal-body">
+        <p>To: <strong>{{ selectedApplication.volunteerInfoSnapshot.firstName }} {{ selectedApplication.volunteerInfoSnapshot.lastName }}</strong></p>
+        
+        <div class="form-group">
+          <label for="messageSubject">Subject</label>
+          <input type="text" id="messageSubject" name="messageSubject" class="form-control" 
+                    [(ngModel)]="messageData.subject" required>
+        </div>
+
+        <div class="form-group">
+          <label for="messageBody">Body</label>
+          <textarea id="messageBody" name="messageBody" class="form-control" rows="6" 
+                    [(ngModel)]="messageData.body" placeholder="Write your message..." required></textarea>
+        </div>
+      </div>
+
+      <footer class="modal-footer">
+        <button type="button" class="btn btn-secondary" (click)="closeModal()">Cancel</button>
+        <button type="submit" class="btn btn-primary" [disabled]="!messageForm.valid">Send Message</button>
+      </footer>
+    </form>
+  </div>
+</div>
+
+
+<div *ngIf="showFilters" class="filter-backdrop" (click)="toggleFilters()"></div>
+<div class="filter-panel" [class.show]="showFilters" id="filter-panel" role="region" aria-label="Volunteer Filters">
+  <header class="filter-header">
+    <h2>Filters</h2>
+    <button type="button" class="btn-icon btn-close" (click)="toggleFilters()" aria-label="Close filters panel">&times;</button>
+  </header>
+  
+  <div class="filter-body">
+    <div class="filter-section">
+      <h4>Status</h4>
+      <div class="filter-options">
+        <div class="filter-item">
+          <input type="checkbox" id="status-pending" (change)="onFilterChange('status', 'pending', $event)" [checked]="tempFilters.status.includes('pending')">
+          <label for="status-pending">Pending</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="status-interview" (change)="onFilterChange('status', 'interview_scheduled', $event)" [checked]="tempFilters.status.includes('interview_scheduled')">
+          <label for="status-interview">Interview</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="status-approved" (change)="onFilterChange('status', 'approved', $event)" [checked]="tempFilters.status.includes('approved')">
+          <label for="status-approved">Active</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="status-completed" (change)="onFilterChange('status', 'completed', $event)" [checked]="tempFilters.status.includes('completed')">
+          <label for="status-completed">Completed</label>
+        </div>
+          <div class="filter-item">
+          <input type="checkbox" id="status-rejected" (change)="onFilterChange('status', 'rejected', $event)" [checked]="tempFilters.status.includes('rejected')">
+          <label for="status-rejected">Rejected</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h4>Performance</h4>
+      <div class="filter-options">
+        <div class="filter-item">
+          <input type="checkbox" id="perf-excellent" (change)="onFilterChange('performance', 'Excellent', $event)" [checked]="tempFilters.performance.includes('Excellent')">
+          <label for="perf-excellent">Excellent</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="perf-good" (change)="onFilterChange('performance', 'Good', $event)" [checked]="tempFilters.performance.includes('Good')">
+          <label for="perf-good">Good</label>
+        </div>
+        <div class="filter-item">
+          <input type="checkbox" id="perf-average" (change)="onFilterChange('performance', 'Average', $event)" [checked]="tempFilters.performance.includes('Average')">
+          <label for="perf-average">Average</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-section">
+      <h4>Location</h4>
+      <div class="filter-options">
+        <div *ngFor="let loc of mockFilterOptions.locations" class="filter-item">
+          <input type="checkbox" id="loc-{{loc}}" (change)="onFilterChange('location', loc, $event)" [checked]="tempFilters.location.includes(loc)">
+          <label for="loc-{{loc}}">{{ loc }}</label>
+        </div>
+      </div>
+      </div>
+
+    <div class="filter-section">
+      <h4>Skills</h4>
+      <div class="filter-options">
+        <div *ngFor="let skill of mockFilterOptions.skills" class="filter-item">
+          <input type="checkbox" id="skill-{{skill}}" (change)="onFilterChange('skills', skill, $event)" [checked]="tempFilters.skills.includes(skill)">
+          <label for="skill-{{skill}}">{{ skill }}</label>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer class="filter-footer">
+    <button type="button" class="btn btn-secondary" (click)="clearFilters()">Clear All</button>
+    <button type="button" class="btn btn-primary" (click)="applyFilters()">Apply Filters</button>
+  </footer>
+</div>

@@ -1,0 +1,15 @@
+<div class="dashboard-layout">
+  <app-sidebar class="sidebar-container"></app-sidebar>
+
+  <div class="main-content-area">
+    <app-top-bar></app-top-bar>
+
+    <main class="content-outlet">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <app-settings-modal
+    *ngIf="isSettingsModalOpen$ | async"
+  ></app-settings-modal>
+</div>

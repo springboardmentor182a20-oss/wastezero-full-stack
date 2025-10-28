@@ -1,0 +1,40 @@
+<!--
+The dashboard-container ensures a flex layout where the sidebar is fixed/relative,
+and the main content fills the rest of the available space.
+-->
+<div class="dashboard-container bg-gray-50 min-h-screen">
+
+  <!-- Sidebar Component (fixed width on mobile, expands on desktop) -->
+  <!-- The sidebar emits an event when the user clicks the notification icon -->
+  <app-sidebar (toggleNotifications)="toggleNotifications()"></app-sidebar>
+
+  <!-- Main Content Area -->
+  <main class="main-content flex-grow p-4 md:p-8 transition-all duration-300">
+
+    <!-- Top Bar Placeholder (e.g., for user profile, quick stats) -->
+    <header class="mb-6 py-3 border-b border-gray-200">
+      <h1 class="text-2xl md:text-3xl font-bold text-gray-800">Welcome Back!</h1>
+    </header>
+
+    <!-- Router Outlet for nested routes (where the main page content is displayed) -->
+    <section class="min-h-[70vh] bg-white rounded-xl shadow-lg p-4 md:p-6">
+      <router-outlet></router-outlet>
+    </section>
+
+  </main>
+
+  <!-- Notification Panel Overlay -->
+  <!-- Activated when the notification signal is true, covers the entire screen -->
+  <div
+    class="panel-overlay"
+    *ngIf="isNotificationsPanelOpen()"
+    (click)="toggleNotifications()"
+  ></div>
+
+  <!-- Notification Panel Component (slides in from the right) -->
+  <app-notifications
+    [isOpen]="isNotificationsPanelOpen()"
+    (close)="toggleNotifications()"
+  ></app-notifications>
+
+</div>

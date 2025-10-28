@@ -1,0 +1,157 @@
+<div class="messages-container">
+  <!-- Conversation List Panel -->
+  <div 
+    class="conversation-list-panel"
+    [class.mobile-hidden]="!isConversationListVisible"
+  >
+    <div class="list-header">
+      <h2>Communication</h2>
+      <p>Message volunteers and send announcements</p>
+      <div class="header-actions">
+        <button class="btn btn-broadcast" (click)="showBroadcast()">
+          <i class="fas fa-bullhorn"></i> Broadcast
+        </button>
+        <button class="btn btn-new-message" (click)="openNewMessageModal()">
+          <i class="fas fa-plus"></i> New Message
+        </button>
+      </div>
+    </div>
+
+    <div class="list-search">
+      <i class="fas fa-search"></i>
+      <input 
+        type="text" 
+        placeholder="Search conversations..." 
+        [(ngModel)]="searchTerm"
+        (input)="filterConversations()"
+      />
+    </div>
+
+    <div class="conversation-list">
+      <div 
+        *ngFor="let convo of filteredConversations" 
+        class="convo-item"
+        [class.active]="
+          selectedConversation?.participant?.item?._id === convo.participant.item._id && 
+          selectedConversation?.participant?.onModel === convo.participant.onModel
+        "
+        (click)="selectConversation(convo)"
+        tabindex="0"
+      >
+        <img [src]="getParticipantImage(convo.participant)" alt="Profile" class="convo-avatar" />
+        <div class="convo-details">
+          <div class="convo-header">
+            <span class="convo-name">{{ getParticipantName(convo.participant) }}</span>
+            <span class="convo-time">{{ formatTime(convo.updatedAt) }}</span>
+          </div>
+          <p class="convo-role">{{ getParticipantRole(convo.participant) }}</p>
+          <p class="convo-snippet">{{ convo.lastMessage?.content || 'Start a conversation' }}</p>
+        </div>
+        <span *ngIf="convo.unreadCount > 0" class="unread-badge">{{ convo.unreadCount }}</span>
+      </div>
+
+      <div *ngIf="filteredConversations.length === 0" class="no-results-list">
+        <p>No conversations found.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Chat Panel -->
+  <div 
+    class="chat-panel"
+    [class.mobile-active]="!isConversationListVisible"
+  >
+    <ng-container *ngIf="selectedConversation; else noChatSelected">
+      <div class="chat-header">
+        <button class="btn-back-to-list" (click)="toggleConversationList(true)">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+        <div class="participant-info">
+          <span class="participant-name">{{ getParticipantName(selectedConversation.participant) }}</span>
+          <span class="participant-role">{{ getParticipantRole(selectedConversation.participant) }}</span>
+        </div>
+        <div class="chat-actions">
+          <i class="fas fa-phone-alt" title="Contact Phone" (click)="showContactInfo('phone')"></i>
+          <i class="fas fa-envelope" title="Contact Email" (click)="showContactInfo('email')"></i>
+        </div>
+      </div>
+
+      <div class="message-area" #messageArea>
+        <div 
+          *ngFor="let msg of messages" 
+          class="message-bubble-container" 
+          [class.sender]="msg.sender.item._id === currentUserId" 
+          [class.receiver]="msg.sender.item._id !== currentUserId"
+        >
+          <div class="message-bubble">
+            <p>{{ msg.content }}</p>
+            <span class="message-time">{{ formatTime(msg.createdAt) }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="!selectedConversation._id && messages.length === 0" class="new-chat-welcome">
+          <i class="fas fa-handshake"></i>
+          <p>This is a new chat with <strong>{{ getParticipantName(selectedConversation.participant) }}</strong>.</p>
+          <p>Send your first message to begin the conversation!</p>
+        </div>
+      </div>
+
+      <div class="message-input-area">
+        <textarea 
+          placeholder="Type your message..."
+          [(ngModel)]="newMessageContent"
+          (keydown.enter)="sendMessage(); $event.preventDefault()"
+        ></textarea>
+        <button class="btn btn-send" (click)="sendMessage()">
+          <i class="fas fa-paper-plane"></i>
+        </button>
+      </div>
+    </ng-container>
+
+    <ng-template #noChatSelected>
+      <div class="no-chat-selected">
+        <i class="fas fa-comments"></i>
+        <h2>Welcome to Messaging</h2>
+        <p>Select a conversation from the left or click "New Message" to start chatting.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
+
+<!-- New Message Modal -->
+<div class="modal-overlay" *ngIf="showNewMessageModal" (click)="closeNewMessageModal()">
+  <div class="modal-content" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h2>New Message</h2>
+      <button class="btn-close" (click)="closeNewMessageModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="list-search modal-search">
+        <i class="fas fa-search"></i>
+        <input 
+          type="text" 
+          placeholder="Search volunteers by name or email..." 
+          [(ngModel)]="modalSearchTerm"
+        />
+      </div>
+
+      <div class="volunteer-list">
+        <div 
+          *ngFor="let volunteer of filteredVolunteers" 
+          class="convo-item volunteer-item"
+          (click)="selectVolunteerForNewChat(volunteer)"
+        >
+          <img [src]="volunteer.profile?.profilePictureUrl || 'assets/images/logo/logo.png'" alt="Profile" class="convo-avatar" />
+          <div class="convo-details">
+            <span class="convo-name">{{ volunteer.firstName }} {{ volunteer.lastName }}</span>
+            <p class="convo-role">{{ volunteer.email }}</p>
+          </div>
+        </div>
+
+        <div *ngIf="filteredVolunteers.length === 0" class="no-results">
+          <p>No volunteers found for "{{ modalSearchTerm }}" or no new volunteers to message.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

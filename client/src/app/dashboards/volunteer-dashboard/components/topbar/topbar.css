@@ -1,0 +1,308 @@
+:host {
+  /* Color Palette */
+  --color-primary: #007bff;
+  --color-danger: #dc3545;
+  --color-text-primary: #212529;
+  --color-text-secondary: #6c757d;
+  --color-text-light: #495057;
+  --color-text-on-primary: #ffffff;
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8f9fa;
+  --color-bg-avatar: #e9ecef;
+  --color-border-light: #e0e0e0;
+  --color-border-medium: #e9ecef;
+
+  /* Sizing and Layout */
+  --header-height: 65px;
+  --z-index-header: 900;
+  --z-index-dropdown: 1000;
+}
+
+/* Base Container */
+.top-bar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: var(--color-bg-primary);
+  border-bottom: 1px solid var(--color-border-light);
+  height: var(--header-height);
+  box-sizing: border-box;
+  position: relative;
+  z-index: var(--z-index-header);
+}
+
+/* Title and Logo */
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  display: block;
+}
+
+.mobile-logo-container {
+  display: none; /* Hidden by default, shown on mobile */
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-primary);
+}
+
+.logo-img {
+  height: 32px;
+  width: 32px;
+}
+
+.logo-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+/* Controls */
+.controls-container {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.icon-wrapper {
+  position: relative;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  border-radius: 50%;
+}
+
+.icon-wrapper svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.icon-wrapper:hover {
+  color: var(--color-primary);
+}
+
+/* Notifications Icon */
+.notifications-container {
+  position: relative; /* Positioning context for the dropdown */
+}
+
+.notification-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-danger);
+  border-radius: 50%;
+  border: 1.5px solid var(--color-bg-primary);
+}
+
+/* Profile Avatar */
+.profile-menu-container {
+  position: relative;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: var(--color-bg-avatar);
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--color-text-light);
+  cursor: pointer;
+  font-size: 1rem;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+/* Focus States (Accessibility) */
+.icon-wrapper:focus-visible,
+.profile-avatar:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.profile-dropdown ul li:focus-visible,
+.dropdown-footer:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: -2px;
+  background-color: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+}
+
+/* Base Dropdown Styles */
+.profile-dropdown,
+.notifications-dropdown {
+  position: absolute;
+  top: 55px; /* Position below the top bar */
+  right: 0;
+  background-color: var(--color-bg-primary);
+  border: 1px solid var(--color-border-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  z-index: var(--z-index-dropdown);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  box-sizing: border-box;
+}
+
+/* Show State */
+.profile-dropdown.show,
+.notifications-dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Profile Dropdown Specifics */
+.profile-dropdown {
+  width: 260px;
+}
+
+.dropdown-header {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.dropdown-header strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.dropdown-header .email {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  word-break: break-all;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background-color: var(--color-border-medium);
+  margin: 0.5rem 0;
+}
+
+.profile-dropdown ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.profile-dropdown ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--color-text-light);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.profile-dropdown ul li:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.profile-dropdown ul li svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-secondary);
+}
+
+.dropdown-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-size: 0.9rem;
+  color: var(--color-danger);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.dropdown-footer:hover {
+  background-color: var(--color-bg-secondary);
+}
+
+.dropdown-footer svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Notifications Dropdown Specifics */
+.notifications-dropdown {
+  width: 320px; /* Notifications are typically wider */
+  overflow: hidden; /* Ensures app-notifications respects the border-radius */
+}
+
+/* --- Mobile Responsive Styles --- */
+@media (max-width: 768px) {
+  .top-bar-container {
+    padding: 1rem 1rem;
+  }
+
+  /* Hide desktop title, show mobile logo */
+  .dashboard-title {
+    display: none;
+  }
+  .mobile-logo-container {
+    display: flex;
+  }
+
+  .controls-container {
+    gap: 1.25rem;
+  }
+
+  .profile-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  /* Make dropdowns full-width and animate from top */
+  .profile-dropdown,
+  .notifications-dropdown {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    width: 100vw;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-120%); /* Start off-screen */
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: 1px solid var(--color-border-light);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .profile-dropdown.show,
+  .notifications-dropdown.show {
+    transform: translateY(0); /* Animate into view */
+  }
+}
+
+@media (max-width: 360px) {
+  .controls-container {
+    gap: 0.75rem;
+  }
+  .logo-text {
+    font-size: 1.1rem;
+  }
+  .icon-wrapper svg {
+    width: 22px;
+    height: 22px;
+  }
+}

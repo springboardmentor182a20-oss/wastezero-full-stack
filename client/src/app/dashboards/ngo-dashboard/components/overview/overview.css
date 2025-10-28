@@ -1,0 +1,315 @@
+:host {
+  display: block;
+  background-color: #f9fafb;
+  padding: 2rem;
+  font-family: 'Inter', sans-serif;
+}
+
+.overview-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Header */
+.overview-header h1 {
+  font-size: 1.875rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.overview-header p {
+  font-size: 1rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+/* Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+.stat-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #6b7280;
+  margin: 0;
+}
+
+.stat-value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0.25rem 0;
+}
+
+.stat-change {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+.icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Prevents icon from shrinking on smaller sizes */
+}
+
+.icon-wrapper svg { color: #ffffff; }
+.icon-wrapper.blue { background-color: #3b82f6; }
+.icon-wrapper.green { background-color: #22c55e; }
+.icon-wrapper.orange { background-color: #f97316; }
+.icon-wrapper.purple { background-color: #8b5cf6; }
+
+
+/* Main Content Grid */
+.main-content-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr; /* Larger card for applications, smaller for notifications */
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.content-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+}
+
+/* Utility class for the events card */
+.full-width-card {
+  grid-column: 1 / -1; /* Make it span the full width of the parent grid */
+  margin-top: 1.5rem;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  padding-bottom: 1rem;
+  margin-bottom: 1rem;
+}
+
+.card-header h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0;
+}
+
+.view-all-link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b82f6;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.mark-all-button {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #3b82f6;
+  background: none;
+  border: none;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Application List */
+.application-list, .notification-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.application-list li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  color: #4b5563;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  flex-shrink: 0;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.app-details { flex-grow: 1; }
+.app-name { font-weight: 600; color: #111827; margin: 0; }
+.app-role { font-size: 0.875rem; color: #6b7280; margin: 0.125rem 0 0; }
+.app-status { text-align: right; flex-shrink: 0; }
+.app-time { font-size: 0.875rem; color: #9ca3af; margin: 0.25rem 0 0; }
+.no-data-message { color: #9ca3af; font-style: italic; text-align: center; padding: 1rem 0; }
+
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.badge-pending { background-color: #fef3c7; color: #d97706; } /* Amber/Orange */
+.badge-approved { background-color: #d1fae5; color: #059669; } /* Emerald/Green */
+.badge-interview { background-color: #dbeafe; color: #2563eb; } /* Blue */
+.badge-rejected { background-color: #fee2e2; color: #ef4444; } /* Red (for future use) */
+
+/* Notification List */
+.notification-list li {
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 1rem;
+  cursor: pointer; /* Suggests interactivity */
+}
+.notification-list li:hover {
+  background-color: #f9fafb;
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem 1rem;
+}
+.notification-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.notification-title { margin: 0; font-weight: 500; color: #374151; }
+.notification-time { margin: 0.25rem 0 0; font-size: 0.875rem; color: #9ca3af; }
+
+
+/* Events Section */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive grid for event cards */
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.event-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+.event-card:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.1);
+}
+
+.event-title { font-weight: 600; color: #111827; margin: 0; }
+.event-date { 
+  font-size: 0.875rem; 
+  color: #6b7280; 
+  margin: 0.5rem 0 0.75rem; 
+  display: flex;
+  align-items: center;
+}
+.event-date svg {
+  margin-right: 0.5rem;
+  color: #3b82f6;
+}
+
+.event-volunteers { 
+  font-size: 0.875rem; 
+  color: #6b7280; 
+  margin: 0;
+  display: flex;
+  align-items: center;
+}
+.event-volunteers svg {
+  margin-right: 0.5rem;
+  color: #22c55e;
+}
+.event-volunteers strong {
+  color: #111827;
+}
+
+.event-card.no-events {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  font-style: italic;
+  border-style: dashed;
+  color: #9ca3af;
+}
+.event-card.no-events .event-title {
+  color: #9ca3af;
+}
+
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .main-content-grid {
+    grid-template-columns: 1fr; /* Stack applications and notifications vertically */
+  }
+}
+
+@media (max-width: 768px) {
+  .overview-container {
+    padding: 1rem;
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .stat-card {
+    padding: 1rem;
+  }
+  .stat-value {
+    font-size: 1.75rem;
+  }
+  .icon-wrapper {
+    width: 40px;
+    height: 40px;
+  }
+  .icon-wrapper svg {
+    width: 20px;
+    height: 20px;
+  }
+  .main-content-grid {
+    gap: 1rem;
+  }
+  /* The events grid naturally responds due to auto-fit and minmax */
+  .events-grid {
+    gap: 0.75rem;
+  }
+}

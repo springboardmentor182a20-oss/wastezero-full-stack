@@ -1,0 +1,117 @@
+<div class="overview-container">
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p class="loading-text">Loading your volunteer summary...</p>
+  </div>
+
+  <div *ngIf="error" class="error-alert" role="alert">
+    <strong>Error!</strong>
+    <span class="error-message"> {{ error }}</span>
+  </div>
+
+  <div *ngIf="summary && !isLoading" class="dashboard-content">
+    <h1 class="welcome-header">{{ getWelcomeMessage() }}</h1>
+    <p class="impact-summary-text">Here's your impact summary and recent activity</p>
+
+    <div class="stat-cards-grid">
+      <div class="stat-card active-projects-card">
+        <div class="card-header">
+          <h3 class="card-title">Active Projects</h3>
+          <span class="icon red">♥</span>
+        </div>
+        <p class="card-metric">{{ summary.activeProjects }}</p>
+        <p class="card-subtitle">Currently volunteering</p>
+      </div>
+
+      <div class="stat-card total-hours-card">
+        <div class="card-header">
+          <h3 class="card-title">Total Hours</h3>
+          <span class="icon blue">⏰</span>
+        </div>
+        <p class="card-metric">{{ summary.totalHoursContributed }}</p>
+        <p class="card-subtitle">Hours contributed</p>
+      </div>
+
+      <div class="stat-card applications-card">
+        <div class="card-header">
+          <h3 class="card-title">Applications</h3>
+          <span class="icon green">✅</span>
+        </div>
+        <p class="card-metric">
+          {{ summary.applicationsPending + summary.applicationsApproved }}
+        </p>
+        <p class="card-subtitle">
+          {{ summary.applicationsPending }} pending, {{ summary.applicationsApproved }} approved
+        </p>
+      </div>
+
+      <div class="stat-card notifications-card disabled">
+        <div class="card-header">
+          <h3 class="card-title">Notifications</h3>
+          <span class="icon orange">🔔</span>
+        </div>
+        <p class="card-metric coming-soon-metric">N/A</p>
+        <p class="card-subtitle coming-soon-text">Coming Soon</p>
+      </div>
+    </div>
+
+    <div class="content-sections-grid">
+      <div class="active-projects-list section-card">
+        <h2 class="section-header">Active Projects</h2>
+        <p class="section-subheader">Your ongoing volunteering commitments</p>
+
+        <div *ngIf="activeProjects.length > 0; else noActiveProjects">
+          <div *ngFor="let project of activeProjects" class="project-item">
+            <h3 class="project-title">{{ project.title }}</h3>
+            <p class="project-ngo-name">{{ project.ngoName }}</p>
+
+            <div class="project-details-row">
+              <span class="project-tag">{{ project.ngoType }}</span>
+              <span class="project-hours">
+                <span class="hours-completed">{{ project.hoursCompleted }}</span> /
+                <span class="hours-goal">{{ project.hoursGoal }}</span> hours
+              </span>
+            </div>
+
+            <div class="progress-bar-container">
+              <div class="progress-bar-fill" [style.width.%]="project.progress"></div>
+            </div>
+
+            <p class="project-next-session">
+              Next session: <span class="session-date">{{ formatNextSession(project.nextSessionDate) }}</span>
+            </p>
+          </div>
+        </div>
+
+        <ng-template #noActiveProjects>
+          <p class="no-projects-message">You currently have no active projects.</p>
+        </ng-template>
+      </div>
+
+      <div class="recent-notifications section-card disabled">
+        <h2 class="section-header">Recent Notifications</h2>
+        <p class="coming-soon-text-large">Coming Soon - Stay updated with your volunteering activity.</p>
+      </div>
+    </div>
+
+    <div class="your-impact section-card disabled">
+      <h2 class="section-header">Your Impact</h2>
+      <p class="coming-soon-text-large">Coming Soon - The difference you're making.</p>
+    </div>
+
+    <div class="quick-actions section-card">
+      <h2 class="section-header">Quick Actions</h2>
+      <div class="quick-actions-buttons">
+        <a [routerLink]="['/volunteer/explore-opportunities']" class="action-button primary">
+          Explore New Opportunities
+        </a>
+        <a [routerLink]="['/volunteer/messages']" class="action-button secondary">
+          View Messages
+        </a>
+        <a [routerLink]="['/volunteer/my-profile']" class="action-button secondary">
+          Update Profile
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
