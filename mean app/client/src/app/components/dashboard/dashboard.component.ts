@@ -2,52 +2,57 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
+import { VolunteerComponent } from './volunteer/volunteer.component';
+import { NgoDashboardComponent } from './ngo/ngo';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, VolunteerComponent, NgoDashboardComponent],
   templateUrl: './dashboard.component.html',
-  styleUrls: ['./dashboard.component.css']
+  styleUrls: []
 })
 export class DashboardComponent implements OnInit {
-  user: any = null;
-  
+  loading = true;
+  isVolunteer = false;
+
   constructor(
-    private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private router: Router
   ) {}
-  
-  ngOnInit() {
-    // Check if user is logged in
+
+  ngOnInit(): void {
     if (!this.authService.isLoggedIn()) {
       this.router.navigate(['/login']);
       return;
     }
-    
-    // Get user data from the service
-    this.user = this.authService.getCurrentUser();
-    
-    // If no user data locally, try to fetch from server
-    if (!this.user) {
-      this.authService.getProfile().subscribe({
-        next: (response: any) => {
-          if (response.success) {
-            this.user = response.data.user;
-          } else {
-            this.logout();
-          }
-        },
-        error: (error) => {
-          console.error('Failed to get user profile:', error);
-          this.logout();
-        }
-      });
+
+    const localUser = this.authService.getCurrentUser();
+    if (localUser) {
+      this.isVolunteer = localUser.role === 'volunteer';
+      this.loading = false;
+      // If not volunteer and not NGO, redirect
+      if (!this.isVolunteer && localUser.role !== 'ngo') {
+        this.router.navigate(['/']);
+      }
+      return;
     }
-  }
-  
-  logout() {
-    this.authService.logout();
-    this.router.navigate(['/']);
+
+    // Fetch profile to determine role
+    this.authService.getProfile().subscribe({
+      next: (res: any) => {
+        if (res?.success && res.data?.user) {
+          this.isVolunteer = res.data.user.role === 'volunteer';
+        } else {
+          // invalid profile, redirect to login
+          this.router.navigate(['/login']);
+        }
+        this.loading = false;
+      },
+      error: (err: any) => {
+        console.error('Failed to fetch profile for dashboard routing', err);
+        this.router.navigate(['/login']);
+      }
+    });
   }
 }

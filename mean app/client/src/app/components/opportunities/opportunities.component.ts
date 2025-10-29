@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { OpportunityService, Opportunity } from '../../services/opportunity.service';
 
 @Component({
@@ -28,11 +28,13 @@ export class OpportunitiesComponent {
     this.router.navigate(['/opportunities/create']);
   }
 
-  openEdit(id: string) {
+  openEdit(id?: string) {
+    if (!id) return;
     this.router.navigate([`/opportunities/${id}/edit`]);
   }
 
-  openDetails(id: string) {
+  openDetails(id?: string) {
+    if (!id) return;
     this.svc.get(id).subscribe((res: any) => {
       this.selected = res.data || res;
     });

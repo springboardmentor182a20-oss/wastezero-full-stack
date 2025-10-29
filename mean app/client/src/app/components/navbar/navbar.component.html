@@ -5,8 +5,8 @@
 
     <div class="icons">
     <div class="auth-buttons">
-      <a routerLink="/login" class="btn login-btn">Login</a>
-      <a routerLink="/register" class="btn register-btn">Register</a>
+  <button type="button" class="btn login-btn" (click)="goLogin()">Login</button>
+  <button type="button" class="btn register-btn" (click)="goRegister()">Register</button>
     </div>
         <a class="icon relative nav-btn"
          [routerLink]="'/dashboard'"
