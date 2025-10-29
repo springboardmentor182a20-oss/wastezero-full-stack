@@ -1,0 +1,131 @@
+<div class="messages-container">
+  <!-- Header -->
+  <div class="messages-header">
+    <h1>📬 Messages</h1>
+    <p class="subtitle">
+      Stay updated with your application status
+      <span *ngIf="socketService.isConnected()" class="live-indicator" title="Real-time updates active">
+        <span class="pulse-dot"></span> Live
+      </span>
+    </p>
+  </div>
+
+  <!-- Success/Error Messages -->
+  <div *ngIf="successMessage" class="alert alert-success">
+    {{ successMessage }}
+  </div>
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Action Bar -->
+  <div class="action-bar" *ngIf="messages.length > 0">
+    <button class="btn-mark-all-read" (click)="markAllAsRead()" [disabled]="getFilterCount('unread') === 0">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+        <path d="M13 4L6 11L3 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Mark all as read
+    </button>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'all'"
+      (click)="onFilterChange('all')">
+      All <span class="count">{{ getFilterCount('all') }}</span>
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'unread'"
+      (click)="onFilterChange('unread')">
+      Unread <span class="count">{{ getFilterCount('unread') }}</span>
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'accepted'"
+      (click)="onFilterChange('accepted')">
+      ✅ Accepted <span class="count">{{ getFilterCount('accepted') }}</span>
+    </button>
+    <button 
+      class="tab-btn"
+      [class.active]="selectedFilter === 'rejected'"
+      (click)="onFilterChange('rejected')">
+      ❌ Rejected <span class="count">{{ getFilterCount('rejected') }}</span>
+    </button>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading messages...</p>
+  </div>
+
+  <!-- Messages List -->
+  <div *ngIf="!isLoading && filteredMessages.length > 0" class="messages-list">
+    <div *ngFor="let message of filteredMessages" 
+         class="message-card" 
+         [class.unread]="!message.is_read"
+         (click)="markAsRead(message)">
+      
+      <!-- Message Icon -->
+      <div class="message-icon">
+        <span class="icon">{{ getMessageIcon(message.message_type) }}</span>
+      </div>
+
+      <!-- Message Content -->
+      <div class="message-content">
+        <div class="message-header">
+          <h3 class="message-subject">{{ message.subject }}</h3>
+          <span class="message-time">{{ formatDate(message.createdAt) }}</span>
+        </div>
+        
+        <p class="message-text">{{ message.content }}</p>
+        
+        <div class="message-meta" *ngIf="message.sender_id">
+          <span class="sender">From: {{ message.sender_id.name }}</span>
+        </div>
+
+        <!-- Chat Button for Accepted Applications -->
+        <button 
+          *ngIf="message.message_type === 'application_accepted' && message.application_id"
+          class="btn-start-chat"
+          (click)="openChat(message.application_id); $event.stopPropagation()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Start Chat
+        </button>
+      </div>
+
+      <!-- Message Actions -->
+      <div class="message-actions">
+        <button 
+          class="btn-delete" 
+          (click)="deleteMessage(message._id); $event.stopPropagation()"
+          title="Delete message">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M2 4h12M5.333 4V2.667a1.333 1.333 0 0 1 1.334-1.334h2.666a1.333 1.333 0 0 1 1.334 1.334V4m2 0v9.333a1.333 1.333 0 0 1-1.334 1.334H4.667a1.333 1.333 0 0 1-1.334-1.334V4h9.334z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Unread Indicator -->
+      <div class="unread-dot" *ngIf="!message.is_read"></div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && filteredMessages.length === 0" class="empty-state">
+    <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+      <rect x="10" y="20" width="60" height="40" rx="4" stroke="#E5E7EB" stroke-width="3"/>
+      <path d="M10 25l30 20 30-20" stroke="#E5E7EB" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3>No Messages</h3>
+    <p *ngIf="selectedFilter === 'all'">You don't have any messages yet.</p>
+    <p *ngIf="selectedFilter === 'unread'">No unread messages.</p>
+    <p *ngIf="selectedFilter === 'accepted'">No acceptance messages.</p>
+    <p *ngIf="selectedFilter === 'rejected'">No rejection messages.</p>
+  </div>
+</div>
