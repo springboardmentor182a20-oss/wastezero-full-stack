@@ -39,9 +39,8 @@
 				<span>{{ it.duration }}</span>
 			</div>
 			<div class="card-footer">
-				<a class="link" (click)="openDetails(it._id || it.id)">View details ›</a>
-				<button class="btn btn-sm" (click)="openEdit(it._id || it.id)">Edit</button>
-				<button class="btn btn-sm btn-danger" (click)="deleteOpportunity(it._id || it.id)">Delete</button>
+				<a class="link" (click)="openDetails(it.id)">View details ›</a>
+				<button class="btn btn-sm" (click)="openEdit(it.id)">Edit</button>
 			</div>
 		</div>
 	</div>
