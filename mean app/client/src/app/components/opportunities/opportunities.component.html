@@ -1,0 +1,64 @@
+<div class="opportunities-page container">
+	<div class="page-header">
+		<div>
+			<h1>Your Opportunities</h1>
+			<p class="subtitle">Manage your volunteering opportunities</p>
+		</div>
+		<div class="actions">
+			<button class="btn btn-primary" (click)="openCreate()">Create New Opportunity</button>
+		</div>
+	</div>
+
+	<div class="filters">
+		<div class="tabs">
+			<button class="tab active">All (3)</button>
+			<button class="tab">Open (3)</button>
+			<button class="tab">Closed (0)</button>
+		</div>
+		<div class="select-wrap">
+			<select>
+				<option>All Opportunities</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="cards">
+		<div class="card" *ngFor="let it of items">
+			<div class="card-header">
+				<h2>{{ it.title }}</h2>
+				<span class="badge">{{ it.status }}</span>
+			</div>
+			<div class="card-sub">NGO ID: {{ it.id }}</div>
+			<p class="card-desc">{{ it.description }}</p>
+			<div class="tags">
+				<span class="tag" *ngFor="let t of it.tags">{{ t }}</span>
+			</div>
+			<div class="meta">
+				<span>{{ it.location }}</span>
+				<span>•</span>
+				<span>{{ it.duration }}</span>
+			</div>
+			<div class="card-footer">
+				<a class="link" (click)="openDetails(it._id || it.id)">View details ›</a>
+				<button class="btn btn-sm" (click)="openEdit(it._id || it.id)">Edit</button>
+				<button class="btn btn-sm btn-danger" (click)="deleteOpportunity(it._id || it.id)">Delete</button>
+			</div>
+		</div>
+	</div>
+
+	<!-- Details modal -->
+	<div class="modal" *ngIf="selected">
+		<div class="modal-backdrop" (click)="closeDetails()"></div>
+		<div class="modal-panel">
+			<h2>{{ selected.title }}</h2>
+			<p class="muted">Created by {{ selected.createdBy }} on {{ selected.createdAt | date:'medium' }}</p>
+			<p>{{ selected.description }}</p>
+			<p><strong>Duration:</strong> {{ selected.duration }}</p>
+			<p><strong>Location:</strong> {{ selected.location }}</p>
+			<p><strong>Required skills:</strong> <span *ngFor="let s of selected.tags">{{ s }} </span></p>
+			<div class="modal-actions">
+				<button class="btn" (click)="closeDetails()">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
