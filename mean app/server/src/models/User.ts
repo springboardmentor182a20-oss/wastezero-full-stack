@@ -11,6 +11,12 @@ export interface IUser extends Document {
   emailVerificationExpires?: Date;
   passwordResetToken?: string;
   passwordResetExpires?: Date;
+  organizationName?: string;
+  organizationDescription?: string;
+  skills?: string[];
+  experienceLevel?: string;
+  failedLoginAttempts: { type: Number, default: 0 },
+  lockUntil: { type: Date, default: null },
   createdAt: Date;
   updatedAt: Date;
   comparePassword(candidatePassword: string): Promise<boolean>;
@@ -44,6 +50,12 @@ const userSchema = new Schema<IUser>({
     required: [true, 'Role is required'],
     enum: ['ngo', 'volunteer']
   },
+  //new fields 
+  organizationName: { type: String },
+  organizationDescription: { type: String },
+  skills: [{ type: String }],
+  experienceLevel: { type: String },
+
   isEmailVerified: {
     type: Boolean,
     default: false
@@ -63,7 +75,15 @@ const userSchema = new Schema<IUser>({
   passwordResetExpires: {
     type: Date,
     select: false
-  }
+  },
+  failedLoginAttempts: {
+  type: Number,
+  default: 0,
+  },
+  lockUntil: {
+  type: Date,
+  default: null,
+  },
 }, {
   timestamps: true
 });

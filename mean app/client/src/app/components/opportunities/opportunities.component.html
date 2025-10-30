@@ -28,19 +28,20 @@
 				<h2>{{ it.title }}</h2>
 				<span class="badge">{{ it.status }}</span>
 			</div>
-			<div class="card-sub">NGO ID: {{ it.id }}</div>
+			<div class="card-sub">NGO ID: {{ it._id }}</div>
 			<p class="card-desc">{{ it.description }}</p>
 			<div class="tags">
 				<span class="tag" *ngFor="let t of it.tags">{{ t }}</span>
 			</div>
+			
 			<div class="meta">
 				<span>{{ it.location }}</span>
-				<span>•</span>
+				<span *ngIf="it.location && it.duration">•</span>
 				<span>{{ it.duration }}</span>
 			</div>
 			<div class="card-footer">
-				<a class="link" (click)="openDetails(it.id)">View details ›</a>
-				<button class="btn btn-sm" (click)="openEdit(it.id)">Edit</button>
+				<a class="link" *ngIf="it._id" (click)="openDetails(it._id)">View details ›</a>
+				<button class="btn btn-sm" *ngIf="it._id"(click)="openEdit(it._id)">Edit</button>
 			</div>
 		</div>
 	</div>

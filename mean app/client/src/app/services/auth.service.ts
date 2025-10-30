@@ -13,6 +13,10 @@ export interface RegisterData {
   password: string;
   role: 'ngo' | 'volunteer';
   username?: string;
+  organizationName?: string;
+  organizationDescription?: string;
+  skills?: string[];
+  experienceLevel?: string;
 }
 
 export interface LoginData {

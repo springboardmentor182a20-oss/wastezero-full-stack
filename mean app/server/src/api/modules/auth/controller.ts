@@ -14,7 +14,8 @@ const generateToken = (userId: string): string => {
 // Register controller
 export const register = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { email, password, role, username } = req.body;
+    const { email, password, role, username, organizationName,
+      organizationDescription,skills,experienceLevel } = req.body;
 
     // Check if user already exists
     const existingUser = await User.findOne({ email });
@@ -26,6 +27,28 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
+
+    // Validate required role-based fields
+    if (role === 'ngo') {
+      if (!organizationName || !organizationDescription) {
+        res.status(400).json({
+          success: false,
+          message: 'NGO must include organization name and description'
+        });
+        return;
+      }
+    }
+
+    if (role === 'volunteer') {
+      if (!skills || skills.length === 0 || !experienceLevel) {
+        res.status(400).json({
+          success: false,
+          message: 'Volunteer must include at least one skill and experience level'
+        });
+        return;
+      }
+    }
+
     // Create new user
     const user = new User({
       email,
@@ -33,7 +56,15 @@ export const register = async (req: Request, res: Response): Promise<void> => {
       role,
       username: username || email.split('@')[0], // Default username from email
       emailVerificationToken: crypto.randomBytes(32).toString('hex'),
-      emailVerificationExpires: new Date(Date.now() + 24 * 60 * 60 * 1000) // 24 hours
+      emailVerificationExpires: new Date(Date.now() + 24 * 60 * 60 * 1000), // 24 hours
+            ...(role === 'ngo' && {
+        organizationName,
+        organizationDescription
+      }),
+      ...(role === 'volunteer' && {
+        skills,
+        experienceLevel
+      })
     });
 
     await user.save();
@@ -50,6 +81,10 @@ export const register = async (req: Request, res: Response): Promise<void> => {
           email: user.email,
           username: user.username,
           role: user.role,
+          organizationName: user.organizationName,
+          organizationDescription: user.organizationDescription,
+          skills: user.skills,
+          experienceLevel: user.experienceLevel,
           isEmailVerified: user.isEmailVerified
         },
         token
@@ -79,15 +114,48 @@ export const login = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    // Check password
-    const isPasswordValid = await user.comparePassword(password);
-    if (!isPasswordValid) {
-      res.status(401).json({
+        // 🔒 1. Check if account is locked
+    if (user.lockUntil && user.lockUntil > new Date()) {
+      const minutesLeft = Math.ceil(
+        (user.lockUntil.getTime() - Date.now()) / 60000
+      );
+      res.status(403).json({
         success: false,
-        message: 'Invalid email or password'
+        message: `🚫 Account locked due to too many failed attempts. Try again in ${minutesLeft} minute(s).`,
       });
       return;
     }
+
+    
+    // 🔑 2. Check password
+    const isPasswordValid = await user.comparePassword(password);
+
+    if (!isPasswordValid) {
+      user.failedLoginAttempts += 1;
+
+      if (user.failedLoginAttempts >= 5) {
+        user.lockUntil = new Date(Date.now() + 10 * 60 * 1000); // lock for 10 minutes
+        await user.save();
+        res.status(403).json({
+          success: false,
+          message:
+            '🚫 Account locked due to too many failed attempts. Please try again later.',
+        });
+        return;
+      }
+
+      await user.save();
+      res.status(401).json({
+        success: false,
+        message: 'Invalid email or password',
+      });
+      return;
+    }
+
+    // ✅ 3. Reset failed attempts on successful login
+    user.failedLoginAttempts = 0;
+    user.lockUntil = null;
+    await user.save();
 
     // Generate token
     const token = generateToken(user._id.toString());
@@ -101,11 +169,12 @@ export const login = async (req: Request, res: Response): Promise<void> => {
           email: user.email,
           username: user.username,
           role: user.role,
-          isEmailVerified: user.isEmailVerified
+          isEmailVerified: user.isEmailVerified,
         },
-        token
-      }
+        token,
+      },
     });
+
   } catch (error: any) {
     console.error('Login error:', error);
     res.status(500).json({
@@ -175,18 +244,35 @@ export const getProfile = async (req: Request, res: Response): Promise<void> => 
       return;
     }
 
+    // res.status(200).json({
+    //   success: true,
+    //   data: {
+    //     user: {
+    //       id: user._id,
+    //       email: user.email,
+    //       username: user.username,
+    //       role: user.role,
+    //       isEmailVerified: user.isEmailVerified
+    //     }
+    //   }
+    // });
+
     res.status(200).json({
-      success: true,
-      data: {
-        user: {
-          id: user._id,
-          email: user.email,
-          username: user.username,
-          role: user.role,
-          isEmailVerified: user.isEmailVerified
-        }
-      }
-    });
+  success: true,
+  data: {
+    user: {
+      id: user._id,
+      email: user.email,
+      username: user.username,
+      role: user.role,
+      isEmailVerified: user.isEmailVerified,
+      organizationName: user.organizationName,
+      organizationDescription: user.organizationDescription,
+      skills: user.skills,
+      experienceLevel: user.experienceLevel
+    }
+  }
+});
   } catch (error: any) {
     console.error('Get profile error:', error);
     res.status(500).json({

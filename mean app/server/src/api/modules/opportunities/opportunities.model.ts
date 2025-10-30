@@ -1,6 +1,7 @@
 import { Schema, model, Document } from 'mongoose';
 
 export interface IOpportunity extends Document {
+  _id: string;
   title: string;
   description: string;
   organization: string;
@@ -15,6 +16,7 @@ export interface IOpportunity extends Document {
 }
 
 const opportunitySchema = new Schema<IOpportunity>({
+  id : { type: Schema.Types.ObjectId, ref: "User", required: true },
   title: { type: String, required: true },
   description: { type: String, required: true },
   organization: { type: String, required: true },
