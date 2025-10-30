@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import dashboardRoutes from "./api/modules/dashboard/dashboard.routes";
 import authRoutes from "./api/modules/auth/auth.routes";
 import messageRoutes from "./api/modules/message/message.routes";
-
+/* opportunityRoutes module not found — using a fallback router below */
 import setupSwagger from './docs/swagger';
 
 dotenv.config();
@@ -13,20 +13,31 @@ const app = express();
 
 
 app.use(cors({
-  origin: ['http://localhost:4200', 'http://localhost:64291', 'http://localhost:64106'],
-  credentials: true
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 
 app.use("/api/auth", authRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/messages", messageRoutes);
 
+// Fallback opportunities router (module missing)
+const fallbackOpportunityRouter = express.Router();
+fallbackOpportunityRouter.get("/", (req, res) => {
+  res.status(501).json({
+    success: false,
+    message: "Opportunities module not available"
+  });
+});
+app.use("/api/opportunities", fallbackOpportunityRouter);
 
-// Swagger/OpenAPI docs
-setupSwagger(app);
+// Temporarily disable Swagger setup
+// setupSwagger(app);
 
 // Health check route
 app.get("/api/health", (req, res) => {

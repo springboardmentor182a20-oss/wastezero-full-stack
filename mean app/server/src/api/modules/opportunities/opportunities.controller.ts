@@ -51,4 +51,17 @@ const updateOpportunity = async (req: Request, res: Response) => {
   }
 };
 
-export { listOpportunities, getOpportunity, createOpportunity, updateOpportunity };
+const deleteOpportunity = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.Types.ObjectId.isValid(id)) return res.status(400).json({ message: 'Invalid id' });
+    const item = await Opportunity.findByIdAndDelete(id);
+    if (!item) return res.status(404).json({ message: 'Not found' });
+    res.status(200).json({ message: 'Opportunity deleted' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ message: 'Internal Server Error' });
+  }
+};
+
+export { listOpportunities, getOpportunity, createOpportunity, updateOpportunity, deleteOpportunity };

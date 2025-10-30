@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Opportunity {
@@ -18,7 +18,7 @@ export interface Opportunity {
 
 @Injectable({ providedIn: 'root' })
 export class OpportunityService {
-  base = '/api/opportunities';
+  base = 'http://localhost:5000/api/opportunities';
   constructor(private http: HttpClient) {}
 
   list(): Observable<any> {
@@ -30,10 +30,15 @@ export class OpportunityService {
   }
 
   create(payload: Opportunity): Observable<any> {
-    return this.http.post(this.base, payload);
+    const headers = { 'Content-Type': 'application/json' };
+    return this.http.post(this.base, payload, { headers });
   }
 
-  update(id: string, payload: Partial<Opportunity>): Observable<any> {
+  update(id: string, payload: any): Observable<any> {
     return this.http.put(`${this.base}/${id}`, payload);
+  }
+
+  delete(id: string): Observable<any> {
+    return this.http.delete(`${this.base}/${id}`);
   }
 }

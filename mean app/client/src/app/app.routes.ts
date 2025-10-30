@@ -8,6 +8,7 @@ import { ProfileComponent } from './components/profile/profile.component';
 import { OpportunitiesComponent } from './components/opportunities/opportunities.component';
 import { MessageComponent } from './components/message/message.component';
 import { NotificationComponent } from './components/notification/notification.component';
+import { OpportunityFormComponent } from './components/opportunities/opportunity-form/opportunity-form.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -18,6 +19,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: DashboardComponent },
   { path: 'profile', component: ProfileComponent },
   { path: 'opportunities', component: OpportunitiesComponent },
+  { path: 'opportunities/create', component: OpportunityFormComponent },
   { path: 'messages', component: MessageComponent },
   { path: 'notifications', component: NotificationComponent },
   { path: '**', redirectTo: '/' } // Wildcard route for 404 page

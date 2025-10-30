@@ -26,6 +26,11 @@ const routes: Route[] = [
   { path: 'profile', component: ProfileComponent },
 ];
 
+import { withFetch } from '@angular/common/http';
+
 bootstrapApplication(AppComponent, {
-  providers: [provideRouter(routes), provideHttpClient()],
+  providers: [
+    provideRouter(routes),
+    provideHttpClient(withFetch())
+  ],
 });
