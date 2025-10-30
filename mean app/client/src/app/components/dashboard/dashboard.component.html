@@ -1,0 +1,8 @@
+<ng-container *ngIf="!loading; else loadingTpl">
+  <app-volunteer *ngIf="isVolunteer"></app-volunteer>
+  <app-ngo-dashboard *ngIf="!isVolunteer"></app-ngo-dashboard>
+</ng-container>
+
+<ng-template #loadingTpl>
+  <div class="loading">Loading dashboard...</div>
+</ng-template>
