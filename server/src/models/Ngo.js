@@ -45,28 +45,6 @@ const ngoSchema = new mongoose.Schema(
 
     // --- NEW: (ii) Team Management ---
     team: [teamMemberSchema],
-
-    // --- NEW: (iii) Notifications ---
-    notifications: {
-      emailNotifications: {
-        newVolunteerApplications: { type: Boolean, default: true },
-        applicationStatusUpdates: { type: Boolean, default: true },
-        newMessagesFromVolunteers: { type: Boolean, default: true },
-        opportunitiesFullyStaffed: { type: Boolean, default: false },
-        weeklySummaryReports: { type: Boolean, default: true },
-        systemMaintenanceUpdates: { type: Boolean, default: true }
-      },
-      communicationPreferences: {
-        dailyEmails: { type: Boolean, default: true },
-        smsNotificationsForUrgent: { type: Boolean, default: false }
-      }
-    },
-
-    // --- NEW: (iv) Security ---
-    security: {
-      twoFactorAuthEnabled: { type: Boolean, default: false },
-      lastPasswordChange: { type: Date, default: Date.now }
-    }
   },
   { timestamps: true }
 );

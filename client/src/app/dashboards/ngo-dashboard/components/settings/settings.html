@@ -25,12 +25,6 @@
       Team Management
     </button>
     <button
-      [class.active]="activeTab === 'notifications'"
-      (click)="selectTab('notifications')"
-    >
-      Notifications
-    </button>
-    <button
       [class.active]="activeTab === 'security'"
       (click)="selectTab('security')"
     >
@@ -242,116 +236,6 @@
     </div>
   </div>
 
-  <div *ngIf="activeTab === 'notifications'">
-    <form [formGroup]="notificationsForm" (ngSubmit)="saveNotifications()">
-      <div class="settings-card" formGroupName="emailNotifications">
-        <h3>Email Notifications</h3>
-        <ul class="notification-list">
-          <li>
-            <span>New volunteer applications</span>
-            <label class="switch">
-              <input type="checkbox" formControlName="newVolunteerApplications" />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span>Application status updates</span>
-            <label class="switch">
-              <input
-                type="checkbox"
-                formControlName="applicationStatusUpdates"
-              />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span>New messages from volunteers</span>
-            <label class="switch">
-              <input
-                type="checkbox"
-                formControlName="newMessagesFromVolunteers"
-              />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span>When opportunities are fully staffed</span>
-            <label class="switch">
-              <input
-                type="checkbox"
-                formControlName="opportunitiesFullyStaffed"
-              />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span>Weekly summary reports</span>
-            <label class="switch">
-              <input type="checkbox" formControlName="weeklySummaryReports" />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span>System maintenance updates</span>
-            <label class="switch">
-              <input
-                type="checkbox"
-                formControlName="systemMaintenanceUpdates"
-              />
-              <span class="slider"></span>
-            </label>
-          </li>
-        </ul>
-      </div>
-
-      <div class="settings-card" formGroupName="communicationPreferences">
-        <h3>Communication Preferences</h3>
-        <ul class="notification-list">
-          <li>
-            <span
-              >Send daily digest emails
-              <small>Receive a summary of daily activities</small></span
-            >
-            <label class="switch">
-              <input type="checkbox" formControlName="dailyEmails" />
-              <span class="slider"></span>
-            </label>
-          </li>
-          <li>
-            <span
-              >SMS notifications for urgent matters
-              <small>Get text messages for critical updates</small></span
-            >
-            <label class="switch">
-              <input
-                type="checkbox"
-                formControlName="smsNotificationsForUrgent"
-              />
-              <span class="slider"></span>
-            </label>
-          </li>
-        </ul>
-      </div>
-
-      <div class="form-actions">
-        <div
-          *ngIf="notificationMessage"
-          class="message"
-          [class.error]="notificationMessage.startsWith('Error:')"
-        >
-          {{ notificationMessage }}
-        </div>
-        <button
-          type="submit"
-          class="btn btn-primary"
-          [disabled]="notificationsForm.pristine"
-        >
-          <i class="fas fa-save"></i> Save Changes
-        </button>
-      </div>
-    </form>
-  </div>
-
   <div *ngIf="activeTab === 'security'">
     <div class="settings-card">
       <h3>Password & Authentication</h3>
@@ -396,36 +280,7 @@
     </div>
 
     <div class="settings-card">
-      <h3>Two-Factor Authentication</h3>
-      <ul class="notification-list">
-        <li>
-          <span
-            >Enable Two-Factor Authentication
-            <small>Add an extra layer of security to your account</small></span
-          >
-          <label class="switch">
-            <input
-              type="checkbox"
-              (change)="onToggle2FA($event)"
-              [checked]="is2FAEnabled"
-            />
-            <span class="slider"></span>
-          </label>
-        </li>
-      </ul>
-    </div>
-
-    <div class="settings-card">
       <h3>Account Actions</h3>
-      <div class="action-item">
-        <div>
-          <strong>Export Data</strong>
-          <p>Download all your organization data</p>
-        </div>
-        <button class="btn btn-secondary" disabled>
-          <i class="fas fa-download"></i> Export Data
-        </button>
-      </div>
 
       <div class="action-item danger-zone">
         <div>

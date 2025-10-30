@@ -1,0 +1,76 @@
+.toast-container {
+  /* Fixes the toast to the top-right corner of the viewport */
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  /* Ensure it's above all other application content */
+  z-index: 10000; 
+  /* Ensures toasts stack correctly from top to bottom */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.custom-toast {
+  padding: 15px 20px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  opacity: 0.98;
+  min-width: 250px;
+  max-width: 90vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+  transform: translateX(0);
+}
+
+/* Type-based coloring */
+.success { 
+    background-color: #10b981; /* Green */
+} 
+.error { 
+    background-color: #ef4444; /* Red */
+}    
+.warning { 
+    background-color: #f59e0b; /* Amber/Yellow */
+    color: #333; /* Dark text for contrast */
+}  
+.info { 
+    background-color: #3b82f6; /* Blue */
+}     
+
+.custom-toast button {
+    background: none;
+    border: none;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-left: 10px;
+    opacity: 0.8;
+}
+
+.warning button {
+    color: #333; /* Dark close button for warning */
+}
+
+.custom-toast button:hover {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .toast-container {
+    /* Center the container at the top for mobile */
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+  .custom-toast {
+    min-width: 90vw;
+    margin-right: 0;
+  }
+}

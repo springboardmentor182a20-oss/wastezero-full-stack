@@ -2,8 +2,6 @@
 
 import express from "express";
 import {
-  getVolunteerSettings,
-  updateVolunteerSettings,
   getVolunteerProfile, // <-- IMPORTED
   updateVolunteerProfileInfo, // <-- IMPORTED
   updateVolunteerPreferences, // <-- IMPORTED
@@ -13,14 +11,6 @@ import { authMiddleware } from "../middlewares/authMiddleware.js"; // Authentica
 import { upload } from "../middlewares/fileUpload.js"; // <-- IMPORTED
 
 const router = express.Router();
-
-// @route   /api/volunteer/settings
-router
-  .route("/settings")
-  .get(authMiddleware, getVolunteerSettings) // Get settings for logged-in volunteer
-  .put(authMiddleware, updateVolunteerSettings); // Update settings for logged-in volunteer
-
-// --- NEW ROUTES ---
 
 // @route   /api/volunteer/profile
 router

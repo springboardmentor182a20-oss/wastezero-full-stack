@@ -83,22 +83,6 @@
   color: var(--color-primary);
 }
 
-/* Notifications Icon */
-.notifications-container {
-  position: relative; /* Positioning context for the dropdown */
-}
-
-.notification-dot {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 8px;
-  height: 8px;
-  background-color: var(--color-danger);
-  border-radius: 50%;
-  border: 1.5px solid var(--color-bg-primary);
-}
-
 /* Profile Avatar */
 .profile-menu-container {
   position: relative;

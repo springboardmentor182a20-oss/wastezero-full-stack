@@ -3,42 +3,6 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-// --- SERVICE INTERFACES ---
-
-/**
- * Defines the structure for a volunteer's detailed settings configuration,
- * covering UI preferences, notification channels, and privacy controls.
- */
-export interface VolunteerSettings {
-  appearance: {
-    darkMode: boolean;
-    compactMode: boolean;
-    displaySize: 'small' | 'medium' | 'large';
-  };
-  notifications: {
-    channels: {
-      email: boolean;
-      push: boolean;
-      sms: boolean;
-    };
-    preferences: {
-      applicationUpdates: boolean;
-      newOpportunities: boolean;
-      weeklyDigest: boolean;
-    };
-  };
-  privacy: {
-    profileVisibility: 'public' | 'organizations' | 'private';
-    showEmail: boolean;
-    showPhone: boolean;
-    allowMessages: boolean;
-  };
-  language: {
-    language: string;
-    timezone: string;
-    dateFormat: string;
-  };
-}
 
 /**
  * Defines the editable, non-core personal information fields for a volunteer's profile.
@@ -124,26 +88,6 @@ export class VolunteerService {
    */
   constructor(private http: HttpClient) {}
 
-  /**
-   * Retrieves the full set of volunteer settings (appearance, notifications, privacy, language).
-   * @returns An Observable that emits the VolunteerSettings object.
-   */
-  getSettings(): Observable<VolunteerSettings> {
-    return this.http.get<VolunteerSettings>(`${this.apiUrl}/settings`);
-  }
-
-  /**
-   * Updates a subset of the volunteer settings.
-   * @param settings A partial object containing the settings fields to update.
-   * @returns An Observable that emits the updated VolunteerSettings object.
-   */
-  updateSettings(settings: Partial<VolunteerSettings>): Observable<VolunteerSettings> {
-    return this.http.put<VolunteerSettings>(`${this.apiUrl}/settings`, {
-      settings,
-    });
-  }
-
-  // --- Profile Management Methods ---
 
   /**
    * Retrieves the full profile data for the currently logged-in volunteer.

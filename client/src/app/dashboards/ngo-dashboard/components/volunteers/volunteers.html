@@ -274,8 +274,8 @@
           <ng-template #noSkills><p>No skills listed.</p></ng-template>
         </div>
         <div class="details-section details-span-2">
-          <h4>Bio / Motivation</h4>
-          <p class="motivation-text">{{ selectedApplication.volunteerInfoSnapshot.bio || selectedApplication.applicationDetails.motivation || 'The volunteer has not provided a detailed bio or motivation.' }}</p>
+          <h4>Bio</h4>
+          <p class="motivation-text">{{ selectedApplication.volunteerInfoSnapshot.bio|| 'The volunteer has not provided a detailed bio or motivation.' }}</p>
         </div>
       </div>
     </div>

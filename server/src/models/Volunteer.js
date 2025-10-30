@@ -60,46 +60,6 @@ const volunteerSchema = new mongoose.Schema(
       },
     },
 
-    // --- Settings ---
-    settings: {
-      appearance: {
-        darkMode: { type: Boolean, default: false },
-        compactMode: { type: Boolean, default: false },
-        displaySize: {
-          type: String,
-          enum: ["small", "medium", "large"],
-          default: "medium",
-        },
-      },
-      notifications: {
-        channels: {
-          email: { type: Boolean, default: true },
-          push: { type: Boolean, default: true },
-          sms: { type: Boolean, default: false },
-        },
-        preferences: {
-          applicationUpdates: { type: Boolean, default: true },
-          newOpportunities: { type: Boolean, default: true },
-          weeklyDigest: { type: Boolean, default: false },
-        },
-      },
-      privacy: {
-        profileVisibility: {
-          type: String,
-          enum: ["public", "organizations", "private"],
-          default: "public",
-        },
-        showEmail: { type: Boolean, default: false },
-        showPhone: { type: Boolean, default: false },
-        allowMessages: { type: Boolean, default: true },
-      },
-      language: {
-        language: { type: String, default: "en" },
-        timezone: { type: String, default: "UTC" },
-        dateFormat: { type: String, default: "MM/DD/YYYY" },
-      },
-    },
-
     // --- UPDATED: Track saved opportunities ---
     // This now matches your target output schema (array of objects)
     savedOpportunities: [

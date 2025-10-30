@@ -19,6 +19,7 @@ import {
   updateVolunteerSettings,
   changePassword,
   deleteAccount,
+  forgotPassword, resetPassword,
 } from "../controllers/auth.controller.js";
 import verifyCaptcha from "../middlewares/verifyCaptcha.js";
 import { authMiddleware } from "../middlewares/authMiddleware.js";
@@ -30,6 +31,8 @@ router.post("/signup-ngo", signupNgo);
 router.post("/login", verifyCaptcha, login);
 router.post("/verify-code", verifyCode);
 router.post("/resend-code", resendCode);
+router.post("/forgot-password", forgotPassword);
+router.post("/reset-password", resetPassword);
 
 /* ---------- Get current volunteer profile ---------- */
 router.get("/profile", authMiddleware, getVolunteerProfile);

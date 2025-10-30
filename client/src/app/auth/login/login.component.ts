@@ -43,6 +43,37 @@ export function emailOrUsernameValidator(
   return { emailOrUsername: true };
 }
 
+/**
+ * Helper function to dynamically load the reCAPTCHA script.
+ * It uses the 'render=explicit' parameter, meaning we must call grecaptcha.render() ourselves.
+ * @param callback The function to execute once the script is loaded and ready.
+ */
+function loadRecaptchaScript(callback: () => void): void {
+  // Check if the script is already loaded
+  if ((window as any).grecaptcha) {
+    callback();
+    return;
+  }
+  
+  // Check if the script tag is already in the DOM
+  const scriptId = 'recaptcha-script';
+  if (document.getElementById(scriptId)) {
+    // If tag exists, re-attach the load listener
+    document.getElementById(scriptId)?.addEventListener('load', callback);
+    return;
+  }
+
+  // Inject the script tag into the head
+  const script = document.createElement('script');
+  script.id = scriptId;
+  // Note: onload=onloadCallback tells the Google script which global function to call when ready
+  script.src = `https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit`;
+  script.async = true;
+  script.defer = true;
+  script.onload = callback; // Although the script itself calls onloadCallback, this is a fallback for robust loading
+  document.head.appendChild(script);
+}
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -54,10 +85,19 @@ export function emailOrUsernameValidator(
 })
 export class LoginComponent implements OnInit, OnDestroy {
   // --- Dependency Injection ---
-  // Using the modern `inject()` function for DI
   private fb = inject(FormBuilder);
   private auth = inject(AuthService);
   private router = inject(Router);
+
+  // --- reCAPTCHA Configuration ---
+  // 🚨 IMPORTANT: Replace with your actual Google reCAPTCHA site key
+  private recaptchaSiteKey = '6LfujtQrAAAAALNm6muQFhOGoXKBCseX_wsx2Gyi'; 
+  // The ID of the HTML element where the reCAPTCHA widget will be rendered
+  private recaptchaContainerId = 'recaptcha-login-container';
+  // Stores the ID of the rendered widget for programmatic reset
+  private recaptchaWidgetId: number | null = null;
+  // Global callback for when the reCAPTCHA script has loaded
+  private _onloadCallback: (() => void) | null = null;
 
   // --- Form Definition ---
   loginForm = this.fb.group({
@@ -74,8 +114,33 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   // --- Subscriptions & Handlers ---
   private sub: Subscription | null = null;
-  // Holds a reference to the event handler for proper cleanup in ngOnDestroy
-  private _recaptchaHandler: ((e: any) => void) | null = null;
+  // The global handler is no longer needed as the widget's 'callback' property
+  // directly sets the token via the `onCaptchaResolved` function defined below.
+  private _recaptchaHandler: ((e: any) => void) | null = null; // Kept for consistency if original code needs it
+
+  /**
+   * Defines the explicit reCAPTCHA widget rendering logic.
+   */
+  private renderRecaptcha(): void {
+    if ((window as any).grecaptcha && this.recaptchaWidgetId === null) {
+        try {
+            // Explicitly render the reCAPTCHA widget into the container element
+            this.recaptchaWidgetId = (window as any).grecaptcha.render(
+                this.recaptchaContainerId,
+                {
+                    'sitekey': this.recaptchaSiteKey,
+                    // Define a callback function to run when the user completes the reCAPTCHA
+                    'callback': (token: string) => {
+                        this.loginForm.patchValue({ token });
+                    },
+                    'theme': 'light' // Customize theme if needed
+                }
+            );
+        } catch (e) {
+            console.error('reCAPTCHA rendering failed:', e);
+        }
+    }
+  }
 
   ngOnInit(): void {
     // --- Populate "Remember Me" ---
@@ -85,46 +150,43 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
 
     // --- reCAPTCHA Handling ---
-    // This bridges the global reCAPTCHA callback (from the HTML)
-    // to an Angular-friendly CustomEvent.
-    (window as any).onCaptchaResolved = (token: string) => {
-      // Dispatch a custom event with the token
-      const event = new CustomEvent<string>('recaptchaResolved', {
-        detail: token,
-      });
-      window.dispatchEvent(event);
+    
+    // 1. Define the global onload callback that the script uses to know when to render.
+    // This function will be called by the external Google script when it's fully loaded.
+    const onloadHandler = () => {
+      this.renderRecaptcha();
     };
+    (window as any).onloadCallback = onloadHandler;
+    this._onloadCallback = onloadHandler;
 
-    // This is the component's listener for the custom event defined above.
-    const handler = (e: CustomEvent<string>) => {
-      const token = e.detail;
-      if (token) {
-        // Set the token value in our reactive form
-        this.loginForm.patchValue({ token });
-      }
-    };
+    // 2. Load the reCAPTCHA script dynamically.
+    loadRecaptchaScript((window as any).onloadCallback);
 
-    // Attach the event listener and save the reference for cleanup
-    window.addEventListener('recaptchaResolved', handler as EventListener);
-    this._recaptchaHandler = handler as (e: any) => void;
+    // Note: The previous mechanism using CustomEvents and _recaptchaHandler is now obsolete
+    // because the widget's 'callback' property handles token setting directly.
   }
 
   ngOnDestroy(): void {
     // --- Cleanup ---
-    // 1. Remove the event listener to prevent memory leaks
+    // 1. Clean up the global onload callback function
+    if ((window as any).onloadCallback) {
+        (window as any).onloadCallback = null;
+    }
+
+    // 2. Clean up the old global onCaptchaResolved if it was used elsewhere
+    if ((window as any).onCaptchaResolved) {
+      (window as any).onCaptchaResolved = null;
+    }
+
+    // 3. Clean up the old CustomEvent listener (if it exists)
     if (this._recaptchaHandler) {
       window.removeEventListener(
         'recaptchaResolved',
         this._recaptchaHandler as EventListener
       );
     }
-
-    // 2. Clean up the global callback function
-    if ((window as any).onCaptchaResolved) {
-      (window as any).onCaptchaResolved = null;
-    }
-
-    // 3. Unsubscribe from any active auth service subscriptions
+    
+    // 4. Unsubscribe from any active auth service subscriptions
     this.sub?.unsubscribe();
   }
 
@@ -158,7 +220,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     const safePassword = (password ?? '').toString();
 
     this.sub = this.auth
-      .login({ email: safeEmail, password: safePassword, token })
+      .login({ email: safeEmail, password: safePassword, token: token ?? '' }) // Ensure token is passed
       .subscribe({
         next: (res: any) => {
           this.loading = false;
@@ -194,11 +256,10 @@ export class LoginComponent implements OnInit, OnDestroy {
             err?.error?.message ?? 'Invalid email or password.';
 
           // --- Reset reCAPTCHA ---
-          // Reset the reCAPTCHA widget on failed login (e.g., wrong password)
-          // so the user can try again.
-          if (window && (window as any).grecaptcha?.reset) {
+          // Use the widget ID to reset the widget programmatically on failed login.
+          if (this.recaptchaWidgetId !== null && (window as any).grecaptcha?.reset) {
             try {
-              (window as any).grecaptcha.reset();
+              (window as any).grecaptcha.reset(this.recaptchaWidgetId);
               this.loginForm.patchValue({ token: '' }); // Clear token from form
             } catch {
               /* ignore reset errors if widget isn't ready */
@@ -209,9 +270,6 @@ export class LoginComponent implements OnInit, OnDestroy {
   }
 
   // --- Navigation Helpers ---
-  // These methods use the Router service for navigation,
-  // which is preferred over `href` for a Single Page Application (SPA).
-
   goToForgotPassword(): void {
     this.router.navigate(['/forgot-password']);
   }

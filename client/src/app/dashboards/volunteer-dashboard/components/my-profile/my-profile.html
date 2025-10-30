@@ -16,16 +16,6 @@
       Profile Information
     </button>
     <button
-      id="stats-tab"
-      role="tab"
-      [attr.aria-selected]="activeTab === 'stats'"
-      [attr.aria-controls]="'stats-panel'"
-      [class.active]="activeTab === 'stats'"
-      (click)="selectTab('stats')"
-    >
-      Stats & Achievements
-    </button>
-    <button
       id="preferences-tab"
       role="tab"
       [attr.aria-selected]="activeTab === 'preferences'"
@@ -34,16 +24,6 @@
       (click)="selectTab('preferences')"
     >
       Preferences
-    </button>
-    <button
-      id="help-tab"
-      role="tab"
-      [attr.aria-selected]="activeTab === 'help'"
-      [attr.aria-controls]="'help-panel'"
-      [class.active]="activeTab === 'help'"
-      (click)="selectTab('help')"
-    >
-      Help & Support
     </button>
   </div>
 
@@ -98,8 +78,6 @@
             <h2>{{ user.name }}</h2>
             <p>{{ user.email }}</p>
             <div class="tags">
-              <span class="tag active">Active Volunteer</span>
-              <span class="tag verified">Verified</span>
             </div>
           </div>
         </div>
@@ -245,17 +223,6 @@
     </div>
 
     <div
-      *ngIf="activeTab === 'stats'"
-      class="tab-pane coming-soon"
-      id="stats-panel"
-      role="tabpanel"
-      aria-labelledby="stats-tab"
-    >
-      <h2>Coming Soon</h2>
-      <p>This feature is under construction.</p>
-    </div>
-
-    <div
       *ngIf="activeTab === 'preferences'"
       class="tab-pane"
       id="preferences-panel"
@@ -308,17 +275,6 @@
           </div>
         </div>
       </form>
-    </div>
-
-    <div
-      *ngIf="activeTab === 'help'"
-      class="tab-pane coming-soon"
-      id="help-panel"
-      role="tabpanel"
-      aria-labelledby="help-tab"
-    >
-      <h2>Coming Soon</h2>
-      <p>This feature is under construction.</p>
     </div>
   </div>
 </div>

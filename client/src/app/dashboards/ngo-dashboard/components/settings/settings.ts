@@ -21,20 +21,6 @@ interface TeamMember {
   status: 'active' | 'inactive';
 }
 
-interface Notifications {
-  emailNotifications: {
-    newVolunteerApplications: boolean;
-    applicationStatusUpdates: boolean;
-    newMessagesFromVolunteers: boolean;
-    opportunitiesFullyStaffed: boolean;
-    weeklySummaryReports: boolean;
-    systemMaintenanceUpdates: boolean;
-  };
-  communicationPreferences: {
-    dailyEmails: boolean;
-    smsNotificationsForUrgent: boolean;
-  };
-}
 
 @Component({
   selector: 'app-settings',
@@ -49,7 +35,6 @@ export class Settings implements OnInit {
 
   // --- Forms ---
   profileForm: FormGroup;
-  notificationsForm: FormGroup;
   passwordForm: FormGroup;
   addMemberForm: FormGroup;
   editMemberForm: FormGroup;
@@ -88,10 +73,6 @@ export class Settings implements OnInit {
   logoPreview: string | ArrayBuffer | null = null;
   bannerPreview: string | ArrayBuffer | null = null;
 
-  // --- Security State ---
-  /** Tracks the current state of the 2FA toggle. */
-  is2FAEnabled: boolean = false;
-
   constructor(
     private fb: FormBuilder,
     private ngoService: NgoService,
@@ -109,21 +90,6 @@ export class Settings implements OnInit {
       address: [''],
     });
 
-    // Notifications Form
-    this.notificationsForm = this.fb.group({
-      emailNotifications: this.fb.group({
-        newVolunteerApplications: [true],
-        applicationStatusUpdates: [true],
-        newMessagesFromVolunteers: [true],
-        opportunitiesFullyStaffed: [false],
-        weeklySummaryReports: [true],
-        systemMaintenanceUpdates: [true],
-      }),
-      communicationPreferences: this.fb.group({
-        dailyEmails: [true],
-        smsNotificationsForUrgent: [false],
-      }),
-    });
 
     // Security Forms
     this.passwordForm = this.fb.group(
@@ -185,11 +151,7 @@ export class Settings implements OnInit {
         // (ii) Load Team
         this.teamMembers = data.team;
 
-        // (iii) Patch Notifications Form
-        this.notificationsForm.patchValue(data.notifications);
 
-        // (iv) Patch Security (2FA toggle)
-        this.is2FAEnabled = data.security.twoFactorEnabled;
       },
       error: (err) => {
         console.error('Failed to load settings', err);
@@ -462,27 +424,8 @@ export class Settings implements OnInit {
     });
   }
 
-  // --- (iii) Notifications Logic ---
 
-  /** Saves the updated notification preferences. */
-  saveNotifications() {
-    this.notificationMessage = 'Saving...';
-    this.ngoService.updateNotifications(this.notificationsForm.value).subscribe({
-      next: (res) => {
-        this.notificationMessage = 'Notification settings saved!';
-        this.notificationsForm.patchValue(res.notifications);
-        this.notificationsForm.markAsPristine(); // Mark as not dirty
-        setTimeout(() => (this.notificationMessage = ''), 3000);
-      },
-      error: (err) => {
-        this.notificationMessage = `Error: ${
-          err.error.message || 'Could not save settings.'
-        }`;
-      },
-    });
-  }
 
-  // --- (iv) Security Logic ---
 
   /** Handles the submission of the change password form. */
   onChangePassword() {
@@ -509,26 +452,6 @@ export class Settings implements OnInit {
         this.securityMessage = `Error: ${
           err.error.message || 'Could not update password.'
         }`;
-      },
-    });
-  }
-
-  /**
-   * Toggles the 2FA status for the account.
-   * @param event The checkbox change event.
-   */
-  onToggle2FA(event: Event) {
-    const isEnabled = (event.target as HTMLInputElement).checked;
-    this.ngoService.updateTwoFactor(isEnabled).subscribe({
-      next: (res) => {
-        this.is2FAEnabled = isEnabled; // Update state on success
-        this.securityMessage = res.message;
-        setTimeout(() => (this.securityMessage = ''), 3000);
-      },
-      error: (err) => {
-        this.securityMessage = `Error: ${err.error.message}`;
-        // Revert the checkbox state on failure
-        (event.target as HTMLInputElement).checked = !isEnabled;
       },
     });
   }

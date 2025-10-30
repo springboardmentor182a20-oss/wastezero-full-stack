@@ -1,0 +1,10 @@
+<div class="toast-container">
+  <!-- Loop through all currently active toasts -->
+  <div *ngFor="let toast of activeToasts; let i = index" 
+       class="custom-toast" 
+       [ngClass]="toast.type">
+    <span>{{ toast.message }}</span>
+    <!-- Button to manually dismiss the toast -->
+    <button (click)="removeToast(i)">×</button>
+  </div>
+</div>

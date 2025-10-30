@@ -184,26 +184,7 @@ export const removeTeamMember = async (req, res) => {
   }
 };
 
-// --- (iii) Notifications ---
-export const updateNotifications = async (req, res) => {
-  try {
-    const ngo = await getNgo(req);
 
-    // req.body should be the full 'notifications' object
-    ngo.notifications = req.body;
-    await ngo.save();
-
-    res.json({
-      message: 'Notification settings updated',
-      notifications: ngo.notifications,
-    });
-  } catch (error) {
-    console.error('Update Notifications error:', error.message);
-    res
-      .status(error.message === 'Not authorized' ? 403 : 500)
-      .json({ message: error.message || 'Server error' });
-  }
-};
 
 // --- (iv) Security ---
 export const changePassword = async (req, res) => {
@@ -240,22 +221,6 @@ export const changePassword = async (req, res) => {
   }
 };
 
-export const updateTwoFactor = async (req, res) => {
-  const { enable } = req.body; // Expecting { "enable": true } or { "enable": false }
-  try {
-    const ngo = await getNgo(req);
-    ngo.security.twoFactorAuthEnabled = enable;
-    await ngo.save();
-    res.json({
-      message: `Two-Factor Authentication ${enable ? 'enabled' : 'disabled'}`,
-    });
-  } catch (error) {
-    console.error('Update 2FA error:', error.message);
-    res
-      .status(error.message === 'Not authorized' ? 403 : 500)
-      .json({ message: error.message || 'Server error' });
-  }
-};
 
 export const deleteOrganizationAccount = async (req, res) => {
   try {

@@ -7,6 +7,8 @@
   position: relative;
   /* Use a professional, slightly muted background for a clean look */
   background: url("/assets/images/sign in/Sign in_background.png") center/cover no-repeat;
+  /* Added: Fallback background color */
+  background-color: #f4f6f9; 
 }
 
 .container::before {
@@ -90,18 +92,31 @@ strong {
   color: #1f2937;
 }
 
-/* === Verification input === */
+/* === Verification input FIX APPLIED HERE === */
 .code-input {
-  width: 100%;
+  /* width: 100%; - Removed to prevent overflow with letter-spacing */
+  max-width: 100%; /* Ensures it doesn't exceed parent width */
+  box-sizing: border-box; /* Important: Border and padding included in element's total width/height */
   text-align: center;
   font-size: 1.5rem; /* Larger font for clear digits */
-  padding: 1rem;
+  padding: 1rem 0.5rem; /* Adjusted padding */
   margin-bottom: 1.2rem;
   border: 2px solid #e5e7eb; /* Thicker, softer border */
   border-radius: 0.5rem;
-  letter-spacing: 0.5em; /* Increased spacing for better visibility */
+  /* Adjusted letter-spacing to prevent overflow on some screens */
+  letter-spacing: 0.4em; 
   font-weight: 600;
   transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Add a selector for the form to manage the input's width more flexibly */
+form {
+  display: block; /* Ensures form is block-level */
+}
+
+.code-input {
+  /* Added specific width inside the form for reliable sizing */
+  width: 100%;
 }
 
 .code-input:focus {
@@ -200,7 +215,8 @@ button:disabled {
 .tips ul {
   margin: 0;
   padding-left: 1.2rem;
-  list-style-type: '👉 '; /* Custom bullet point for a modern look */
+  /* Changed custom bullet to a more cross-browser compatible unicode character */
+  list-style-type: '✉️ '; 
 }
 
 .tips li {
@@ -248,8 +264,8 @@ button:disabled {
 
   .code-input {
     font-size: 1.3rem;
-    padding: 0.8rem;
-    letter-spacing: 0.4em;
+    padding: 0.8rem 0.4rem; /* Adjusted padding */
+    letter-spacing: 0.35em; /* Adjusted letter spacing */
   }
 
   button {

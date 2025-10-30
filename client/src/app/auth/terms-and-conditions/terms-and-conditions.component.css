@@ -1,75 +1,75 @@
-/* * Terms and Conditions Component Styles
- * These styles ensure a professional, responsive "Coming Soon" screen.
- * Colors are chosen for a clean, corporate aesthetic.
- */
-
-/* 1. Full Page Container Styling */
+/* Styling for the main container */
 .terms-container {
-  /* Fills the viewport and uses a light, professional background color */
-  min-height: 100vh;
-  width: 100%;
-  background-color: #f4f6f9;
-  
-  /* Flexbox is used to perfectly center the card on the screen */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  
-  /* Ensures padding is included in the element's total width and height */
-  padding: 20px;
-  box-sizing: border-box;
-}
-
-/* 2. Coming Soon Card/Box Styling */
-.coming-soon-card {
-  max-width: 600px;
-  width: 100%;
-  padding: 40px;
-  text-align: center;
-  
-  /* Clean white card background with a subtle, soft shadow for depth */
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); 
-  
-  transition: all 0.3s ease-in-out;
-}
-
-/* 3. Title Styling */
-.coming-soon-title {
-  /* Large, impactful font size for desktop viewing */
-  font-size: 2.5rem; 
-  font-weight: 700;
-  /* Deep blue color for a professional, trustworthy appearance */
-  color: #1a237e; 
-  margin-bottom: 15px;
-  letter-spacing: 0.5px;
-  /* Fallback font stack */
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #ffffff; /* White background */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
   font-family: Arial, sans-serif;
-}
-
-/* 4. Message Styling */
-.coming-soon-message {
-  font-size: 1.2rem;
   line-height: 1.6;
-  /* Dark gray color for high readability */
-  color: #546e7a;
-  margin-top: 0;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
 }
 
-/* 5. Mobile Responsiveness (Max width of 640px) */
-@media (max-width: 640px) {
-  .coming-soon-card {
-    padding: 30px 20px; /* Reduces padding for smaller screens */
-    border-radius: 8px; /* Slightly smaller border radius */
-  }
+/* Header styling */
+.terms-header h1 {
+  color: #0056b3; /* A professional blue color */
+  border-bottom: 2px solid #eeeeee;
+  padding-bottom: 10px;
+  margin-bottom: 5px;
+  font-size: 2em;
+}
 
-  .coming-soon-title {
-    font-size: 1.8rem; /* Adjusts title size for mobile screens */
-  }
+.terms-header p {
+  color: #666;
+  font-style: italic;
+  margin-bottom: 30px;
+}
 
-  .coming-soon-message {
-    font-size: 1rem; /* Adjusts message size for mobile readability */
-  }
+/* Section styling */
+.terms-content section {
+  margin-bottom: 25px;
+}
+
+.terms-content h2 {
+  color: #007bff; /* Primary blue */
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.5em;
+}
+
+.terms-content h3 {
+  color: #333;
+  margin-top: 15px;
+  margin-bottom: 8px;
+  font-size: 1.2em;
+}
+
+/* Paragraph, list, and anchor styling */
+.terms-content p, .terms-content li {
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+.terms-content ul, .terms-content ol {
+  padding-left: 20px;
+  margin-top: 5px;
+}
+
+.disclaimer-note {
+  font-weight: bold;
+  color: #cc0000; /* Red for strong emphasis on risk/disclaimer */
+  padding: 10px;
+  border: 1px solid #ffdddd;
+  background-color: #fffafa;
+  border-radius: 4px;
+}
+
+.terms-content a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.terms-content a:hover {
+  text-decoration: underline;
 }

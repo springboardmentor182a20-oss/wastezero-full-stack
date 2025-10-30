@@ -13,14 +13,9 @@ import { Overview } from './dashboards/ngo-dashboard/components/overview/overvie
 import { Volunteers } from './dashboards/ngo-dashboard/components/volunteers/volunteers';
 import { ExploreOpportunities } from './dashboards/volunteer-dashboard/components/explore-opportunities/explore-opportunities';
 import { NgoMessagesComponent } from './dashboards/ngo-dashboard/components/messages/messages';
-import { Reports } from './dashboards/ngo-dashboard/components/reports/reports';
 import { Settings } from './dashboards/ngo-dashboard/components/settings/settings';
-
-// --- ADD IMPORTS for your new routes ---
 import { MyProfile } from './dashboards/volunteer-dashboard/components/my-profile/my-profile';
-import { ViewCertificates } from './dashboards/volunteer-dashboard/components/view-certificates/view-certificates';
-import { HelpSupport } from './dashboards/volunteer-dashboard/components/help-support/help-support';
-
+import { ResetPasswordComponent } from './auth/reset-password/reset-password.component';
 /**
  * Defines the main routing configuration for the entire application.
  * The Routes array maps URL paths to components, including nested routes for dashboards.
@@ -31,6 +26,7 @@ export const routes: Routes = [
   { path: 'signup-volunteer', component: SignupVolunteerComponent, title: 'Volunteer Signup' },
   { path: 'signup-ngo', component: SignupNgoComponent, title: 'NGO Signup' },
   { path: 'forgot-password', component: ForgotPasswordComponent, title: 'Forgot Password' },
+    { path: 'reset-password/:token', component: ResetPasswordComponent, title: 'Reset Password' },
   { path: 'terms-and-conditions', component: TermsAndConditionsComponent, title: 'Terms & Conditions' },
   { path: 'verify-email', component: VerifyEmailComponent, title: 'Verify Email' },
   { path: 'email-verified', component: EmailVerifiedComponent, title: 'Email Verified' },
@@ -53,7 +49,6 @@ export const routes: Routes = [
       { path: 'overview', component: Overview, title: 'Overview' },
       { path: 'volunteers', component: Volunteers, title: 'Volunteer List' },
       { path: 'messages', component: NgoMessagesComponent, title: 'Messages' },
-      { path: 'reports', component: Reports, title: 'Reports' },
       { path: 'settings', component: Settings, title: 'Settings' },
     ],
   },
@@ -94,11 +89,9 @@ export const routes: Routes = [
       
       // --- ADDED your new child routes (Eagerly loaded) ---
       { path: 'profile', component: MyProfile, title: 'My Profile' },
-      { path: 'certificates', component: ViewCertificates, title: 'My Certificates' },
-      { path: 'help-support', component: HelpSupport, title: 'Help & Support' },
     ],
   },
 
   // --- Fallback Route (Recommended) ---
-  // { path: '**', redirectTo: 'login' }, 
+   { path: '**', redirectTo: 'login' }, 
 ];

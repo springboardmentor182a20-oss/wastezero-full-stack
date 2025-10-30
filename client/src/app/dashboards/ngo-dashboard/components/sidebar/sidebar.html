@@ -19,14 +19,6 @@
     </button>
 
     <button 
-      class="btn btn-secondary" 
-      (click)="onNotificationsClick()" 
-      aria-label="View notifications">
-      <span class="icon" aria-hidden="true">🔔</span>
-      <span class="btn-text">Notifications</span>
-    </button>
-
-    <button 
       class="btn btn-icon btn-settings-mobile" 
       (click)="navigateToSettings()" 
       aria-label="Go to Settings">
@@ -51,10 +43,6 @@
       <li routerLink="/ngo/messages" routerLinkActive="active" tabindex="0" aria-label="Go to Messages">
         <span class="nav-icon" aria-hidden="true">💬</span>
         <span class="nav-text">Messages</span>
-      </li>
-      <li routerLink="/ngo/reports" routerLinkActive="active" tabindex="0" aria-label="Go to Reports">
-        <span class="nav-icon" aria-hidden="true">📊</span>
-        <span class="nav-text">Reports</span>
       </li>
       <li class="nav-item-settings" routerLink="/ngo/settings" routerLinkActive="active" tabindex="0" aria-label="Go to Settings">
         <span class="nav-icon" aria-hidden="true">⚙️</span>

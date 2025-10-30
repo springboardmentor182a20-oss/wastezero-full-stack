@@ -5,14 +5,12 @@ import { AuthService } from '../../../../services/auth.service';
 import { UiService } from '../../../../services/ui.service';
 import { Subject } from 'rxjs';
 import { takeUntil } from 'rxjs/operators';
-import { Notifications } from '../notifications/notifications';
 
 @Component({
   selector: 'app-top-bar',
   standalone: true,
   imports: [
     CommonModule,
-    Notifications, // Import the standalone notifications component
   ],
   templateUrl: './topbar.html',
   styleUrls: ['./topbar.css'],

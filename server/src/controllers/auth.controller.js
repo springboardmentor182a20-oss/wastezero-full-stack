@@ -7,7 +7,7 @@ import Ngo from "../models/Ngo.js";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
 import nodemailer from "nodemailer";
-import mongoose from "mongoose"; // <-- ✅ ADDED for checking oppId
+import mongoose from "mongoose";
 
 /* --- Helper functions (generateToken, generateCode, transporter, sendVerificationEmail) --- */
 const generateToken = (id, role) => {
@@ -23,17 +23,38 @@ const transporter = nodemailer.createTransport({
     pass: process.env.EMAIL_PASS,
   },
 });
+
+// Helper for initial email verification
 const sendVerificationEmail = async (email, code) => {
   await transporter.sendMail({
     from: `"SkillBridge" <${process.env.EMAIL_USER}>`,
     to: email,
     subject: "Verify your email - SkillBridge",
-    text: `Your verification code is: ${code}. It expires in 10 minutes.`,
+    html: `<p>Your email verification code is: <strong>${code}</strong>. It expires in 10 minutes.</p>`,
   });
 };
+
+// server/src/controllers/auth.controller.js
+// ...
+
+// Helper for sending the password reset link
+const sendPasswordResetEmail = async (email, token) => {
+  // ✅ FIX: Removed '/auth' to match Angular's top-level route defined in app.routes.ts
+  const resetUrl = `${process.env.CLIENT_URL}/reset-password/${token}`; 
+  await transporter.sendMail({
+    from: `"SkillBridge" <${process.env.EMAIL_USER}>`,
+    to: email,
+    subject: "Password Reset Request - SkillBridge",
+    html: `<p>You requested a password reset. Click this link to set a new password:</p>
+            <p><a href="${resetUrl}">Reset Password Link</a></p>
+            <p>This link is valid for 1 hour.</p>`,
+  });
+};
+// ...
 /* ----------------------------------------------------------------------------------------- */
 
 /* --------- Volunteer Signup --------- */
+// ... (signupVolunteer remains the same)
 export const signupVolunteer = async (req, res) => {
   try {
     const { firstName, lastName, username, email, password, agree } = req.body;
@@ -95,6 +116,7 @@ export const signupVolunteer = async (req, res) => {
 /* ------------------------------------------------------------------- */
 
 /* --------- NGO Signup (MODIFIED) --------- */
+// ... (signupNgo remains the same)
 export const signupNgo = async (req, res) => {
   try {
     const {
@@ -178,6 +200,7 @@ export const signupNgo = async (req, res) => {
 };
 
 /* --------- Login --------- */
+// ... (login remains the same)
 export const login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -230,7 +253,7 @@ export const login = async (req, res) => {
 };
 /* ------------------------------------------------------------------- */
 
-/* --- Other existing functions (getVolunteerProfile, verifyCode, resendCode, etc.) --- */
+// ... (getVolunteerProfile, verifyCode, resendCode, getSavedOpportunityIds, saveOpportunity, unsaveOpportunity remain the same)
 export const getVolunteerProfile = async (req, res) => {
   try {
     // req.user is attached by authMiddleware
@@ -310,9 +333,7 @@ export const resendCode = async (req, res) => {
   }
 };
 
-//
-// --- ✅ MODIFIED "SAVE" FUNCTIONS ---
-//
+// ... (getSavedOpportunityIds, saveOpportunity, unsaveOpportunity remain the same)
 /**
  * @desc    Get IDs of saved opportunities for logged-in volunteer
  * @route   GET /api/auth/saved-ids
@@ -400,9 +421,7 @@ export const unsaveOpportunity = async (req, res) => {
 };
 /* --------------------------------------------------------------------------------- */
 
-//
-// --- ✅ SETTINGS, PASSWORD, AND ACCOUNT FUNCTIONS ---
-//
+// ... (getVolunteerSettings, updateVolunteerSettings, changePassword, deleteAccount remain the same)
 /**
  * @desc    Get volunteer settings
  * @route   GET /api/auth/settings
@@ -576,6 +595,102 @@ export const deleteAccount = async (req, res) => {
     res.json({ message: "Account deleted successfully" });
   } catch (error) {
     console.error("Error deleting account:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+//
+// --- ✅ NEW: FORGOT PASSWORD FUNCTIONS ---
+//
+/**
+ * @desc    Send password reset link to user's email
+ * @route   POST /api/auth/forgot-password
+ * @access  Public
+ */
+export const forgotPassword = async (req, res) => {
+  const { email } = req.body;
+
+  try {
+    // Find user across both collections
+    let user = (await Volunteer.findOne({ email })) || (await Ngo.findOne({ email }));
+
+    // IMPORTANT: Even if the user is not found, we send a success message to prevent
+    // email enumeration attacks, but we only proceed with sending the email if the user exists.
+    if (!user) {
+        // Log the attempt but return a success status
+        console.warn(`Forgot password attempt for non-existent email: ${email}`);
+        return res.json({ message: "If an account exists for that email, a password reset link has been sent." });
+    }
+
+    // Generate a one-time use JWT token valid for 1 hour
+    const resetToken = jwt.sign({ id: user._id, role: user.role === 'ngo' ? 'ngo' : 'volunteer' }, process.env.JWT_SECRET, {
+      expiresIn: "1h",
+    });
+    
+    // In a real application, you would save this token/timestamp to the database
+    // for extra security/revocation, but for this basic implementation, we rely on JWT expiry.
+
+    await sendPasswordResetEmail(user.email, resetToken);
+
+    // Return success message regardless of whether the user exists (see above)
+    res.json({ message: "If an account exists for that email, a password reset link has been sent." });
+  } catch (error) {
+    console.error("Error in forgotPassword:", error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+/**
+ * @desc    Reset user password using token from email link
+ * @route   POST /api/auth/reset-password
+ * @access  Public (via JWT token)
+ */
+export const resetPassword = async (req, res) => {
+  const { token, newPassword } = req.body;
+
+  if (!token || !newPassword) {
+    return res.status(400).json({ message: "Missing token or new password" });
+  }
+
+  if (newPassword.length < 8) {
+    return res
+      .status(400)
+      .json({ message: "New password must be at least 8 characters long" });
+  }
+
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET);
+    const userId = decoded.id;
+    const userRole = decoded.role;
+
+    let user;
+    if (userRole === "volunteer") {
+      user = await Volunteer.findById(userId);
+    } else if (userRole === "ngo") {
+      user = await Ngo.findById(userId);
+    }
+
+    if (!user) {
+      return res.status(404).json({ message: "Invalid or expired token" });
+    }
+
+    // Set and save new password (pre-save hook will hash it)
+    user.passwordHash = newPassword;
+
+    // Optional: If you had a token field on the model, you would clear it here
+
+    // Update 'lastPasswordChange' timestamp
+    if (userRole === "ngo") {
+      user.security.lastPasswordChange = new Date();
+    }
+    await user.save();
+
+    res.json({ message: "Password reset successfully. You can now log in with your new password." });
+  } catch (error) {
+    if (error.name === 'TokenExpiredError') {
+        return res.status(400).json({ message: "Password reset link has expired." });
+    }
+    console.error("Error in resetPassword:", error);
     res.status(500).json({ message: "Server error" });
   }
 };

@@ -35,12 +35,8 @@ router.post('/settings/team', ngoController.addTeamMember);
 router.put('/settings/team/:memberId', ngoController.updateTeamMember);
 router.delete('/settings/team/:memberId', ngoController.removeTeamMember);
 
-// (iii) Notifications
-router.put('/settings/notifications', ngoController.updateNotifications);
-
 // (iv) Security
 router.put('/settings/password', ngoController.changePassword);
-router.put('/settings/2fa', ngoController.updateTwoFactor);
 router.delete('/settings/account', ngoController.deleteOrganizationAccount);
 
 // --- (v) Messaging --- ✅ --- NEW ROUTE ADDED ---

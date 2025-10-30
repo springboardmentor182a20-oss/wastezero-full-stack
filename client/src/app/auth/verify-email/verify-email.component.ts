@@ -142,7 +142,7 @@ export class VerifyEmailComponent {
    * - Simply navigates back while retaining entered email
    */
   goBackToSignup(): void {
-    this.router.navigate(['/signup'], {
+    this.router.navigate(['/signup-volunteer'], {
       state: { email: this.email }
     });
   }
